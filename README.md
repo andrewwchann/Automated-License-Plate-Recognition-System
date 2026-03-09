@@ -1,1 +1,0 @@
-# Automated-License-Plate-Recognition
