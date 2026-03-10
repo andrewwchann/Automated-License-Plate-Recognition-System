@@ -32,6 +32,14 @@
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
 [Gates determined based on constitution file]
+ - Code quality: design favors clarity, low coupling, and maintainability.
+ - Testing rigor: unit/integration coverage plus perception evaluation plan
+   for any image/video or model changes.
+ - UX consistency: user flows, terminology, and error handling align with
+   existing surfaces and docs are updated.
+ - Non-functional requirements: performance, reliability, integrity, and
+   ease-of-use targets are defined and testable.
+ - Governance: any exceptions are documented with mitigation and time bounds.
 
 ## Project Structure
 
