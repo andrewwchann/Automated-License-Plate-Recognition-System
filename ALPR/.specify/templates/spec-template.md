@@ -7,6 +7,11 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
+**Canonical Artifact Rule**: Repository-level use case documents live in
+`/UC_Scenarios/UC-XX.md`. Matching acceptance test documents live in
+`/AT/AT-XX.md` and reuse the same zero-padded `XX` identifier. When this spec
+extends an existing workflow, use those files as source context.
+
 <!--
   IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
   Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
@@ -64,6 +69,9 @@
 ---
 
 [Add more user stories as needed, each with an assigned priority]
+
+When this spec references an existing workflow, it MUST identify which
+`UC-XX.md` and `AT-XX.md` files were consulted as source context.
 
 ### Edge Cases
 

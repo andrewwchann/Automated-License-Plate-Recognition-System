@@ -1,15 +1,17 @@
 <!--
 Sync Impact Report
-- Version change: N/A -> 1.0.0
-- Modified principles: N/A (initial adoption)
-- Added sections: Core Principles; Quality & Non-Functional Requirements; Development Workflow & Review Gates; Governance
+- Version change: 1.0.1 -> 1.0.2
+- Modified principles: None
+- Added sections: None
 - Removed sections: None
 - Templates requiring updates:
-  - .specify/templates/plan-template.md: updated
-  - .specify/templates/spec-template.md: updated
-  - .specify/templates/tasks-template.md: updated
-  - .specify/templates/commands/*.md: not present
-  - Runtime guidance docs (README.md, docs/quickstart.md): not present
+  - ALPR/.specify/templates/plan-template.md
+  - ALPR/.specify/templates/spec-template.md
+  - ALPR/.specify/templates/tasks-template.md
+  - ALPR/.specify/templates/constitution-template.md (already aligned)
+  - ALPR/.codex/prompts/speckit.specify.md
+  - ALPR/.specify/templates/commands/*.md (directory absent; no update needed)
+  - Runtime guidance docs under ALPR (README.md, docs/quickstart.md, AGENTS.md not present)
 - Follow-up TODOs: None
 -->
 # Automated License Plate Recognition (ALPR) Constitution
@@ -73,6 +75,15 @@ Rationale: Compliance and accountability require provable system behavior.
   constitution.
 - Code review MUST verify compliance with each principle and record exceptions
   (if any) with rationale and mitigation.
+- Speckit and all future planning/specification work MUST treat
+  `UC_Scenarios/UC-XX.md` as the canonical repository location for use case
+  documentation, where `XX` is the zero-padded use case identifier.
+- Speckit and all future planning/specification work MUST treat `AT/AT-XX.md`
+  as the canonical repository location for acceptance test documentation, using
+  the same zero-padded `XX` identifier as the corresponding use case.
+- Features that reference existing user workflows MUST consult the relevant
+  `UC-XX.md` and `AT-XX.md` files as source context before adding new scenarios
+  or acceptance criteria.
 - Perception/model changes MUST attach an evaluation report and test artifacts.
 - UX changes MUST include updated copy, screenshots (if UI), and migration notes
   when flows change.
@@ -92,4 +103,4 @@ Rationale: Compliance and accountability require provable system behavior.
   confirming adherence or documenting approved exceptions. Exceptions MUST be
   time-bound and revisited within one release cycle.
 
-**Version**: 1.0.0 | **Ratified**: 2026-03-09 | **Last Amended**: 2026-03-09
+**Version**: 1.0.2 | **Ratified**: 2026-03-09 | **Last Amended**: 2026-03-11

@@ -69,6 +69,9 @@ Given that feature description, do this:
    - For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot")
 
 3. Load `.specify/templates/spec-template.md` to understand required sections.
+   Also load `.specify/memory/constitution.md` and, when the feature touches an
+   existing workflow, consult canonical repository artifacts in
+   `UC_Scenarios/UC-XX.md` and `AT/AT-XX.md` for source context.
 
 4. Follow this execution flow:
 
@@ -76,6 +79,9 @@ Given that feature description, do this:
        If empty: ERROR "No feature description provided"
     2. Extract key concepts from description
        Identify: actors, actions, data, constraints
+       If the described workflow matches or extends an existing use case, read
+       the relevant `UC_Scenarios/UC-XX.md` and `AT/AT-XX.md` files before
+       drafting scenarios and acceptance criteria.
     3. For unclear aspects:
        - Make informed guesses based on context and industry standards
        - Only mark with [NEEDS CLARIFICATION: specific question] if:
