@@ -37,6 +37,9 @@
    for any image/video or model changes.
  - UX consistency: user flows, terminology, and error handling align with
    existing surfaces and docs are updated.
+ - Repository context: consult `UC_Scenarios/UC-XX.md` for canonical use case
+   definitions and `AT/AT-XX.md` for canonical acceptance test definitions when
+   the feature touches an existing workflow.
  - Non-functional requirements: performance, reliability, integrity, and
    ease-of-use targets are defined and testable.
  - Governance: any exceptions are documented with mitigation and time bounds.

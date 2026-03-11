@@ -25,6 +25,8 @@ are in scope.
 - **Single project**: `src/`, `tests/` at repository root
 - **Web app**: `backend/src/`, `frontend/src/`
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
+- **Canonical use cases**: `UC_Scenarios/UC-XX.md`
+- **Canonical acceptance tests**: `AT/AT-XX.md`
 - Paths shown below assume single project - adjust based on plan.md structure
 
 <!-- 
@@ -156,6 +158,8 @@ Examples of foundational tasks (adjust based on your project):
 **Purpose**: Improvements that affect multiple user stories
 
 - [ ] TXXX [P] Documentation updates in docs/
+- [ ] TXXX Review relevant `UC_Scenarios/UC-XX.md` and `AT/AT-XX.md` files for
+  workflow context and update them if the feature changes the canonical flow
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests in tests/unit/
@@ -251,6 +255,8 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
+- User-facing workflow work must account for the matching `UC-XX.md` and
+  `AT-XX.md` repository artifacts as source context
 - Verify tests fail before implementing
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
