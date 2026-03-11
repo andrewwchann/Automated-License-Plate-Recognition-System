@@ -1,0 +1,1035 @@
+openapi: 3.1.0
+info:
+  title: ALPR Admin Portal API
+  version: 0.3.0
+  summary: Contract for the admin web workflows defined by UC-01 through UC-09.
+  description: >
+    This contract covers the current admin-web batch only. Registry versions,
+    jurisdiction rules, enforcement records, audit history, and export jobs are
+    intentionally modeled as stable backend resources so future operator/mobile
+    batches can integrate against them without redefining core ownership.
+    Password reset is handled by a configured external authentication flow and
+    is therefore not modeled as a first-party API in this contract.
+servers:
+  - url: https://operations-api.example.com
+tags:
+  - name: Auth
+  - name: Registry
+  - name: Records
+  - name: Rules
+  - name: Users
+  - name: Audit
+  - name: Exports
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate a user attempting to enter the admin portal
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Invalid credentials or session establishment failure
+        '403':
+          description: Authenticated but not authorized for admin workflows
+        '503':
+          description: Authentication dependency unavailable
+
+  /registry/uploads:
+    post:
+      tags: [Registry]
+      summary: Upload and validate a registry file
+      operationId: createRegistryUpload
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [jurisdictionId, mode, file]
+              properties:
+                jurisdictionId:
+                  type: string
+                  format: uuid
+                mode:
+                  $ref: '#/components/schemas/RegistryUpdateMode'
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Upload accepted and review summary created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryUploadReview'
+        '400':
+          description: Invalid file, schema, jurisdiction, or validation failure
+        '413':
+          description: Upload exceeds supported row limit
+
+  /registry/uploads/{uploadId}:
+    get:
+      tags: [Registry]
+      summary: Retrieve upload review state
+      operationId: getRegistryUpload
+      parameters:
+        - $ref: '#/components/parameters/UploadId'
+      responses:
+        '200':
+          description: Review state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryUploadReview'
+        '404':
+          description: Upload not found
+
+  /registry/uploads/{uploadId}/commit:
+    post:
+      tags: [Registry]
+      summary: Commit accepted rows from a reviewed upload
+      operationId: commitRegistryUpload
+      parameters:
+        - $ref: '#/components/parameters/UploadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [COMMIT_ACCEPTED_ROWS, CANCEL]
+      responses:
+        '200':
+          description: Upload committed or cancelled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryCommitResult'
+        '409':
+          description: Commit failed or status unknown
+
+  /registry/records:
+    get:
+      tags: [Records]
+      summary: List authorized plate records
+      operationId: listRegistryRecords
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortDirection'
+        - in: query
+          name: jurisdictionId
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: permitType
+          schema:
+            type: string
+        - in: query
+          name: zone
+          schema:
+            type: string
+        - in: query
+          name: expiryStatus
+          schema:
+            type: string
+            enum: [ACTIVE, EXPIRED, EXPIRING_SOON, NONE]
+      responses:
+        '200':
+          description: Paginated registry records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryRecordPage'
+
+  /registry/records/{recordId}:
+    get:
+      tags: [Records]
+      summary: Get registry record detail
+      operationId: getRegistryRecord
+      parameters:
+        - $ref: '#/components/parameters/RecordId'
+      responses:
+        '200':
+          description: Registry record detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryRecord'
+        '404':
+          description: Record not found
+
+  /enforcement/records:
+    get:
+      tags: [Records]
+      summary: List scan events and potential violations
+      operationId: listEnforcementRecords
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortDirection'
+        - in: query
+          name: recordType
+          schema:
+            type: string
+            enum: [SCAN_EVENT, POTENTIAL_VIOLATION]
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: dateFrom
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: dateTo
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Paginated enforcement records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnforcementRecordPage'
+
+  /enforcement/records/{recordId}:
+    get:
+      tags: [Records]
+      summary: Get enforcement record detail
+      operationId: getEnforcementRecord
+      parameters:
+        - $ref: '#/components/parameters/RecordId'
+      responses:
+        '200':
+          description: Enforcement record detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnforcementRecord'
+        '404':
+          description: Record not found
+
+  /jurisdictions/{jurisdictionId}/constraints:
+    get:
+      tags: [Rules]
+      summary: Get active jurisdiction character constraints
+      operationId: getJurisdictionConstraints
+      parameters:
+        - $ref: '#/components/parameters/JurisdictionId'
+      responses:
+        '200':
+          description: Constraint set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstraintSet'
+    put:
+      tags: [Rules]
+      summary: Save jurisdiction character constraints
+      operationId: saveJurisdictionConstraints
+      parameters:
+        - $ref: '#/components/parameters/JurisdictionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConstraintSetInput'
+      responses:
+        '200':
+          description: Constraint set saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstraintSet'
+        '400':
+          description: Validation or conflict error
+
+  /jurisdictions/{jurisdictionId}/format-rules:
+    get:
+      tags: [Rules]
+      summary: Get active jurisdiction format rules
+      operationId: getJurisdictionFormatRules
+      parameters:
+        - $ref: '#/components/parameters/JurisdictionId'
+      responses:
+        '200':
+          description: Format rule set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FormatRuleSet'
+    put:
+      tags: [Rules]
+      summary: Save jurisdiction format rules
+      operationId: saveJurisdictionFormatRules
+      parameters:
+        - $ref: '#/components/parameters/JurisdictionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FormatRuleSetInput'
+      responses:
+        '200':
+          description: Format rule set saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FormatRuleSet'
+        '400':
+          description: Validation or conflict error
+
+  /users:
+    get:
+      tags: [Users]
+      summary: List manageable user accounts
+      operationId: listUsers
+      responses:
+        '200':
+          description: User list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  users:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserSummary'
+
+  /users/{userId}/role:
+    patch:
+      tags: [Users]
+      summary: Change a user's role
+      operationId: changeUserRole
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role:
+                  type: string
+                  enum: [ADMIN, OPERATOR]
+      responses:
+        '200':
+          description: Role updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRoleChangeResult'
+        '400':
+          description: Invalid or blocked role change
+
+  /audit-logs:
+    get:
+      tags: [Audit]
+      summary: List audit log entries
+      operationId: listAuditLogs
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortDirection'
+        - in: query
+          name: dateFrom
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: dateTo
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: actorUserId
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: actionType
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated audit entries
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogPage'
+
+  /audit-logs/{entryId}:
+    get:
+      tags: [Audit]
+      summary: Get audit log detail
+      operationId: getAuditLogEntry
+      parameters:
+        - $ref: '#/components/parameters/EntryId'
+      responses:
+        '200':
+          description: Audit entry detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogEntry'
+        '404':
+          description: Audit entry not found
+
+  /registry/versions:
+    get:
+      tags: [Audit]
+      summary: List registry versions
+      operationId: listRegistryVersions
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortDirection'
+        - in: query
+          name: jurisdictionId
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: dateFrom
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: dateTo
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: initiatedBy
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Paginated registry versions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryVersionPage'
+
+  /registry/versions/{versionId}:
+    get:
+      tags: [Audit]
+      summary: Get registry version detail
+      operationId: getRegistryVersion
+      parameters:
+        - $ref: '#/components/parameters/VersionId'
+      responses:
+        '200':
+          description: Registry version detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryVersionDetail'
+        '404':
+          description: Version not found
+
+  /exports:
+    post:
+      tags: [Exports]
+      summary: Create an export job
+      operationId: createExport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+      responses:
+        '202':
+          description: Export accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportJob'
+        '400':
+          description: Invalid filters or export options
+    get:
+      tags: [Exports]
+      summary: List export jobs for the current admin
+      operationId: listExports
+      responses:
+        '200':
+          description: Export jobs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exports:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExportJob'
+
+  /exports/{exportId}:
+    get:
+      tags: [Exports]
+      summary: Get export job status
+      operationId: getExport
+      parameters:
+        - $ref: '#/components/parameters/ExportId'
+      responses:
+        '200':
+          description: Export job detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportJob'
+        '404':
+          description: Export job not found
+
+  /exports/{exportId}/download:
+    get:
+      tags: [Exports]
+      summary: Retrieve a secure download URL for a ready export
+      operationId: getExportDownload
+      parameters:
+        - $ref: '#/components/parameters/ExportId'
+      responses:
+        '200':
+          description: Secure download link
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [downloadUrl, expiresAt]
+                properties:
+                  downloadUrl:
+                    type: string
+                    format: uri
+                  expiresAt:
+                    type: string
+                    format: date-time
+        '409':
+          description: Export not ready or expired
+
+components:
+  parameters:
+    UploadId:
+      in: path
+      name: uploadId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    RecordId:
+      in: path
+      name: recordId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    JurisdictionId:
+      in: path
+      name: jurisdictionId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    UserId:
+      in: path
+      name: userId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    EntryId:
+      in: path
+      name: entryId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    VersionId:
+      in: path
+      name: versionId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ExportId:
+      in: path
+      name: exportId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Page:
+      in: query
+      name: page
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      in: query
+      name: pageSize
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+    SortBy:
+      in: query
+      name: sortBy
+      schema:
+        type: string
+    SortDirection:
+      in: query
+      name: sortDirection
+      schema:
+        type: string
+        enum: [ASC, DESC]
+        default: DESC
+  schemas:
+    LoginRequest:
+      type: object
+      required: [identifier, password]
+      properties:
+        identifier:
+          type: string
+        password:
+          type: string
+          format: password
+    LoginResponse:
+      type: object
+      required: [user, role, sessionStatus]
+      properties:
+        user:
+          $ref: '#/components/schemas/UserSummary'
+        role:
+          type: string
+          enum: [ADMIN, OPERATOR]
+        sessionStatus:
+          type: string
+          enum: [ACTIVE, DENIED_NON_ADMIN]
+        redirectTo:
+          type: string
+          nullable: true
+    RegistryUpdateMode:
+      type: string
+      enum: [REPLACE, MERGE]
+    RegistryUploadReview:
+      type: object
+      required:
+        - id
+        - jurisdictionId
+        - mode
+        - status
+        - totalRows
+        - acceptedRows
+        - rejectedRows
+        - rowResults
+      properties:
+        id:
+          type: string
+          format: uuid
+        jurisdictionId:
+          type: string
+          format: uuid
+        mode:
+          $ref: '#/components/schemas/RegistryUpdateMode'
+        status:
+          type: string
+          enum: [PARSED, REVIEW_READY, FAILED, UNKNOWN]
+        totalRows:
+          type: integer
+        acceptedRows:
+          type: integer
+        rejectedRows:
+          type: integer
+        duplicateResolution:
+          type: string
+        rowResults:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegistryUploadRowResult'
+    RegistryUploadRowResult:
+      type: object
+      required: [rowReference, status]
+      properties:
+        rowReference:
+          type: string
+        status:
+          type: string
+          enum: [ACCEPTED, REJECTED]
+        rawPlate:
+          type: string
+        normalizedPlate:
+          type: string
+          nullable: true
+        rejectionReason:
+          type: string
+          nullable: true
+        normalizationChanged:
+          type: boolean
+        normalizedBefore:
+          type: string
+          nullable: true
+        normalizedAfter:
+          type: string
+          nullable: true
+    RegistryCommitResult:
+      type: object
+      required: [decision, status]
+      properties:
+        decision:
+          type: string
+          enum: [COMMIT_ACCEPTED_ROWS, CANCEL]
+        status:
+          type: string
+          enum: [COMMITTED, CANCELLED, FAILED, UNKNOWN]
+        registryVersionId:
+          type: string
+          format: uuid
+          nullable: true
+        message:
+          type: string
+          nullable: true
+    RegistryRecord:
+      type: object
+      required: [id, jurisdictionId, normalizedPlate]
+      properties:
+        id:
+          type: string
+          format: uuid
+        jurisdictionId:
+          type: string
+          format: uuid
+        normalizedPlate:
+          type: string
+        permitType:
+          type: string
+          nullable: true
+        expiryDate:
+          type: string
+          format: date
+          nullable: true
+        zone:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          format: date-time
+    RegistryRecordPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegistryRecord'
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+    EnforcementRecord:
+      type: object
+      required: [id, recordType, capturedAt, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        recordType:
+          type: string
+          enum: [SCAN_EVENT, POTENTIAL_VIOLATION]
+        recognizedPlate:
+          type: string
+        normalizedPlate:
+          type: string
+        status:
+          type: string
+        capturedAt:
+          type: string
+          format: date-time
+        confidence:
+          type: number
+          format: float
+        location:
+          type: string
+          nullable: true
+        evidenceMetadata:
+          type: object
+          additionalProperties: true
+        redactionApplied:
+          type: boolean
+    EnforcementRecordPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EnforcementRecord'
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+    ConstraintSetInput:
+      type: object
+      required: [allowedCharacters, forbiddenSubstitutionGroups]
+      properties:
+        allowedCharacters:
+          type: array
+          items:
+            type: string
+        forbiddenSubstitutionGroups:
+          type: array
+          items:
+            type: array
+            minItems: 2
+            items:
+              type: string
+    ConstraintSet:
+      allOf:
+        - $ref: '#/components/schemas/ConstraintSetInput'
+        - type: object
+          required: [id, syncStatus, version]
+          properties:
+            id:
+              type: string
+              format: uuid
+            syncStatus:
+              type: string
+              enum: [SYNCED, PENDING_SYNC]
+            version:
+              type: integer
+    FormatRuleSetInput:
+      type: object
+      required: [minLength, maxLength, patterns]
+      properties:
+        minLength:
+          type: integer
+        maxLength:
+          type: integer
+        patterns:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: string
+    FormatRuleSet:
+      allOf:
+        - $ref: '#/components/schemas/FormatRuleSetInput'
+        - type: object
+          required: [id, syncStatus, version]
+          properties:
+            id:
+              type: string
+              format: uuid
+            syncStatus:
+              type: string
+              enum: [SYNCED, PENDING_SYNC]
+            version:
+              type: integer
+    UserSummary:
+      type: object
+      required: [id, email, role, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        displayName:
+          type: string
+        role:
+          type: string
+          enum: [ADMIN, OPERATOR]
+        status:
+          type: string
+          enum: [ACTIVE, DISABLED]
+    UserRoleChangeResult:
+      type: object
+      required: [user, effectiveOnNextLogin]
+      properties:
+        user:
+          $ref: '#/components/schemas/UserSummary'
+        effectiveOnNextLogin:
+          type: boolean
+        message:
+          type: string
+    AuditLogEntry:
+      type: object
+      required: [id, actionType, targetType, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        actor:
+          $ref: '#/components/schemas/UserSummary'
+          nullable: true
+        actionType:
+          type: string
+        targetType:
+          type: string
+        targetId:
+          type: string
+          nullable: true
+        summary:
+          type: string
+        before:
+          type: object
+          additionalProperties: true
+          nullable: true
+        after:
+          type: object
+          additionalProperties: true
+          nullable: true
+        redactionApplied:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+    AuditLogPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLogEntry'
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+    RegistryVersionSummary:
+      type: object
+      required: [id, jurisdictionId, createdAt, summary]
+      properties:
+        id:
+          type: string
+          format: uuid
+        jurisdictionId:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        initiatedBy:
+          $ref: '#/components/schemas/UserSummary'
+          nullable: true
+        summary:
+          type: string
+    RegistryVersionDetail:
+      allOf:
+        - $ref: '#/components/schemas/RegistryVersionSummary'
+        - type: object
+          properties:
+            diff:
+              type: array
+              items:
+                type: object
+                additionalProperties: true
+            redactionApplied:
+              type: boolean
+    RegistryVersionPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegistryVersionSummary'
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+    ExportRequest:
+      type: object
+      required: [exportType, format]
+      properties:
+        exportType:
+          type: string
+          enum: [EVENTS, VIOLATIONS, BOTH]
+        format:
+          type: string
+          enum: [CSV, XLSX]
+        filters:
+          type: object
+          additionalProperties: true
+        allowEmptyExport:
+          type: boolean
+          default: false
+    ExportJob:
+      type: object
+      required: [id, exportType, format, status, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        exportType:
+          type: string
+          enum: [EVENTS, VIOLATIONS, BOTH]
+        format:
+          type: string
+          enum: [CSV, XLSX]
+        status:
+          type: string
+          enum: [QUEUED, PROCESSING, READY, FAILED, EXPIRED]
+        createdAt:
+          type: string
+          format: date-time
+        readyAt:
+          type: string
+          format: date-time
+          nullable: true
+        expiresAt:
+          type: string
+          format: date-time
+        failureReason:
+          type: string
+          nullable: true
+        datasetLayout:
+          type: string
+          enum: [SINGLE_DATASET, SEPARATE_DATASETS]
