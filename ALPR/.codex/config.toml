@@ -1,2 +1,5 @@
 [projects."/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition"]
 trust_level = "trusted"
+
+[notice.model_migrations]
+"gpt-5.3-codex" = "gpt-5.4"
