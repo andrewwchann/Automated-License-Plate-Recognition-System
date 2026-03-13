@@ -1,4 +1,4 @@
-# Analyze Validation: UC-18 to UC-26 Local Enforcement and Compliance Batch
+# Tasks Validation: UC-18 to UC-26 Local Enforcement and Compliance Batch
 
 **Feature**: `001-remaining-uc-at`  
 **Artifact Reviewed**: `tasks.md`  

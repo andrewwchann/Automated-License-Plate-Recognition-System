@@ -2,7 +2,7 @@
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning  
 **Created**: 2026-03-11  
-**Feature**: [spec.md](/Users/nicholasweiss/Desktop/Winter%202026/ECE%20493/project/Automated-License-Plate-Recognition/ALPR/specs/010-017-app/spec.md)
+**Feature**: [spec.md](/Users/leodm/Documents/University/Year%205/ECE_493/Capstone/Automated-License-Plate-Recognition/ALPR/specs/010-017-app/spec.md)
 
 ## Content Quality
 

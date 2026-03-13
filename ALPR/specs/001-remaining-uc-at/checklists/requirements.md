@@ -2,7 +2,7 @@
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-03-12
-**Feature**: [spec.md](/Users/leodm/Documents/University/Year 5/ECE_493/Capstone/Automated-License-Plate-Recognition/specs/001-remaining-uc-at/spec.md)
+**Feature**: [spec.md](/Users/leodm/Documents/University/Year%205/ECE_493/Capstone/Automated-License-Plate-Recognition/ALPR/specs/001-remaining-uc-at/spec.md)
 
 ## Content Quality
 
