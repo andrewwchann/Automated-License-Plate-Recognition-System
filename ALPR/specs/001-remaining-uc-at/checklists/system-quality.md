@@ -2,7 +2,7 @@
 
 **Purpose**: Validate that the combined requirements for local enforcement, reviewer access, and compliance controls are complete, clear, consistent, measurable, and ready for PR review.
 **Created**: 2026-03-13
-**Feature**: [spec.md](/Users/leodm/Documents/University/Year%205/ECE_493/Capstone/Automated-License-Plate-Recognition/ALPR/specs/001-remaining-uc-at/spec.md)
+**Feature**: [spec.md](Automated-License-Plate-Recognition/ALPR/specs/001-remaining-uc-at/spec.md)
 
 ## Requirement Completeness
 

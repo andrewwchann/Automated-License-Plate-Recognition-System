@@ -1,8 +1,8 @@
 # Quickstart: Validate US-10 to US-17 (UC/AT Aligned)
 
 ## 1) Confirm Spec and Plan Inputs
-- Spec: `/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/specs/010-017-app/spec.md`
-- Plan: `/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/specs/010-017-app/plan.md`
+- Spec: `Automated-License-Plate-Recognition/ALPR/specs/010-017-app/spec.md`
+- Plan: `Automated-License-Plate-Recognition/ALPR/specs/010-017-app/plan.md`
 - Canonical references:
   - `UC_Scenarios/UC-10.md` .. `UC-17.md`
   - `AT/AT-10.md` .. `AT-17.md`

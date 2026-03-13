@@ -3,7 +3,7 @@
 **Purpose**: Validate specification completeness and quality before proceeding
 to planning
 **Created**: 2026-03-11
-**Feature**: `/home/ajchan/ECE493/Automated-License-Plate-Recognition/ALPR/specs/001-009-admin-workflows/spec.md`
+**Feature**: `Automated-License-Plate-Recognition/ALPR/specs/001-009-admin-workflows/spec.md`
 
 ## Content Quality
 

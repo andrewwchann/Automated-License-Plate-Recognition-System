@@ -156,4 +156,4 @@ targeted updates to `spec.md`, `plan.md`, `tasks.md`, and the local speckit
 tooling scripts. The final cleanup pass also aligned the documented task-ID
 format with the inserted remediation tasks already present in `tasks.md`. The
 current artifact set is aligned and ready for implementation, with
-task-sequence validation recorded separately in `analyze-validation.md`.
+task-sequence validation recorded separately in `tasks-validation.md`.

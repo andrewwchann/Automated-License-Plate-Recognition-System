@@ -2,8 +2,8 @@
 
 ## 1) Confirm Spec and Plan Inputs
 
-- Spec: `/Users/leodm/Documents/University/Year 5/ECE_493/Capstone/Automated-License-Plate-Recognition/ALPR/specs/001-remaining-uc-at/spec.md`
-- Plan: `/Users/leodm/Documents/University/Year 5/ECE_493/Capstone/Automated-License-Plate-Recognition/ALPR/specs/001-remaining-uc-at/plan.md`
+- Spec: `Automated-License-Plate-Recognition/ALPR/specs/001-remaining-uc-at/spec.md`
+- Plan: `Automated-License-Plate-Recognition/ALPR/specs/001-remaining-uc-at/plan.md`
 - Canonical references:
   - `UC_Scenarios/UC-18.md` .. `UC-26.md`
   - `AT/AT-18.md` .. `AT-26.md`

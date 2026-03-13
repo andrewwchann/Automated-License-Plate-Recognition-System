@@ -1,6 +1,6 @@
 # Implementation Plan: US-10 to US-17 Operator Workflow Batch
 
-**Branch**: `010-017-app` | **Date**: 2026-03-12 | **Spec**: `/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/specs/010-017-app/spec.md`
+**Branch**: `010-017-app` | **Date**: 2026-03-12 | **Spec**: `Automated-License-Plate-Recognition/ALPR/specs/010-017-app/spec.md`
 **Input**: Feature specification from `/ALPR/specs/010-017-app/spec.md`
 
 ## Summary
