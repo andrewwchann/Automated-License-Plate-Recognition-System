@@ -167,7 +167,33 @@ clean_branch_name() {
 # were initialised with --no-git.
 SCRIPT_DIR="$(CDPATH="" cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if git rev-parse --show-toplevel >/dev/null 2>&1; then
+# Prefer the nearest workspace containing .specify from the current working
+# directory or script location before falling back to git top-level.
+find_workspace_root_from() {
+    local dir="$1"
+    while [ -n "$dir" ] && [ "$dir" != "/" ]; do
+        if [ -d "$dir/.specify" ]; then
+            echo "$dir"
+            return 0
+        fi
+        dir="$(dirname "$dir")"
+    done
+    return 1
+}
+
+WORKSPACE_ROOT="$(find_workspace_root_from "${PWD:-}")"
+if [ -z "$WORKSPACE_ROOT" ]; then
+    WORKSPACE_ROOT="$(find_workspace_root_from "$SCRIPT_DIR")"
+fi
+
+if [ -n "$WORKSPACE_ROOT" ]; then
+    REPO_ROOT="$WORKSPACE_ROOT"
+    if git -C "$REPO_ROOT" rev-parse --show-toplevel >/dev/null 2>&1; then
+        HAS_GIT=true
+    else
+        HAS_GIT=false
+    fi
+elif git rev-parse --show-toplevel >/dev/null 2>&1; then
     REPO_ROOT=$(git rev-parse --show-toplevel)
     HAS_GIT=true
 else
