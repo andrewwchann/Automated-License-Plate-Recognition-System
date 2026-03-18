@@ -38,6 +38,12 @@ export function AdminShell() {
             <Link className="nav-link" to="/enforcement/records">
               Enforcement Records
             </Link>
+            <Link className="nav-link" to="/audit/logs">
+              Audit Logs
+            </Link>
+            <Link className="nav-link" to="/registry/versions">
+              Version History
+            </Link>
           </nav>
           <button className="secondary-btn topbar-logout" type="button" onClick={handleLogout}>
             Logout

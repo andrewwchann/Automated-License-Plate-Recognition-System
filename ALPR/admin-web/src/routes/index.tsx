@@ -3,6 +3,7 @@ import { AdminShell } from "../components/AdminShell";
 import { isAdminAuthenticated } from "../lib/auth";
 import { AccessDeniedPage } from "../pages/AccessDeniedPage";
 import { AdminDashboardPage } from "../pages/AdminDashboardPage";
+import { AuditLogPage } from "../pages/AuditLogPage";
 import { EnforcementRecordsPage } from "../pages/EnforcementRecordsPage";
 import { JurisdictionConstraintsPage } from "../pages/JurisdictionConstraintsPage";
 import { JurisdictionFormatRulesPage } from "../pages/JurisdictionFormatRulesPage";
@@ -10,6 +11,7 @@ import { LoginPage } from "../pages/LoginPage";
 import { RegistryRecordsPage } from "../pages/RegistryRecordsPage";
 import { RegistryUploadPage } from "../pages/RegistryUploadPage";
 import { RegistryUploadReviewPage } from "../pages/RegistryUploadReviewPage";
+import { RegistryVersionHistoryPage } from "../pages/RegistryVersionHistoryPage";
 import { UserManagementPage } from "../pages/UserManagementPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 
@@ -43,6 +45,8 @@ export function AppRoutes() {
           />
           <Route path="/users" element={<UserManagementPage />} />
           <Route path="/enforcement/records" element={<EnforcementRecordsPage />} />
+          <Route path="/audit/logs" element={<AuditLogPage />} />
+          <Route path="/registry/versions" element={<RegistryVersionHistoryPage />} />
         </Route>
       </Route>
 

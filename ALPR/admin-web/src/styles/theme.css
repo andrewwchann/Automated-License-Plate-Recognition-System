@@ -339,6 +339,104 @@ a:hover {
   border-color: var(--primary-500);
 }
 
+.dashboard-quick-grid {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.dashboard-quick-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  padding: 16px;
+  display: block;
+  text-decoration: none;
+  transition: border-color 140ms ease-out, transform 140ms ease-out, box-shadow 140ms ease-out;
+}
+
+.dashboard-quick-card:hover {
+  border-color: var(--primary-500);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -18px rgba(17, 51, 102, 0.55);
+}
+
+.dashboard-quick-card h3 {
+  font-size: 1.04rem;
+  margin-bottom: 0.4rem;
+}
+
+.dashboard-stats-grid {
+  margin-top: 1.35rem;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.dashboard-stat-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  padding: 14px 16px;
+}
+
+.dashboard-stat-card h3 {
+  font-size: 0.98rem;
+  margin-bottom: 0.4rem;
+}
+
+.dashboard-preview-grid {
+  margin-top: 1.35rem;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.dashboard-preview-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  padding: 16px;
+  min-height: 220px;
+}
+
+.dashboard-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-preview-header h3 {
+  font-size: 0.98rem;
+}
+
+.dashboard-list {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 6px;
+}
+
+.dashboard-page {
+  padding: 28px;
+}
+
+@media (min-width: 900px) {
+  .dashboard-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .content-wrap {
+    width: min(1200px, 100% - 40px);
+  }
+}
+
 .dialog-actions {
   margin-top: 0.75rem;
   display: flex;

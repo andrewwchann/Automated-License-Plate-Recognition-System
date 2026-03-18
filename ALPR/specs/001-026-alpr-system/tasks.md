@@ -278,18 +278,18 @@ redactions, and failed queries safely.
 
 #### Tests for User Story 8
 
-- [ ] T082 [P] [US8] Add contract tests for audit-log and registry-version list and detail endpoints in `backend/tests/contract/test_audit_history_contract.py`
-- [ ] T083 [P] [US8] Add backend integration tests for history filtering, detail-view auditing, redaction, and retry behavior in `backend/tests/integration/test_audit_history_flow.py`
-- [ ] T084 [P] [US8] Add admin-web unit tests for audit and version history filters, detail summaries, and invalid-filter behavior in `admin-web/tests/unit/audit-history-pages.test.tsx`
-- [ ] T085 [P] [US8] Add Playwright coverage for audit-log and version-history review in `admin-web/tests/e2e/audit-history.spec.ts`
+- [X] T082 [P] [US8] Add contract tests for audit-log and registry-version list and detail endpoints in `backend/tests/contract/test_audit_history_contract.py`
+- [X] T083 [P] [US8] Add backend integration tests for history filtering, detail-view auditing, redaction, and retry behavior in `backend/tests/integration/test_audit_history_flow.py`
+- [X] T084 [P] [US8] Add admin-web unit tests for audit and version history filters, detail summaries, and invalid-filter behavior in `admin-web/tests/unit/audit-history-pages.test.tsx`
+- [X] T085 [P] [US8] Add Playwright coverage for audit-log and version-history review in `admin-web/tests/e2e/audit-history.spec.ts`
 
 #### Implementation for User Story 8
 
-- [ ] T086 [P] [US8] Create the `AuditLogEntry` schemas and registry-version detail schemas in `backend/src/api/schemas/audit_history.py`
-- [ ] T087 [P] [US8] Implement audit-log and version-history query repositories in `backend/src/repositories/audit_repository.py`
-- [ ] T088 [US8] Implement history filtering, detail redaction, and view-access auditing in `backend/src/services/audit_history_service.py`
-- [ ] T089 [US8] Implement audit-log and registry-version routes in `backend/src/api/routes/audit_history.py`
-- [ ] T090 [US8] Implement the audit-log page, registry-version page, and detail drawers in `admin-web/src/pages/AuditLogPage.tsx`, `admin-web/src/pages/RegistryVersionHistoryPage.tsx`, and `admin-web/src/components/audit/HistoryDetailDrawer.tsx`
+- [X] T086 [P] [US8] Create the `AuditLogEntry` schemas and registry-version detail schemas in `backend/src/api/schemas/audit_history.py`
+- [X] T087 [P] [US8] Implement audit-log and version-history query repositories in `backend/src/repositories/audit_repository.py`
+- [X] T088 [US8] Implement history filtering, detail redaction, and view-access auditing in `backend/src/services/audit_history_service.py`
+- [X] T089 [US8] Implement audit-log and registry-version routes in `backend/src/api/routes/audit_history.py`
+- [X] T090 [US8] Implement the audit-log page, registry-version page, and detail drawers in `admin-web/src/pages/AuditLogPage.tsx`, `admin-web/src/pages/RegistryVersionHistoryPage.tsx`, and `admin-web/src/components/audit/HistoryDetailDrawer.tsx`
 
 **Checkpoint**: Audit and version review is independently usable and traceable.
 

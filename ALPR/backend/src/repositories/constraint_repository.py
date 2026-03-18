@@ -1,68 +1,91 @@
 from __future__ import annotations
 
 import json
-import os
-from pathlib import Path
+from datetime import datetime
 
 from models.jurisdiction_constraint_set import JurisdictionConstraintSet
+from repositories.sqlite_store import get_connection
 
 
 class InMemoryConstraintRepository:
     def __init__(self) -> None:
-        self._state_file = Path(
-            os.environ.get(
-                "ALPR_CONSTRAINT_STATE_FILE",
-                Path(__file__).resolve().parents[2] / ".data" / "constraint_state.json",
-            )
-        )
-        self._sets_by_jurisdiction: dict[str, JurisdictionConstraintSet] = {}
-        self._load_state()
+        pass
 
     def reset_state(self) -> None:
-        self._sets_by_jurisdiction.clear()
-        self._save_state()
+        with get_connection() as connection:
+            connection.execute("DELETE FROM jurisdiction_constraint_sets")
+            connection.commit()
 
     def get_constraint_set(self, jurisdiction_id: str) -> JurisdictionConstraintSet | None:
-        return self._sets_by_jurisdiction.get(jurisdiction_id)
+        with get_connection() as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    id,
+                    jurisdiction_id,
+                    allowed_characters_json,
+                    forbidden_substitution_groups_json,
+                    sync_status,
+                    version,
+                    effective_at,
+                    updated_by
+                FROM jurisdiction_constraint_sets
+                WHERE jurisdiction_id = ?
+                """,
+                (jurisdiction_id,),
+            ).fetchone()
+
+        if row is None:
+            return None
+
+        return JurisdictionConstraintSet(
+            id=row["id"],
+            jurisdiction_id=row["jurisdiction_id"],
+            allowed_characters=json.loads(row["allowed_characters_json"]),
+            forbidden_substitution_groups=json.loads(
+                row["forbidden_substitution_groups_json"]
+            ),
+            sync_status=row["sync_status"],
+            version=row["version"],
+            effective_at=datetime.fromisoformat(row["effective_at"]),
+            updated_by=row["updated_by"],
+        )
 
     def save_constraint_set(self, constraint_set: JurisdictionConstraintSet) -> None:
-        self._sets_by_jurisdiction[constraint_set.jurisdiction_id] = constraint_set
-        self._save_state()
-
-    def _load_state(self) -> None:
-        if not self._state_file.exists():
-            return
-        try:
-            payload = json.loads(self._state_file.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            return
-
-        for raw in payload.get("constraint_sets", []):
-            constraint_set = JurisdictionConstraintSet(
-                id=raw["id"],
-                jurisdiction_id=raw["jurisdiction_id"],
-                allowed_characters=raw["allowed_characters"],
-                forbidden_substitution_groups=raw["forbidden_substitution_groups"],
-                sync_status=raw["sync_status"],
-                version=raw["version"],
+        with get_connection() as connection:
+            connection.execute(
+                """
+                INSERT INTO jurisdiction_constraint_sets (
+                    id,
+                    jurisdiction_id,
+                    allowed_characters_json,
+                    forbidden_substitution_groups_json,
+                    sync_status,
+                    version,
+                    effective_at,
+                    updated_by
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (jurisdiction_id)
+                DO UPDATE SET
+                    id = excluded.id,
+                    allowed_characters_json = excluded.allowed_characters_json,
+                    forbidden_substitution_groups_json = (
+                        excluded.forbidden_substitution_groups_json
+                    ),
+                    sync_status = excluded.sync_status,
+                    version = excluded.version,
+                    effective_at = excluded.effective_at,
+                    updated_by = excluded.updated_by
+                """,
+                (
+                    constraint_set.id,
+                    constraint_set.jurisdiction_id,
+                    json.dumps(constraint_set.allowed_characters),
+                    json.dumps(constraint_set.forbidden_substitution_groups),
+                    constraint_set.sync_status,
+                    constraint_set.version,
+                    constraint_set.effective_at.isoformat(),
+                    constraint_set.updated_by,
+                ),
             )
-            self._sets_by_jurisdiction[constraint_set.jurisdiction_id] = constraint_set
-
-    def _save_state(self) -> None:
-        self._state_file.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "constraint_sets": [
-                {
-                    "id": constraint_set.id,
-                    "jurisdiction_id": constraint_set.jurisdiction_id,
-                    "allowed_characters": constraint_set.allowed_characters,
-                    "forbidden_substitution_groups": constraint_set.forbidden_substitution_groups,
-                    "sync_status": constraint_set.sync_status,
-                    "version": constraint_set.version,
-                }
-                for constraint_set in self._sets_by_jurisdiction.values()
-            ]
-        }
-        temp_file = self._state_file.with_suffix(".tmp")
-        temp_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        temp_file.replace(self._state_file)
+            connection.commit()

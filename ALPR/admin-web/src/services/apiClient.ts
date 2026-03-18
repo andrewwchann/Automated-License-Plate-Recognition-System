@@ -140,6 +140,56 @@ export interface EnforcementRecordPage {
   total: number;
 }
 
+export interface AuditActor {
+  id: string | null;
+  email: string | null;
+  displayName: string | null;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  actor: AuditActor | null;
+  actionType: string;
+  targetType: string;
+  targetId: string | null;
+  summary: string;
+  before: Record<string, string> | null;
+  after: Record<string, string> | null;
+  changeSummary: Array<Record<string, string>> | null;
+  redactionApplied: boolean;
+  redactionNote: string | null;
+  createdAt: string;
+}
+
+export interface AuditLogPage {
+  items: AuditLogEntry[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface RegistryVersionSummary {
+  id: string;
+  jurisdictionId: string;
+  createdAt: string;
+  initiatedBy: AuditActor | null;
+  summary: string;
+}
+
+export interface RegistryVersionDetail extends RegistryVersionSummary {
+  diff: Array<Record<string, string>>;
+  metadata: Record<string, string>;
+  redactionApplied: boolean;
+  redactionNote: string | null;
+}
+
+export interface RegistryVersionPage {
+  items: RegistryVersionSummary[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 export async function login(
@@ -487,4 +537,134 @@ export async function getEnforcementRecord(
     return { ok: true, data: (await response.json()) as EnforcementRecord };
   }
   return { ok: false, status: response.status, message: "Record not found" };
+}
+
+export async function listAuditLogs(params: {
+  page?: number;
+  pageSize?: number;
+  sortBy?: "createdAt" | "actionType";
+  sortDirection?: "ASC" | "DESC";
+  dateFrom?: string;
+  dateTo?: string;
+  actorUserId?: string;
+  actionType?: string;
+}): Promise<{ ok: true; data: AuditLogPage } | { ok: false; status: number; message: string }> {
+  const query = new URLSearchParams();
+  query.set("page", String(params.page ?? 1));
+  query.set("pageSize", String(params.pageSize ?? 50));
+  if (params.sortBy) {
+    query.set("sortBy", params.sortBy);
+  }
+  if (params.sortDirection) {
+    query.set("sortDirection", params.sortDirection);
+  }
+  if (params.dateFrom) {
+    query.set("dateFrom", params.dateFrom);
+  }
+  if (params.dateTo) {
+    query.set("dateTo", params.dateTo);
+  }
+  if (params.actorUserId) {
+    query.set("actorUserId", params.actorUserId);
+  }
+  if (params.actionType) {
+    query.set("actionType", params.actionType);
+  }
+
+  const response = await fetch(`${baseUrl}/audit-logs?${query.toString()}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as AuditLogPage };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to load audit logs",
+  };
+}
+
+export async function getAuditLogEntry(
+  entryId: string,
+): Promise<{ ok: true; data: AuditLogEntry } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/audit-logs/${entryId}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as AuditLogEntry };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Audit entry not found",
+  };
+}
+
+export async function listRegistryVersions(params: {
+  page?: number;
+  pageSize?: number;
+  sortBy?: "createdAt" | "jurisdictionId";
+  sortDirection?: "ASC" | "DESC";
+  jurisdictionId?: string;
+  dateFrom?: string;
+  dateTo?: string;
+  initiatedBy?: string;
+}): Promise<{ ok: true; data: RegistryVersionPage } | { ok: false; status: number; message: string }> {
+  const query = new URLSearchParams();
+  query.set("page", String(params.page ?? 1));
+  query.set("pageSize", String(params.pageSize ?? 50));
+  if (params.sortBy) {
+    query.set("sortBy", params.sortBy);
+  }
+  if (params.sortDirection) {
+    query.set("sortDirection", params.sortDirection);
+  }
+  if (params.jurisdictionId) {
+    query.set("jurisdictionId", params.jurisdictionId);
+  }
+  if (params.dateFrom) {
+    query.set("dateFrom", params.dateFrom);
+  }
+  if (params.dateTo) {
+    query.set("dateTo", params.dateTo);
+  }
+  if (params.initiatedBy) {
+    query.set("initiatedBy", params.initiatedBy);
+  }
+
+  const response = await fetch(`${baseUrl}/registry/versions?${query.toString()}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as RegistryVersionPage };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to load registry versions",
+  };
+}
+
+export async function getRegistryVersion(
+  versionId: string,
+): Promise<{ ok: true; data: RegistryVersionDetail } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/registry/versions/${versionId}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as RegistryVersionDetail };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Registry version not found",
+  };
 }

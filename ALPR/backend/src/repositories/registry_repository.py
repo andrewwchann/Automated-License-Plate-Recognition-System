@@ -1,237 +1,395 @@
 from __future__ import annotations
 
-from collections import defaultdict
-from datetime import datetime
 import json
-import os
-from pathlib import Path
+from datetime import datetime
 
 from models.authorized_plate_record import AuthorizedPlateRecord
 from models.jurisdiction import Jurisdiction
 from models.registry_upload import RegistryUpload
 from models.registry_upload_row_result import RegistryUploadRowResult
 from models.registry_version import RegistryVersion
+from repositories.sqlite_store import get_connection
 
 
 class InMemoryRegistryRepository:
     def __init__(self) -> None:
-        self._state_file = Path(
-            os.environ.get(
-                "ALPR_STATE_FILE",
-                Path(__file__).resolve().parents[2] / ".data" / "registry_state.json",
-            )
-        )
-        self._jurisdictions = self._seed_jurisdictions()
-        self._uploads: dict[str, RegistryUpload] = {}
-        self._records_by_jurisdiction: dict[str, dict[str, AuthorizedPlateRecord]]
-        self._records_by_jurisdiction = defaultdict(dict)
-        self._versions: dict[str, RegistryVersion] = {}
-        self._load_state()
+        self._seed_jurisdictions_if_missing()
 
     def reset_state(self) -> None:
-        self._uploads.clear()
-        self._records_by_jurisdiction.clear()
-        self._versions.clear()
-        self._jurisdictions = self._seed_jurisdictions()
-        self._save_state()
+        with get_connection() as connection:
+            connection.execute("DELETE FROM registry_upload_rows")
+            connection.execute("DELETE FROM registry_records")
+            connection.execute("DELETE FROM registry_versions")
+            connection.execute("DELETE FROM registry_uploads")
+            connection.commit()
+        self._seed_jurisdictions_if_missing()
 
     def list_jurisdictions(self) -> list[Jurisdiction]:
-        return list(self._jurisdictions.values())
+        with get_connection() as connection:
+            rows = connection.execute(
+                "SELECT id, code, name, status FROM jurisdictions ORDER BY code"
+            ).fetchall()
+        return [
+            Jurisdiction(
+                id=row["id"],
+                code=row["code"],
+                name=row["name"],
+                status=row["status"],
+            )
+            for row in rows
+        ]
 
     def save_upload(self, upload: RegistryUpload) -> None:
-        self._uploads[upload.id] = upload
-        self._save_state()
+        with get_connection() as connection:
+            connection.execute(
+                """
+                INSERT OR REPLACE INTO registry_uploads (
+                    id,
+                    jurisdiction_id,
+                    mode,
+                    status,
+                    uploaded_by,
+                    source_file_name,
+                    row_count,
+                    accepted_count,
+                    rejected_count,
+                    duplicate_resolution_summary,
+                    created_at,
+                    updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    upload.id,
+                    upload.jurisdiction_id,
+                    upload.mode,
+                    upload.status,
+                    upload.uploaded_by,
+                    upload.source_file_name,
+                    upload.row_count,
+                    upload.accepted_count,
+                    upload.rejected_count,
+                    upload.duplicate_resolution_summary,
+                    upload.created_at.isoformat(),
+                    upload.updated_at.isoformat(),
+                ),
+            )
+            connection.execute(
+                "DELETE FROM registry_upload_rows WHERE upload_id = ?",
+                (upload.id,),
+            )
+            for result in upload.row_results:
+                connection.execute(
+                    """
+                    INSERT INTO registry_upload_rows (
+                        id,
+                        upload_id,
+                        row_reference,
+                        raw_plate,
+                        normalized_plate,
+                        status,
+                        rejection_reason,
+                        normalization_changed,
+                        normalized_before,
+                        normalized_after,
+                        metadata_snapshot_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        result.id,
+                        result.upload_id,
+                        result.row_reference,
+                        result.raw_plate,
+                        result.normalized_plate,
+                        result.status,
+                        result.rejection_reason,
+                        1 if result.normalization_changed else 0,
+                        result.normalized_before,
+                        result.normalized_after,
+                        json.dumps(result.metadata_snapshot),
+                    ),
+                )
+            connection.commit()
 
     def get_upload(self, upload_id: str) -> RegistryUpload | None:
-        return self._uploads.get(upload_id)
+        with get_connection() as connection:
+            upload_row = connection.execute(
+                """
+                SELECT
+                    id,
+                    jurisdiction_id,
+                    mode,
+                    status,
+                    uploaded_by,
+                    source_file_name,
+                    row_count,
+                    accepted_count,
+                    rejected_count,
+                    duplicate_resolution_summary,
+                    created_at,
+                    updated_at
+                FROM registry_uploads
+                WHERE id = ?
+                """,
+                (upload_id,),
+            ).fetchone()
+            if upload_row is None:
+                return None
+
+            row_results = connection.execute(
+                """
+                SELECT
+                    id,
+                    upload_id,
+                    row_reference,
+                    raw_plate,
+                    normalized_plate,
+                    status,
+                    rejection_reason,
+                    normalization_changed,
+                    normalized_before,
+                    normalized_after,
+                    metadata_snapshot_json
+                FROM registry_upload_rows
+                WHERE upload_id = ?
+                ORDER BY CAST(row_reference AS INTEGER), row_reference
+                """,
+                (upload_id,),
+            ).fetchall()
+
+        return RegistryUpload(
+            id=upload_row["id"],
+            jurisdiction_id=upload_row["jurisdiction_id"],
+            mode=upload_row["mode"],
+            status=upload_row["status"],
+            uploaded_by=upload_row["uploaded_by"],
+            source_file_name=upload_row["source_file_name"],
+            row_count=upload_row["row_count"],
+            accepted_count=upload_row["accepted_count"],
+            rejected_count=upload_row["rejected_count"],
+            duplicate_resolution_summary=upload_row["duplicate_resolution_summary"],
+            row_results=[
+                RegistryUploadRowResult(
+                    id=row["id"],
+                    upload_id=row["upload_id"],
+                    row_reference=row["row_reference"],
+                    raw_plate=row["raw_plate"],
+                    normalized_plate=row["normalized_plate"],
+                    status=row["status"],
+                    rejection_reason=row["rejection_reason"],
+                    normalization_changed=bool(row["normalization_changed"]),
+                    normalized_before=row["normalized_before"],
+                    normalized_after=row["normalized_after"],
+                    metadata_snapshot=json.loads(row["metadata_snapshot_json"]),
+                )
+                for row in row_results
+            ],
+            created_at=datetime.fromisoformat(upload_row["created_at"]),
+            updated_at=datetime.fromisoformat(upload_row["updated_at"]),
+        )
 
     def set_records(
         self,
         jurisdiction_id: str,
         records: list[AuthorizedPlateRecord],
     ) -> None:
-        self._records_by_jurisdiction[jurisdiction_id] = {
-            record.normalized_plate: record for record in records
-        }
-        self._save_state()
+        with get_connection() as connection:
+            connection.execute(
+                "DELETE FROM registry_records WHERE jurisdiction_id = ?",
+                (jurisdiction_id,),
+            )
+            self._insert_or_replace_records(connection, records)
+            connection.commit()
 
     def upsert_records(self, jurisdiction_id: str, records: list[AuthorizedPlateRecord]) -> None:
-        target = self._records_by_jurisdiction[jurisdiction_id]
-        for record in records:
-            target[record.normalized_plate] = record
-        self._save_state()
+        with get_connection() as connection:
+            self._insert_or_replace_records(connection, records)
+            connection.commit()
 
     def list_records(self, jurisdiction_id: str) -> list[AuthorizedPlateRecord]:
-        return list(self._records_by_jurisdiction[jurisdiction_id].values())
+        with get_connection() as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    id,
+                    jurisdiction_id,
+                    normalized_plate,
+                    permit_type,
+                    expiry_date,
+                    zone,
+                    notes,
+                    source_version_id
+                FROM registry_records
+                WHERE jurisdiction_id = ?
+                ORDER BY normalized_plate
+                """,
+                (jurisdiction_id,),
+            ).fetchall()
+        return [
+            AuthorizedPlateRecord(
+                id=row["id"],
+                jurisdiction_id=row["jurisdiction_id"],
+                normalized_plate=row["normalized_plate"],
+                permit_type=row["permit_type"],
+                expiry_date=row["expiry_date"],
+                zone=row["zone"],
+                notes=row["notes"],
+                source_version_id=row["source_version_id"],
+            )
+            for row in rows
+        ]
 
     def save_version(self, version: RegistryVersion) -> None:
-        self._versions[version.id] = version
-        self._save_state()
-
-    def _load_state(self) -> None:
-        if not self._state_file.exists():
-            return
-
-        try:
-            payload = json.loads(self._state_file.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            return
-
-        jurisdictions: dict[str, Jurisdiction] = {}
-        for raw in payload.get("jurisdictions", []):
-            jurisdiction = Jurisdiction(
-                id=raw["id"],
-                code=raw["code"],
-                name=raw["name"],
-                status=raw.get("status", "ACTIVE"),
+        with get_connection() as connection:
+            connection.execute(
+                """
+                INSERT OR REPLACE INTO registry_versions (
+                    id,
+                    jurisdiction_id,
+                    version_label,
+                    committed_by,
+                    committed_at,
+                    source_upload_id,
+                    status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    version.id,
+                    version.jurisdiction_id,
+                    version.version_label,
+                    version.committed_by,
+                    version.committed_at.isoformat(),
+                    version.source_upload_id,
+                    version.status,
+                ),
             )
-            jurisdictions[jurisdiction.id] = jurisdiction
-        if jurisdictions:
-            self._jurisdictions = jurisdictions
+            connection.commit()
 
-        uploads: dict[str, RegistryUpload] = {}
-        for raw in payload.get("uploads", []):
-            row_results = [
-                RegistryUploadRowResult(
-                    id=row["id"],
-                    upload_id=row["upload_id"],
-                    row_reference=row["row_reference"],
-                    raw_plate=row["raw_plate"],
-                    normalized_plate=row.get("normalized_plate"),
-                    status=row["status"],
-                    rejection_reason=row.get("rejection_reason"),
-                    normalization_changed=row.get("normalization_changed", False),
-                    normalized_before=row.get("normalized_before"),
-                    normalized_after=row.get("normalized_after"),
-                    metadata_snapshot=row.get("metadata_snapshot", {}),
+    def list_versions(self, jurisdiction_id: str | None = None) -> list[RegistryVersion]:
+        with get_connection() as connection:
+            if jurisdiction_id:
+                rows = connection.execute(
+                    """
+                    SELECT
+                        id,
+                        jurisdiction_id,
+                        version_label,
+                        committed_by,
+                        committed_at,
+                        source_upload_id,
+                        status
+                    FROM registry_versions
+                    WHERE jurisdiction_id = ?
+                    """,
+                    (jurisdiction_id,),
+                ).fetchall()
+            else:
+                rows = connection.execute(
+                    """
+                    SELECT
+                        id,
+                        jurisdiction_id,
+                        version_label,
+                        committed_by,
+                        committed_at,
+                        source_upload_id,
+                        status
+                    FROM registry_versions
+                    """
+                ).fetchall()
+
+        return [
+            RegistryVersion(
+                id=row["id"],
+                jurisdiction_id=row["jurisdiction_id"],
+                version_label=row["version_label"],
+                committed_by=row["committed_by"],
+                committed_at=datetime.fromisoformat(row["committed_at"]),
+                source_upload_id=row["source_upload_id"],
+                status=row["status"],
+            )
+            for row in rows
+        ]
+
+    def get_version(self, version_id: str) -> RegistryVersion | None:
+        with get_connection() as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    id,
+                    jurisdiction_id,
+                    version_label,
+                    committed_by,
+                    committed_at,
+                    source_upload_id,
+                    status
+                FROM registry_versions
+                WHERE id = ?
+                """,
+                (version_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        return RegistryVersion(
+            id=row["id"],
+            jurisdiction_id=row["jurisdiction_id"],
+            version_label=row["version_label"],
+            committed_by=row["committed_by"],
+            committed_at=datetime.fromisoformat(row["committed_at"]),
+            source_upload_id=row["source_upload_id"],
+            status=row["status"],
+        )
+
+    def _insert_or_replace_records(self, connection, records: list[AuthorizedPlateRecord]) -> None:
+        for record in records:
+            connection.execute(
+                """
+                INSERT INTO registry_records (
+                    id,
+                    jurisdiction_id,
+                    normalized_plate,
+                    permit_type,
+                    expiry_date,
+                    zone,
+                    notes,
+                    source_version_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (jurisdiction_id, normalized_plate)
+                DO UPDATE SET
+                    id = excluded.id,
+                    permit_type = excluded.permit_type,
+                    expiry_date = excluded.expiry_date,
+                    zone = excluded.zone,
+                    notes = excluded.notes,
+                    source_version_id = excluded.source_version_id
+                """,
+                (
+                    record.id,
+                    record.jurisdiction_id,
+                    record.normalized_plate,
+                    record.permit_type,
+                    record.expiry_date,
+                    record.zone,
+                    record.notes,
+                    record.source_version_id,
+                ),
+            )
+
+    def _seed_jurisdictions_if_missing(self) -> None:
+        with get_connection() as connection:
+            count = connection.execute("SELECT COUNT(*) FROM jurisdictions").fetchone()[0]
+            if count > 0:
+                return
+            for jurisdiction in self._seed_jurisdictions().values():
+                connection.execute(
+                    "INSERT INTO jurisdictions (id, code, name, status) VALUES (?, ?, ?, ?)",
+                    (
+                        jurisdiction.id,
+                        jurisdiction.code,
+                        jurisdiction.name,
+                        jurisdiction.status,
+                    ),
                 )
-                for row in raw.get("row_results", [])
-            ]
-            upload = RegistryUpload(
-                id=raw["id"],
-                jurisdiction_id=raw["jurisdiction_id"],
-                mode=raw["mode"],
-                status=raw["status"],
-                uploaded_by=raw["uploaded_by"],
-                source_file_name=raw["source_file_name"],
-                row_count=raw["row_count"],
-                accepted_count=raw["accepted_count"],
-                rejected_count=raw["rejected_count"],
-                duplicate_resolution_summary=raw["duplicate_resolution_summary"],
-                row_results=row_results,
-                created_at=datetime.fromisoformat(raw["created_at"]),
-                updated_at=datetime.fromisoformat(raw["updated_at"]),
-            )
-            uploads[upload.id] = upload
-        self._uploads = uploads
-
-        records_by_jurisdiction: dict[str, dict[str, AuthorizedPlateRecord]] = defaultdict(dict)
-        for jurisdiction_id, raw_records in payload.get("records_by_jurisdiction", {}).items():
-            for raw in raw_records:
-                record = AuthorizedPlateRecord(
-                    id=raw["id"],
-                    jurisdiction_id=raw["jurisdiction_id"],
-                    normalized_plate=raw["normalized_plate"],
-                    permit_type=raw.get("permit_type"),
-                    expiry_date=raw.get("expiry_date"),
-                    zone=raw.get("zone"),
-                    notes=raw.get("notes"),
-                    source_version_id=raw["source_version_id"],
-                )
-                records_by_jurisdiction[jurisdiction_id][record.normalized_plate] = record
-        self._records_by_jurisdiction = records_by_jurisdiction
-
-        versions: dict[str, RegistryVersion] = {}
-        for raw in payload.get("versions", []):
-            version = RegistryVersion(
-                id=raw["id"],
-                jurisdiction_id=raw["jurisdiction_id"],
-                version_label=raw["version_label"],
-                committed_by=raw["committed_by"],
-                committed_at=datetime.fromisoformat(raw["committed_at"]),
-                source_upload_id=raw["source_upload_id"],
-                status=raw["status"],
-            )
-            versions[version.id] = version
-        self._versions = versions
-
-    def _save_state(self) -> None:
-        self._state_file.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "jurisdictions": [
-                {
-                    "id": jurisdiction.id,
-                    "code": jurisdiction.code,
-                    "name": jurisdiction.name,
-                    "status": jurisdiction.status,
-                }
-                for jurisdiction in self._jurisdictions.values()
-            ],
-            "uploads": [
-                {
-                    "id": upload.id,
-                    "jurisdiction_id": upload.jurisdiction_id,
-                    "mode": upload.mode,
-                    "status": upload.status,
-                    "uploaded_by": upload.uploaded_by,
-                    "source_file_name": upload.source_file_name,
-                    "row_count": upload.row_count,
-                    "accepted_count": upload.accepted_count,
-                    "rejected_count": upload.rejected_count,
-                    "duplicate_resolution_summary": upload.duplicate_resolution_summary,
-                    "row_results": [
-                        {
-                            "id": result.id,
-                            "upload_id": result.upload_id,
-                            "row_reference": result.row_reference,
-                            "raw_plate": result.raw_plate,
-                            "normalized_plate": result.normalized_plate,
-                            "status": result.status,
-                            "rejection_reason": result.rejection_reason,
-                            "normalization_changed": result.normalization_changed,
-                            "normalized_before": result.normalized_before,
-                            "normalized_after": result.normalized_after,
-                            "metadata_snapshot": result.metadata_snapshot,
-                        }
-                        for result in upload.row_results
-                    ],
-                    "created_at": upload.created_at.isoformat(),
-                    "updated_at": upload.updated_at.isoformat(),
-                }
-                for upload in self._uploads.values()
-            ],
-            "records_by_jurisdiction": {
-                jurisdiction_id: [
-                    {
-                        "id": record.id,
-                        "jurisdiction_id": record.jurisdiction_id,
-                        "normalized_plate": record.normalized_plate,
-                        "permit_type": record.permit_type,
-                        "expiry_date": record.expiry_date,
-                        "zone": record.zone,
-                        "notes": record.notes,
-                        "source_version_id": record.source_version_id,
-                    }
-                    for record in records.values()
-                ]
-                for jurisdiction_id, records in self._records_by_jurisdiction.items()
-            },
-            "versions": [
-                {
-                    "id": version.id,
-                    "jurisdiction_id": version.jurisdiction_id,
-                    "version_label": version.version_label,
-                    "committed_by": version.committed_by,
-                    "committed_at": version.committed_at.isoformat(),
-                    "source_upload_id": version.source_upload_id,
-                    "status": version.status,
-                }
-                for version in self._versions.values()
-            ],
-        }
-        temp_file = self._state_file.with_suffix(".tmp")
-        temp_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        temp_file.replace(self._state_file)
+            connection.commit()
 
     def _seed_jurisdictions(self) -> dict[str, Jurisdiction]:
         first = Jurisdiction(

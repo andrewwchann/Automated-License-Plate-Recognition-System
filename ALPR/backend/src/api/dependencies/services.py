@@ -1,8 +1,10 @@
+from repositories.audit_repository import AuditRepository
 from repositories.constraint_repository import InMemoryConstraintRepository
 from repositories.format_rule_repository import InMemoryFormatRuleRepository
 from repositories.record_repository import RecordRepository
 from repositories.registry_repository import InMemoryRegistryRepository
 from repositories.user_repository import InMemoryUserRepository
+from services.audit_history_service import AuditHistoryService
 from services.audit_service import InMemoryAuditService
 from services.auth_service import InMemoryAuthService
 from services.constraint_rule_service import ConstraintRuleService
@@ -19,8 +21,17 @@ _constraint_repository = InMemoryConstraintRepository()
 _format_rule_repository = InMemoryFormatRuleRepository()
 _registry_upload_service = RegistryUploadService(repository=_registry_repository)
 _record_repository = RecordRepository(registry_repository=_registry_repository)
+_audit_repository = AuditRepository(
+    audit_service=_audit_service,
+    registry_repository=_registry_repository,
+    user_repository=_user_repository,
+)
 _record_review_service = RecordReviewService(
     repository=_record_repository,
+    audit_service=_audit_service,
+)
+_audit_history_service = AuditHistoryService(
+    repository=_audit_repository,
     audit_service=_audit_service,
 )
 _constraint_rule_service = ConstraintRuleService(
@@ -55,6 +66,10 @@ def get_registry_upload_service() -> RegistryUploadService:
 
 def get_record_review_service() -> RecordReviewService:
     return _record_review_service
+
+
+def get_audit_history_service() -> AuditHistoryService:
+    return _audit_history_service
 
 
 def get_constraint_rule_service() -> ConstraintRuleService:
