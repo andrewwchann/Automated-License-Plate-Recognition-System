@@ -26,7 +26,9 @@ class ConstraintRuleService:
     def get_constraints(self, jurisdiction_id: str) -> ConstraintSetResponse | None:
         if not self._jurisdiction_exists(jurisdiction_id):
             return None
-        constraint_set = self._repository.get_or_create_default(jurisdiction_id)
+        constraint_set = self._repository.get_constraint_set(jurisdiction_id)
+        if constraint_set is None:
+            return None
         return self._to_response(constraint_set)
 
     def save_constraints(
@@ -44,14 +46,15 @@ class ConstraintRuleService:
             allowed,
         )
 
-        current = self._repository.get_or_create_default(jurisdiction_id)
+        current = self._repository.get_constraint_set(jurisdiction_id)
         changed = (
-            current.allowed_characters != allowed
+            current is None
+            or current.allowed_characters != allowed
             or current.forbidden_substitution_groups != forbidden_groups
         )
-        next_version = current.version + 1 if changed else current.version
+        next_version = 1 if current is None else (current.version + 1 if changed else current.version)
         saved = JurisdictionConstraintSet(
-            id=str(uuid4()) if changed else current.id,
+            id=str(uuid4()) if current is None or changed else current.id,
             jurisdiction_id=jurisdiction_id,
             allowed_characters=allowed,
             forbidden_substitution_groups=forbidden_groups,

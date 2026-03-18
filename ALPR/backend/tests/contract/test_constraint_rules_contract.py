@@ -1,6 +1,11 @@
 from fastapi.testclient import TestClient
 
+from api.dependencies.services import get_constraint_rule_service
 from app import app
+
+
+def setup_function() -> None:
+    get_constraint_rule_service().reset_state()
 
 
 def test_get_jurisdiction_constraints_contract() -> None:
@@ -8,15 +13,8 @@ def test_get_jurisdiction_constraints_contract() -> None:
 
     response = client.get("/jurisdictions/1ecde7a2-7f95-42e3-9cdb-0f590ffea28a/constraints")
 
-    assert response.status_code == 200
-    payload = response.json()
-    assert set(payload.keys()) == {
-        "id",
-        "allowedCharacters",
-        "forbiddenSubstitutionGroups",
-        "syncStatus",
-        "version",
-    }
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Constraint set not configured"
 
 
 def test_save_jurisdiction_constraints_contract() -> None:

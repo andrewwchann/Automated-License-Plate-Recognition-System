@@ -110,7 +110,16 @@ describe("record review pages", () => {
     fireEvent.change(screen.getByLabelText(/plate/i), { target: { value: "AAA" } });
     fireEvent.change(screen.getByLabelText(/permit/i), { target: { value: "staff" } });
     fireEvent.change(screen.getByLabelText(/zone/i), { target: { value: "A1" } });
+    fireEvent.change(screen.getByLabelText(/page size/i), { target: { value: "100" } });
     fireEvent.change(screen.getByLabelText(/sort by/i), { target: { value: "expiryDate" } });
+
+    await waitFor(() => {
+      const urls = fetchMock.mock.calls.map(([input]) =>
+        typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url,
+      );
+      expect(urls.some((url) => url.includes("pageSize=100"))).toBe(true);
+    });
+
     fireEvent.click(screen.getByRole("button", { name: /remove filters/i }));
     fireEvent.click(screen.getByRole("button", { name: /view details/i }));
 

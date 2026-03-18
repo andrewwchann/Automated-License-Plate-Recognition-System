@@ -5,6 +5,7 @@ import { AccessDeniedPage } from "../pages/AccessDeniedPage";
 import { AdminDashboardPage } from "../pages/AdminDashboardPage";
 import { EnforcementRecordsPage } from "../pages/EnforcementRecordsPage";
 import { JurisdictionConstraintsPage } from "../pages/JurisdictionConstraintsPage";
+import { JurisdictionFormatRulesPage } from "../pages/JurisdictionFormatRulesPage";
 import { LoginPage } from "../pages/LoginPage";
 import { RegistryRecordsPage } from "../pages/RegistryRecordsPage";
 import { RegistryUploadPage } from "../pages/RegistryUploadPage";
@@ -34,6 +35,10 @@ export function AppRoutes() {
           <Route
             path="/jurisdictions/constraints"
             element={<JurisdictionConstraintsPage />}
+          />
+          <Route
+            path="/jurisdictions/format-rules"
+            element={<JurisdictionFormatRulesPage />}
           />
           <Route path="/enforcement/records" element={<EnforcementRecordsPage />} />
         </Route>

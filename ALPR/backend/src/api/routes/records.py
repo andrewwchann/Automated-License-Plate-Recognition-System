@@ -18,7 +18,7 @@ PageSizeQuery = Annotated[int, Query(ge=1, le=100)]
 def list_registry_records(
     service: RecordReviewServiceDep,
     page: PageQuery = 1,
-    pageSize: PageSizeQuery = 25,
+    pageSize: PageSizeQuery = 50,
     sortBy: str | None = None,
     sortDirection: str = "DESC",
     jurisdictionId: str | None = None,

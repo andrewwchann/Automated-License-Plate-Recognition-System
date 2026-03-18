@@ -17,6 +17,7 @@ export function RegistryRecordsPage() {
   const [selectedZone, setSelectedZone] = useState("");
   const [sortBy, setSortBy] = useState<"expiryDate" | "normalizedPlate">("expiryDate");
   const [sortDirection, setSortDirection] = useState<"ASC" | "DESC">("ASC");
+  const [pageSize, setPageSize] = useState<25 | 50 | 100>(50);
   const [permitOptions, setPermitOptions] = useState<string[]>([]);
   const [zoneOptions, setZoneOptions] = useState<string[]>([]);
   const [detail, setDetail] = useState<RegistryRecord | null>(null);
@@ -30,6 +31,7 @@ export function RegistryRecordsPage() {
       notes: notesQuery,
       permitType: selectedPermit,
       zone: selectedZone,
+      pageSize,
       sortBy,
       sortDirection,
     });
@@ -66,13 +68,14 @@ export function RegistryRecordsPage() {
       void loadRecords();
     }, 180);
     return () => clearTimeout(timer);
-  }, [plateQuery, notesQuery, selectedPermit, selectedZone, sortBy, sortDirection]);
+  }, [plateQuery, notesQuery, selectedPermit, selectedZone, pageSize, sortBy, sortDirection]);
 
   function removeFilters() {
     setPlateQuery("");
     setNotesQuery("");
     setSelectedPermit("");
     setSelectedZone("");
+    setPageSize(50);
     setSortBy("expiryDate");
     setSortDirection("ASC");
     setDetail(null);
@@ -186,6 +189,20 @@ export function RegistryRecordsPage() {
             >
               <option value="ASC">Ascending</option>
               <option value="DESC">Descending</option>
+            </select>
+
+            <label className="field-label" htmlFor="registry-page-size">
+              Page size
+            </label>
+            <select
+              className="field-input"
+              id="registry-page-size"
+              value={pageSize}
+              onChange={(event) => setPageSize(Number(event.target.value) as 25 | 50 | 100)}
+            >
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
             </select>
 
             <button

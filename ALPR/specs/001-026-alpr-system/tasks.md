@@ -248,18 +248,18 @@ changing the active rules.
 
 #### Tests for User Story 6
 
-- [ ] T073 [P] [US6] Add contract tests for jurisdiction format-rule get and save endpoints in `backend/tests/contract/test_format_rules_contract.py`
-- [ ] T074 [P] [US6] Add backend integration tests for token-pattern validation, normalized-form checks, and conflict blocking in `backend/tests/integration/test_format_rules_flow.py`
-- [ ] T075 [P] [US6] Add admin-web unit tests for format-rule editing and validation feedback in `admin-web/tests/unit/jurisdiction-format-rules-page.test.tsx`
-- [ ] T076 [P] [US6] Add Playwright coverage for saving valid rules and rejecting conflicting rule edits in `admin-web/tests/e2e/jurisdiction-format-rules.spec.ts`
+- [X] T073 [P] [US6] Add contract tests for jurisdiction format-rule get and save endpoints in `backend/tests/contract/test_format_rules_contract.py`
+- [X] T074 [P] [US6] Add backend integration tests for token-pattern validation, normalized-form checks, and conflict blocking in `backend/tests/integration/test_format_rules_flow.py`
+- [X] T075 [P] [US6] Add admin-web unit tests for format-rule editing and validation feedback in `admin-web/tests/unit/jurisdiction-format-rules-page.test.tsx`
+- [X] T076 [P] [US6] Add Playwright coverage for saving valid rules and rejecting conflicting rule edits in `admin-web/tests/e2e/jurisdiction-format-rules.spec.ts`
 
 #### Implementation for User Story 6
 
-- [ ] T077 [P] [US6] Create the `JurisdictionFormatRuleSet` model and schemas in `backend/src/models/jurisdiction_format_rule_set.py` and `backend/src/api/schemas/format_rules.py`
-- [ ] T078 [P] [US6] Implement format-rule persistence and active-version lookup in `backend/src/repositories/format_rule_repository.py`
-- [ ] T079 [US6] Implement structured token parsing, normalized-form validation, and conflict enforcement in `backend/src/services/format_rule_service.py`
-- [ ] T080 [US6] Implement jurisdiction format-rule routes in `backend/src/api/routes/jurisdiction_format_rules.py`
-- [ ] T081 [US6] Implement the jurisdiction format rules page and token-pattern editor in `admin-web/src/pages/JurisdictionFormatRulesPage.tsx` and `admin-web/src/components/rules/FormatPatternEditor.tsx`
+- [X] T077 [P] [US6] Create the `JurisdictionFormatRuleSet` model and schemas in `backend/src/models/jurisdiction_format_rule_set.py` and `backend/src/api/schemas/format_rules.py`
+- [X] T078 [P] [US6] Implement format-rule persistence and active-version lookup in `backend/src/repositories/format_rule_repository.py`
+- [X] T079 [US6] Implement structured token parsing, normalized-form validation, and conflict enforcement in `backend/src/services/format_rule_service.py`
+- [X] T080 [US6] Implement jurisdiction format-rule routes in `backend/src/api/routes/jurisdiction_format_rules.py`
+- [X] T081 [US6] Implement the jurisdiction format rules page and token-pattern editor in `admin-web/src/pages/JurisdictionFormatRulesPage.tsx` and `admin-web/src/components/rules/FormatPatternEditor.tsx`
 
 **Checkpoint**: Format and length rule management is independently functional
 and consistent with the validated normalization policy.

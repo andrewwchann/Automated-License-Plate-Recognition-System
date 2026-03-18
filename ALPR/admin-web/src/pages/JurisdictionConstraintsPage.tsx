@@ -17,6 +17,7 @@ export function JurisdictionConstraintsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
 
   useEffect(() => {
     void (async () => {
@@ -42,12 +43,23 @@ export function JurisdictionConstraintsPage() {
       return;
     }
     void (async () => {
+      setError(null);
+      setInfo(null);
       const result = await getJurisdictionConstraints(jurisdictionId);
       if (!result.ok) {
+        if (result.status === 404) {
+          setAllowedCharactersInput("");
+          setForbiddenSubstitutionGroups([]);
+          setSyncStatus(null);
+          setVersion(null);
+          setInfo("No constraints configured yet for this jurisdiction.");
+          return;
+        }
         setError(result.message);
         return;
       }
       setError(null);
+      setInfo(null);
       setAllowedCharactersInput(result.data.allowedCharacters.join(", "));
       setForbiddenSubstitutionGroups(result.data.forbiddenSubstitutionGroups);
       setSyncStatus(result.data.syncStatus);
@@ -76,6 +88,7 @@ export function JurisdictionConstraintsPage() {
       setError(result.message);
       return;
     }
+    setInfo(null);
     setSyncStatus(result.data.syncStatus);
     setVersion(result.data.version);
     setAllowedCharactersInput(result.data.allowedCharacters.join(", "));
@@ -148,6 +161,7 @@ export function JurisdictionConstraintsPage() {
           {error}
         </p>
       ) : null}
+      {!error && info ? <p style={{ marginTop: "0.5rem" }}>{info}</p> : null}
     </main>
   );
 }

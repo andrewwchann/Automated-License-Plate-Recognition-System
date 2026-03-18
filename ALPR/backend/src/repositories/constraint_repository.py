@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from uuid import uuid4
 
 from models.jurisdiction_constraint_set import JurisdictionConstraintSet
 
@@ -29,22 +28,6 @@ class InMemoryConstraintRepository:
     def save_constraint_set(self, constraint_set: JurisdictionConstraintSet) -> None:
         self._sets_by_jurisdiction[constraint_set.jurisdiction_id] = constraint_set
         self._save_state()
-
-    def get_or_create_default(self, jurisdiction_id: str) -> JurisdictionConstraintSet:
-        existing = self.get_constraint_set(jurisdiction_id)
-        if existing:
-            return existing
-
-        default = JurisdictionConstraintSet(
-            id=str(uuid4()),
-            jurisdiction_id=jurisdiction_id,
-            allowed_characters=list("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"),
-            forbidden_substitution_groups=[],
-            sync_status="SYNCED",
-            version=1,
-        )
-        self.save_constraint_set(default)
-        return default
 
     def _load_state(self) -> None:
         if not self._state_file.exists():

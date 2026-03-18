@@ -74,6 +74,15 @@ export interface ConstraintSet {
   version: number;
 }
 
+export interface FormatRuleSet {
+  id: string;
+  minLength: number;
+  maxLength: number;
+  patterns: string[];
+  syncStatus: "SYNCED" | "PENDING_SYNC";
+  version: number;
+}
+
 export interface RegistryRecord {
   id: string;
   jurisdictionId: string;
@@ -171,7 +180,12 @@ export async function getJurisdictionConstraints(
   if (response.status === 200) {
     return { ok: true, data: (await response.json()) as ConstraintSet };
   }
-  return { ok: false, status: response.status, message: "Failed to load constraints" };
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to load constraints",
+  };
 }
 
 export async function saveJurisdictionConstraints(
@@ -192,6 +206,45 @@ export async function saveJurisdictionConstraints(
     ok: false,
     status: response.status,
     message: body?.detail ?? "Failed to save constraints",
+  };
+}
+
+export async function getJurisdictionFormatRules(
+  jurisdictionId: string,
+): Promise<{ ok: true; data: FormatRuleSet } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/jurisdictions/${jurisdictionId}/format-rules`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as FormatRuleSet };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to load format rules",
+  };
+}
+
+export async function saveJurisdictionFormatRules(
+  jurisdictionId: string,
+  payload: Pick<FormatRuleSet, "minLength" | "maxLength" | "patterns">,
+): Promise<{ ok: true; data: FormatRuleSet } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/jurisdictions/${jurisdictionId}/format-rules`, {
+    method: "PUT",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as FormatRuleSet };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to save format rules",
   };
 }
 
@@ -282,7 +335,7 @@ export async function listRegistryRecords(params: {
 }): Promise<{ ok: true; data: RegistryRecordPage } | { ok: false; status: number; message: string }> {
   const query = new URLSearchParams();
   query.set("page", String(params.page ?? 1));
-  query.set("pageSize", String(params.pageSize ?? 25));
+  query.set("pageSize", String(params.pageSize ?? 50));
   if (params.search) {
     query.set("search", params.search);
   }

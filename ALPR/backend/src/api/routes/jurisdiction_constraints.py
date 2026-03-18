@@ -20,7 +20,7 @@ def get_jurisdiction_constraints(
 ) -> JSONResponse:
     response = service.get_constraints(jurisdiction_id)
     if response is None:
-        return JSONResponse(status_code=404, content={"detail": "Jurisdiction not found"})
+        return JSONResponse(status_code=404, content={"detail": "Constraint set not configured"})
     return JSONResponse(status_code=200, content=response.model_dump(mode="json"))
 
 

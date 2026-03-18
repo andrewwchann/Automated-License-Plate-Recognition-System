@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes.auth import router as auth_router
 from api.routes.jurisdiction_constraints import router as jurisdiction_constraints_router
+from api.routes.jurisdiction_format_rules import router as jurisdiction_format_rules_router
 from api.routes.jurisdictions import router as jurisdictions_router
 from api.routes.records import router as records_router
 from api.routes.registry_uploads import router as registry_upload_router
@@ -18,6 +19,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(jurisdictions_router)
 app.include_router(jurisdiction_constraints_router)
+app.include_router(jurisdiction_format_rules_router)
 app.include_router(registry_upload_router)
 app.include_router(records_router)
 
