@@ -39,13 +39,17 @@ export function LoginPage() {
   }
 
   return (
-    <main style={{ padding: "1.5rem", maxWidth: "30rem" }}>
-      <h1>Sign In</h1>
-      <p>Use your admin credentials to access registry management workflows.</p>
+    <main className="page-wrap">
+      <section className="card auth-card">
+        <h1>Sign In</h1>
+        <p>Use your admin credentials to access registry management workflows.</p>
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="identifier">Email</label>
+        <form onSubmit={handleSubmit} className="form-grid">
+          <label className="field-label" htmlFor="identifier">
+            Email
+          </label>
         <input
+          className="field-input"
           id="identifier"
           name="identifier"
           type="email"
@@ -54,8 +58,11 @@ export function LoginPage() {
           required
         />
 
-        <label htmlFor="password">Password</label>
+          <label className="field-label" htmlFor="password">
+            Password
+          </label>
         <input
+          className="field-input"
           id="password"
           name="password"
           type="password"
@@ -64,18 +71,21 @@ export function LoginPage() {
           required
         />
 
-        <div style={{ marginTop: "1rem" }}>
-          <button type="submit" disabled={submitting}>
+          <button className="primary-btn" type="submit" disabled={submitting}>
             {submitting ? "Signing in..." : "Sign In"}
           </button>
-        </div>
-      </form>
+        </form>
 
-      <p style={{ marginTop: "1rem" }}>
-        <a href={passwordResetUrl}>Forgot password?</a>
-      </p>
+        <p style={{ marginTop: "0.9rem" }}>
+          <a href={passwordResetUrl}>Forgot password?</a>
+        </p>
 
-      {error ? <p role="alert">{error}</p> : null}
+        {error ? (
+          <p className="alert" role="alert">
+            {error}
+          </p>
+        ) : null}
+      </section>
     </main>
   );
 }

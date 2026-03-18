@@ -101,3 +101,4 @@
 {"session_id":"019d01ea-5097-7f81-813f-180cf0d3b4d9","ts":1773855459,"text":"How do I run and test this backend?"}
 {"session_id":"019d01ea-5097-7f81-813f-180cf0d3b4d9","ts":1773855510,"text":"But can I visit the site in my browser?"}
 {"session_id":"019d01ea-5097-7f81-813f-180cf0d3b4d9","ts":1773855939,"text":"I put in the credentials and pressed login and in the log it said INFO:     127.0.0.1:59029 - \"OPTIONS /auth/login HTTP/1.1\" 405 Method Not Allowed"}
+{"session_id":"019d01ea-5097-7f81-813f-180cf0d3b4d9","ts":1773860414,"text":"Right now it is very ugly. Let's decide on some styling to add, and then we can continue using it in the future for consistency. I'm thinking blue as a primary color"}

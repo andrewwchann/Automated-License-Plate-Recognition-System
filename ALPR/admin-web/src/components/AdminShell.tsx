@@ -2,14 +2,18 @@ import { Link, Outlet } from "react-router-dom";
 
 export function AdminShell() {
   return (
-    <div style={{ padding: "1.5rem" }}>
-      <header>
-        <h1>ALPR Admin Portal</h1>
+    <div className="app-shell">
+      <header className="topbar">
+        <h1 className="brand">ALPR Admin Portal</h1>
         <nav aria-label="Primary">
-          <Link to="/admin">Dashboard</Link>
+          <Link className="nav-link" to="/admin">
+            Dashboard
+          </Link>
         </nav>
       </header>
-      <Outlet />
+      <div className="content-wrap">
+        <Outlet />
+      </div>
     </div>
   );
 }

@@ -5105,3 +5105,374 @@
   }
 }
 2026-03-18T17:51:03.875560Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T17:56:23.230757Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T17:56:23.230961Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T17:58:29.448079Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T17:58:29.448467Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T18:19:36.143861Z ERROR codex_core::auth: Failed to refresh token: error sending request for url (https://auth.openai.com/oauth/token)
+2026-03-18T18:33:52.247698Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T18:33:52.247834Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T18:48:05.158335Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T18:48:05.158443Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T18:56:09.813076Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T18:56:09.813198Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T18:57:09.629099Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T18:57:09.629168Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T18:58:09.631319Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T18:58:09.631446Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T18:59:09.641253Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T18:59:09.641366Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:00:09.972153Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:00:09.972276Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:00:14.015152Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}: codex_core::codex: new
+2026-03-18T19:00:14.018122Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T19:00:14.018154Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23f-7f13-8c83-46287709334d"}: codex_core::codex: new
+2026-03-18T19:00:14.018159Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23f-7f13-8c83-46287709334d"}: codex_core::codex: close time.busy=2.96µs time.idle=1.62µs
+2026-03-18T19:00:14.203319Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:00:14.203391Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:00:32.769415Z  WARN session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::codex: stream disconnected - retrying sampling request (1/5 in 197ms)...
+2026-03-18T19:00:33.101597Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:00:33.101925Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:00:48.618893Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd \"/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR\" && sed -n '1,220p' admin-web/src/main.tsx"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:00:48.670094Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd \"/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR\" && sed -n '1,240p' admin-web/src/pages/LoginPage.tsx"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:00:48.670270Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd \"/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR\" && sed -n '1,240p' admin-web/src/components/AdminShell.tsx && sed -n '1,200p' admin-web/src/pages/AdminDashboardPage.tsx && sed -n '1,180p' admin-web/src/pages/AccessDeniedPage.tsx"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:00:48.867476Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:00:48.867566Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:01:09.619264Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:01:09.619369Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:01:22.696938Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd \"/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR\" && mkdir -p admin-web/src/styles && cat > admin-web/src/styles/theme.css <<'EOF'\n@import url(\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap\");\n\n:root {\n  --bg-start: #eef5ff;\n  --bg-end: #dce9ff;\n  --surface: #ffffff;\n  --surface-soft: #f6f9ff;\n  --ink: #10213f;\n  --ink-muted: #425677;\n  --primary-500: #2067d8;\n  --primary-600: #1556bf;\n  --primary-700: #0f469f;\n  --border: #c9d9f7;\n  --danger: #b6334b;\n  --ring: rgba(32, 103, 216, 0.28);\n  --shadow-lg: 0 22px 48px -28px rgba(17, 51, 102, 0.42);\n  --radius-lg: 20px;\n  --radius-md: 12px;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: \"IBM Plex Sans\", \"Segoe UI\", sans-serif;\n  color: var(--ink);\n  background: radial-gradient(circle at 15% 15%, #ffffff 0%, var(--bg-start) 44%, var(--bg-end) 100%);\n  min-height: 100vh;\n}\n\nh1,\nh2,\nh3 {\n  font-family: \"Space Grotesk\", \"Trebuchet MS\", sans-serif;\n  margin: 0;\n  letter-spacing: 0.01em;\n}\n\np {\n  margin: 0;\n  color: var(--ink-muted);\n}\n\na {\n  color: var(--primary-700);\n  text-decoration: none;\n}\n\na:hover {\n  text-decoration: underline;\n}\n\n.page-wrap {\n  min-height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n}\n\n.card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: var(--radius-lg);\n  box-shadow: var(--shadow-lg);\n}\n\n.auth-card {\n  width: min(100%, 480px);\n  padding: 28px;\n  animation: raise-in 220ms ease-out;\n}\n\n.auth-card h1 {\n  margin-bottom: 10px;\n}\n\n.auth-card p {\n  margin-bottom: 20px;\n}\n\n.form-grid {\n  display: grid;\n  gap: 12px;\n}\n\n.field-label {\n  font-size: 0.9rem;\n  font-weight: 600;\n  color: var(--ink);\n}\n\n.field-input {\n  width: 100%;\n  border: 1px solid var(--border);\n  border-radius: var(--radius-md);\n  padding: 11px 12px;\n  font-size: 0.98rem;\n  color: var(--ink);\n  background: var(--surface-soft);\n}\n\n.field-input:focus {\n  outline: none;\n  border-color: var(--primary-500);\n  box-shadow: 0 0 0 3px var(--ring);\n  background: #fff;\n}\n\n.primary-btn {\n  margin-top: 4px;\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-md);\n  background: linear-gradient(160deg, var(--primary-500), var(--primary-700));\n  color: #fff;\n  font-weight: 600;\n  padding: 12px 14px;\n  cursor: pointer;\n}\n\n.primary-btn:hover {\n  filter: brightness(1.05);\n}\n\n.primary-btn:disabled {\n  cursor: not-allowed;\n  opacity: 0.75;\n}\n\n.alert {\n  margin-top: 14px;\n  color: var(--danger);\n  font-size: 0.94rem;\n  font-weight: 500;\n}\n\n.app-shell {\n  min-height: 100vh;\n  display: grid;\n  grid-template-rows: auto 1fr;\n}\n\n.topbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 18px 28px;\n  border-bottom: 1px solid var(--border);\n  background: rgba(255, 255, 255, 0.9);\n  backdrop-filter: blur(8px);\n}\n\n.brand {\n  color: var(--primary-700);\n  font-size: 1.3rem;\n}\n\n.nav-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-weight: 600;\n}\n\n.content-wrap {\n  width: min(980px, 100% - 36px);\n  margin: 22px auto;\n}\n\n.panel {\n  padding: 24px;\n}\n\n@media (max-width: 640px) {\n  .topbar {\n    padding: 14px 16px;\n  }\n\n  .content-wrap {\n    width: calc(100% - 20px);\n    margin: 14px auto;\n  }\n\n  .auth-card {\n    padding: 22px;\n  }\n}\n\n@keyframes raise-in {\n  from {\n    transform: translateY(8px);\n    opacity: 0;\n  }\n  to {\n    transform: translateY(0);\n    opacity: 1;\n  }\n}\nEOF"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:01:22.916606Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:01:22.916800Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:01:28.070658Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: /Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/admin-web/src/main.tsx
+@@
+ import React from "react";
+ import ReactDOM from "react-dom/client";
+ import { BrowserRouter } from "react-router-dom";
+ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+ import { AppRoutes } from "./routes";
++import "./styles/theme.css";
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:01:28.345383Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:01:28.345430Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:01:41.731710Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: /Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/admin-web/src/pages/LoginPage.tsx
+@@
+   return (
+-    <main style={{ padding: "1.5rem", maxWidth: "30rem" }}>
+-      <h1>Sign In</h1>
+-      <p>Use your admin credentials to access registry management workflows.</p>
+-
+-      <form onSubmit={handleSubmit}>
+-        <label htmlFor="identifier">Email</label>
++    <main className="page-wrap">
++      <section className="card auth-card">
++        <h1>Sign In</h1>
++        <p>Use your admin credentials to access registry management workflows.</p>
++
++        <form onSubmit={handleSubmit} className="form-grid">
++          <label className="field-label" htmlFor="identifier">
++            Email
++          </label>
+         <input
++          className="field-input"
+           id="identifier"
+           name="identifier"
+           type="email"
+@@
+           onChange={(event) => setIdentifier(event.target.value)}
+           required
+         />
+ 
+-        <label htmlFor="password">Password</label>
++          <label className="field-label" htmlFor="password">
++            Password
++          </label>
+         <input
++          className="field-input"
+           id="password"
+           name="password"
+           type="password"
+@@
+           onChange={(event) => setPassword(event.target.value)}
+           required
+         />
+ 
+-        <div style={{ marginTop: "1rem" }}>
+-          <button type="submit" disabled={submitting}>
++          <button className="primary-btn" type="submit" disabled={submitting}>
+             {submitting ? "Signing in..." : "Sign In"}
+           </button>
+-        </div>
+-      </form>
++        </form>
+ 
+-      <p style={{ marginTop: "1rem" }}>
+-        <a href={passwordResetUrl}>Forgot password?</a>
+-      </p>
++        <p style={{ marginTop: "0.9rem" }}>
++          <a href={passwordResetUrl}>Forgot password?</a>
++        </p>
+ 
+-      {error ? <p role="alert">{error}</p> : null}
++        {error ? (
++          <p className="alert" role="alert">
++            {error}
++          </p>
++        ) : null}
++      </section>
+     </main>
+   );
+ }
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:01:41.979607Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:01:41.979658Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:01:47.399728Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: /Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/admin-web/src/components/AdminShell.tsx
+@@
+ export function AdminShell() {
+   return (
+-    <div style={{ padding: "1.5rem" }}>
+-      <header>
+-        <h1>ALPR Admin Portal</h1>
++    <div className="app-shell">
++      <header className="topbar">
++        <h1 className="brand">ALPR Admin Portal</h1>
+         <nav aria-label="Primary">
+-          <Link to="/admin">Dashboard</Link>
++          <Link className="nav-link" to="/admin">
++            Dashboard
++          </Link>
+         </nav>
+       </header>
+-      <Outlet />
++      <div className="content-wrap">
++        <Outlet />
++      </div>
+     </div>
+   );
+ }
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:01:47.681653Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:01:47.681703Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:01:52.463423Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: /Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/admin-web/src/pages/AdminDashboardPage.tsx
+@@
+ export function AdminDashboardPage() {
+   return (
+-    <main>
++    <main className="card panel">
+       <h2>Admin Dashboard</h2>
+       <p>Authenticated admin access is active.</p>
+     </main>
+   );
+ }
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:01:52.792371Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:01:52.792416Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:01:58.170363Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: /Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/admin-web/src/pages/AccessDeniedPage.tsx
+@@
+ export function AccessDeniedPage() {
+   return (
+-    <main style={{ padding: "1.5rem" }}>
+-      <h1>Access denied</h1>
+-      <p>Your account is authenticated but does not have admin access.</p>
++    <main className="page-wrap">
++      <section className="card auth-card">
++        <h1>Access denied</h1>
++        <p>Your account is authenticated but does not have admin access.</p>
++      </section>
+     </main>
+   );
+ }
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:01:58.786325Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:01:58.786390Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:02:06.808530Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd \"/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/admin-web\" && npm test && npm run build","yield_time_ms":120000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T19:02:09.635661Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:02:09.635691Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:02:12.095773Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:02:12.095799Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:02:23.408527Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d0251-e23e-77d3-9f46-c9f842a50b28 model=gpt-5.3-codex}: codex_core::tasks: close time.busy=591ms time.idle=129s
+2026-03-18T19:02:23.408537Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d0251-e23e-77d3-9f46-c9f842a50b28"}: codex_core::codex: close time.busy=2.96ms time.idle=129s
+2026-03-18T19:03:27.109963Z ERROR codex_core::auth: Failed to refresh token: error sending request for url (https://auth.openai.com/oauth/token)
+2026-03-18T19:04:09.933034Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:04:09.933145Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:05:09.571889Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:05:09.571993Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T19:06:09.570206Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T19:06:09.570253Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
