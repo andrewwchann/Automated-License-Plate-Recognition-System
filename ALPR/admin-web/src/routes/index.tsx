@@ -4,6 +4,7 @@ import { isAdminAuthenticated } from "../lib/auth";
 import { AccessDeniedPage } from "../pages/AccessDeniedPage";
 import { AdminDashboardPage } from "../pages/AdminDashboardPage";
 import { EnforcementRecordsPage } from "../pages/EnforcementRecordsPage";
+import { JurisdictionConstraintsPage } from "../pages/JurisdictionConstraintsPage";
 import { LoginPage } from "../pages/LoginPage";
 import { RegistryRecordsPage } from "../pages/RegistryRecordsPage";
 import { RegistryUploadPage } from "../pages/RegistryUploadPage";
@@ -30,6 +31,10 @@ export function AppRoutes() {
             element={<RegistryUploadReviewPage />}
           />
           <Route path="/registry/records" element={<RegistryRecordsPage />} />
+          <Route
+            path="/jurisdictions/constraints"
+            element={<JurisdictionConstraintsPage />}
+          />
           <Route path="/enforcement/records" element={<EnforcementRecordsPage />} />
         </Route>
       </Route>

@@ -219,18 +219,18 @@ prior active set remains intact.
 
 #### Tests for User Story 5
 
-- [ ] T064 [P] [US5] Add contract tests for jurisdiction constraint get and save endpoints in `backend/tests/contract/test_constraint_rules_contract.py`
-- [ ] T065 [P] [US5] Add backend integration tests for conflict validation, unsupported characters, and pending-sync saves in `backend/tests/integration/test_constraint_rules_flow.py`
-- [ ] T066 [P] [US5] Add admin-web unit tests for constraint form validation and pending-sync status rendering in `admin-web/tests/unit/jurisdiction-constraints-page.test.tsx`
-- [ ] T067 [P] [US5] Add Playwright coverage for editing and blocking invalid constraint changes in `admin-web/tests/e2e/jurisdiction-constraints.spec.ts`
+- [X] T064 [P] [US5] Add contract tests for jurisdiction constraint get and save endpoints in `backend/tests/contract/test_constraint_rules_contract.py`
+- [X] T065 [P] [US5] Add backend integration tests for conflict validation, unsupported characters, and pending-sync saves in `backend/tests/integration/test_constraint_rules_flow.py`
+- [X] T066 [P] [US5] Add admin-web unit tests for constraint form validation and pending-sync status rendering in `admin-web/tests/unit/jurisdiction-constraints-page.test.tsx`
+- [X] T067 [P] [US5] Add Playwright coverage for editing and blocking invalid constraint changes in `admin-web/tests/e2e/jurisdiction-constraints.spec.ts`
 
 #### Implementation for User Story 5
 
-- [ ] T068 [P] [US5] Create the `JurisdictionConstraintSet` model and schemas in `backend/src/models/jurisdiction_constraint_set.py` and `backend/src/api/schemas/constraint_rules.py`
-- [ ] T069 [P] [US5] Implement constraint-set persistence and version lookup in `backend/src/repositories/constraint_repository.py`
-- [ ] T070 [US5] Implement constraint validation, symmetric substitution handling, and pending-sync saves in `backend/src/services/constraint_rule_service.py`
-- [ ] T071 [US5] Implement jurisdiction constraint routes in `backend/src/api/routes/jurisdiction_constraints.py`
-- [ ] T072 [US5] Implement the jurisdiction character constraints page and substitution-group editor in `admin-web/src/pages/JurisdictionConstraintsPage.tsx` and `admin-web/src/components/rules/SubstitutionGroupEditor.tsx`
+- [X] T068 [P] [US5] Create the `JurisdictionConstraintSet` model and schemas in `backend/src/models/jurisdiction_constraint_set.py` and `backend/src/api/schemas/constraint_rules.py`
+- [X] T069 [P] [US5] Implement constraint-set persistence and version lookup in `backend/src/repositories/constraint_repository.py`
+- [X] T070 [US5] Implement constraint validation, symmetric substitution handling, and pending-sync saves in `backend/src/services/constraint_rule_service.py`
+- [X] T071 [US5] Implement jurisdiction constraint routes in `backend/src/api/routes/jurisdiction_constraints.py`
+- [X] T072 [US5] Implement the jurisdiction character constraints page and substitution-group editor in `admin-web/src/pages/JurisdictionConstraintsPage.tsx` and `admin-web/src/components/rules/SubstitutionGroupEditor.tsx`
 
 **Checkpoint**: Character-constraint management is independently testable and
 preserves prior active configuration on failure.

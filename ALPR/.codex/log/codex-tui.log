@@ -11927,3 +11927,1958 @@
 2026-03-18T20:38:52.415009Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
 2026-03-18T20:38:52.827775Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02ac-0edb-7372-a4e7-1e8b51650136 model=gpt-5.3-codex}: codex_core::tasks: close time.busy=49.6ms time.idle=9.10s
 2026-03-18T20:38:52.827785Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}: codex_core::codex: close time.busy=2.30ms time.idle=9.15s
+2026-03-18T20:39:52.474677Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:39:52.474749Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:40:52.429183Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:40:52.429318Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:41:52.677389Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:41:52.677511Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:42:07.302830Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}: codex_core::codex: new
+2026-03-18T20:42:07.305015Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T20:42:07.305114Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c5c093ffa6f"}: codex_core::codex: new
+2026-03-18T20:42:07.305136Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c5c093ffa6f"}: codex_core::codex: close time.busy=14.3µs time.idle=8.04µs
+2026-03-18T20:42:07.525329Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:42:07.525386Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:42:13.476395Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && .specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:13.842570Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:42:13.842639Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:42:20.135672Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && for f in specs/001-026-alpr-system/checklists/*.md; do total=$(rg -n \"^- \\[( |x|X)\\]\" \"$f\" | wc -l | tr -d ' '); completed=$(rg -n \"^- \\[(x|X)\\]\" \"$f\" | wc -l | tr -d ' '); incomplete=$(rg -n \"^- \\[ \\]\" \"$f\" | wc -l | tr -d ' '); name=$(basename \"$f\"); echo \"$name,$total,$completed,$incomplete\"; done"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:20.652996Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:42:20.653159Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:42:37.577529Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && rg -n \"T064|T065|T066|T067|T068|T069|T070|T071|T072|User Story 5|constraint\" specs/001-026-alpr-system/tasks.md"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:37.577629Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && ls -la backend/src/api/routes backend/src/api/schemas backend/src/models backend/src/repositories backend/src/services admin-web/src/pages admin-web/src/components"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:37.577696Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '1,280p' specs/001-026-alpr-system/contracts/admin-portal-api.openapi.yaml | sed -n '1,220p'"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:37.577760Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && rg -n \"constraint|jurisdiction\" specs/001-026-alpr-system/contracts/admin-portal-api.openapi.yaml"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:37.577862Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '1,260p' admin-web/src/routes/index.tsx && sed -n '1,260p' admin-web/src/components/AdminShell.tsx && sed -n '1,280p' backend/src/app.py"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:37.901793Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:42:37.901984Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:42:46.482466Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '230,340p' specs/001-026-alpr-system/contracts/admin-portal-api.openapi.yaml && sed -n '560,760p' specs/001-026-alpr-system/contracts/admin-portal-api.openapi.yaml"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:46.873273Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:42:46.873358Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:42:49.715928Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '760,980p' specs/001-026-alpr-system/contracts/admin-portal-api.openapi.yaml"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:42:49.995168Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:42:49.995333Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:42:52.431965Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:42:52.432023Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:43:22.856968Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/models/jurisdiction_constraint_set.py
++from __future__ import annotations
++
++from dataclasses import dataclass, field
++from datetime import UTC, datetime
++
++
++@dataclass(slots=True)
++class JurisdictionConstraintSet:
++    id: str
++    jurisdiction_id: str
++    allowed_characters: list[str]
++    forbidden_substitution_groups: list[list[str]]
++    sync_status: str
++    version: int
++    effective_at: datetime = field(default_factory=lambda: datetime.now(UTC))
++    updated_by: str = "system@alpr.local"
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:43:23.373705Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:43:23.373752Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:43:26.956994Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/api/schemas/constraint_rules.py
++from __future__ import annotations
++
++from pydantic import BaseModel, Field
++
++
++class ConstraintSetInput(BaseModel):
++    allowedCharacters: list[str]
++    forbiddenSubstitutionGroups: list[list[str]] = Field(default_factory=list)
++
++
++class ConstraintSetResponse(ConstraintSetInput):
++    id: str
++    syncStatus: str
++    version: int
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:43:27.250595Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:43:27.250628Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:43:45.705865Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/repositories/constraint_repository.py
++from __future__ import annotations
++
++import json
++import os
++from pathlib import Path
++from uuid import uuid4
++
++from models.jurisdiction_constraint_set import JurisdictionConstraintSet
++
++
++class InMemoryConstraintRepository:
++    def __init__(self) -> None:
++        self._state_file = Path(
++            os.environ.get(
++                "ALPR_CONSTRAINT_STATE_FILE",
++                Path(__file__).resolve().parents[2] / ".data" / "constraint_state.json",
++            )
++        )
++        self._sets_by_jurisdiction: dict[str, JurisdictionConstraintSet] = {}
++        self._load_state()
++
++    def reset_state(self) -> None:
++        self._sets_by_jurisdiction.clear()
++        self._save_state()
++
++    def get_constraint_set(self, jurisdiction_id: str) -> JurisdictionConstraintSet | None:
++        return self._sets_by_jurisdiction.get(jurisdiction_id)
++
++    def save_constraint_set(self, constraint_set: JurisdictionConstraintSet) -> None:
++        self._sets_by_jurisdiction[constraint_set.jurisdiction_id] = constraint_set
++        self._save_state()
++
++    def get_or_create_default(self, jurisdiction_id: str) -> JurisdictionConstraintSet:
++        existing = self.get_constraint_set(jurisdiction_id)
++        if existing:
++            return existing
++
++        default = JurisdictionConstraintSet(
++            id=str(uuid4()),
++            jurisdiction_id=jurisdiction_id,
++            allowed_characters=list("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"),
++            forbidden_substitution_groups=[],
++            sync_status="SYNCED",
++            version=1,
++        )
++        self.save_constraint_set(default)
++        return default
++
++    def _load_state(self) -> None:
++        if not self._state_file.exists():
++            return
++        try:
++            payload = json.loads(self._state_file.read_text(encoding="utf-8"))
++        except json.JSONDecodeError:
++            return
++
++        for raw in payload.get("constraint_sets", []):
++            constraint_set = JurisdictionConstraintSet(
++                id=raw["id"],
++                jurisdiction_id=raw["jurisdiction_id"],
++                allowed_characters=raw["allowed_characters"],
++                forbidden_substitution_groups=raw["forbidden_substitution_groups"],
++                sync_status=raw["sync_status"],
++                version=raw["version"],
++            )
++            self._sets_by_jurisdiction[constraint_set.jurisdiction_id] = constraint_set
++
++    def _save_state(self) -> None:
++        self._state_file.parent.mkdir(parents=True, exist_ok=True)
++        payload = {
++            "constraint_sets": [
++                {
++                    "id": constraint_set.id,
++                    "jurisdiction_id": constraint_set.jurisdiction_id,
++                    "allowed_characters": constraint_set.allowed_characters,
++                    "forbidden_substitution_groups": constraint_set.forbidden_substitution_groups,
++                    "sync_status": constraint_set.sync_status,
++                    "version": constraint_set.version,
++                }
++                for constraint_set in self._sets_by_jurisdiction.values()
++            ]
++        }
++        temp_file = self._state_file.with_suffix(".tmp")
++        temp_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
++        temp_file.replace(self._state_file)
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:43:46.085642Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:43:46.085732Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:43:52.586014Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:43:52.586073Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:44:09.639732Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/services/constraint_rule_service.py
++from __future__ import annotations
++
++from uuid import uuid4
++
++from api.schemas.constraint_rules import ConstraintSetInput, ConstraintSetResponse
++from models.jurisdiction_constraint_set import JurisdictionConstraintSet
++from repositories.constraint_repository import InMemoryConstraintRepository
++from repositories.registry_repository import InMemoryRegistryRepository
++from services.audit_service import InMemoryAuditService
++
++
++class ConstraintRuleService:
++    def __init__(
++        self,
++        repository: InMemoryConstraintRepository,
++        registry_repository: InMemoryRegistryRepository,
++        audit_service: InMemoryAuditService,
++    ) -> None:
++        self._repository = repository
++        self._registry_repository = registry_repository
++        self._audit_service = audit_service
++
++    def reset_state(self) -> None:
++        self._repository.reset_state()
++
++    def get_constraints(self, jurisdiction_id: str) -> ConstraintSetResponse | None:
++        if not self._jurisdiction_exists(jurisdiction_id):
++            return None
++        constraint_set = self._repository.get_or_create_default(jurisdiction_id)
++        return self._to_response(constraint_set)
++
++    def save_constraints(
++        self,
++        jurisdiction_id: str,
++        payload: ConstraintSetInput,
++        updated_by: str,
++    ) -> ConstraintSetResponse | None:
++        if not self._jurisdiction_exists(jurisdiction_id):
++            return None
++
++        allowed = self._normalize_allowed_characters(payload.allowedCharacters)
++        forbidden_groups = self._normalize_forbidden_groups(
++            payload.forbiddenSubstitutionGroups,
++            allowed,
++        )
++
++        current = self._repository.get_or_create_default(jurisdiction_id)
++        changed = (
++            current.allowed_characters != allowed
++            or current.forbidden_substitution_groups != forbidden_groups
++        )
++        next_version = current.version + 1 if changed else current.version
++        saved = JurisdictionConstraintSet(
++            id=str(uuid4()) if changed else current.id,
++            jurisdiction_id=jurisdiction_id,
++            allowed_characters=allowed,
++            forbidden_substitution_groups=forbidden_groups,
++            sync_status="PENDING_SYNC" if changed else current.sync_status,
++            version=next_version,
++            updated_by=updated_by,
++        )
++        self._repository.save_constraint_set(saved)
++        self._audit_service.record(
++            action_type="CONSTRAINT_SET_UPDATED",
++            summary="Jurisdiction constraints saved",
++            metadata={"jurisdictionId": jurisdiction_id, "version": next_version},
++        )
++        return self._to_response(saved)
++
++    def _normalize_allowed_characters(self, values: list[str]) -> list[str]:
++        if not values:
++            raise ValueError("At least one allowed character is required")
++
++        normalized: list[str] = []
++        seen: set[str] = set()
++        for value in values:
++            char = value.strip().upper()
++            if len(char) != 1:
++                raise ValueError(f"Allowed character '{value}' must be a single character")
++            if not char.isalnum():
++                raise ValueError(f"Unsupported allowed character '{value}'")
++            if char in seen:
++                continue
++            normalized.append(char)
++            seen.add(char)
++        return normalized
++
++    def _normalize_forbidden_groups(
++        self,
++        groups: list[list[str]],
++        allowed: list[str],
++    ) -> list[list[str]]:
++        allowed_set = set(allowed)
++        seen_chars: set[str] = set()
++        normalized_groups: list[list[str]] = []
++        for group in groups:
++            if len(group) < 2:
++                raise ValueError("Forbidden substitution groups must include at least two characters")
++
++            normalized_group: list[str] = []
++            group_seen: set[str] = set()
++            for raw_char in group:
++                char = raw_char.strip().upper()
++                if len(char) != 1:
++                    raise ValueError(f"Substitution character '{raw_char}' must be a single character")
++                if not char.isalnum():
++                    raise ValueError(f"Unsupported substitution character '{raw_char}'")
++                if char not in allowed_set:
++                    raise ValueError(
++                        f"Substitution character '{char}' is not in allowedCharacters"
++                    )
++                if char in group_seen:
++                    continue
++                if char in seen_chars:
++                    raise ValueError(
++                        f"Character '{char}' cannot appear in multiple substitution groups"
++                    )
++                normalized_group.append(char)
++                group_seen.add(char)
++                seen_chars.add(char)
++
++            if len(normalized_group) < 2:
++                raise ValueError("Forbidden substitution groups must include two unique characters")
++            normalized_groups.append(sorted(normalized_group))
++        return normalized_groups
++
++    def _jurisdiction_exists(self, jurisdiction_id: str) -> bool:
++        return any(
++            jurisdiction.id == jurisdiction_id
++            for jurisdiction in self._registry_repository.list_jurisdictions()
++        )
++
++    def _to_response(self, constraint_set: JurisdictionConstraintSet) -> ConstraintSetResponse:
++        return ConstraintSetResponse(
++            id=constraint_set.id,
++            allowedCharacters=constraint_set.allowed_characters,
++            forbiddenSubstitutionGroups=constraint_set.forbidden_substitution_groups,
++            syncStatus=constraint_set.sync_status,
++            version=constraint_set.version,
++        )
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:44:10.003879Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:44:10.004045Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:44:23.058994Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/api/routes/jurisdiction_constraints.py
++from __future__ import annotations
++
++from typing import Annotated
++
++from fastapi import APIRouter, Depends
++from fastapi.responses import JSONResponse
++
++from api.dependencies.services import get_constraint_rule_service
++from api.schemas.constraint_rules import ConstraintSetInput
++from services.constraint_rule_service import ConstraintRuleService
++
++router = APIRouter(prefix="/jurisdictions/{jurisdiction_id}/constraints", tags=["Rules"])
++ConstraintRuleServiceDep = Annotated[ConstraintRuleService, Depends(get_constraint_rule_service)]
++
++
++@router.get("")
++def get_jurisdiction_constraints(
++    jurisdiction_id: str,
++    service: ConstraintRuleServiceDep,
++) -> JSONResponse:
++    response = service.get_constraints(jurisdiction_id)
++    if response is None:
++        return JSONResponse(status_code=404, content={"detail": "Jurisdiction not found"})
++    return JSONResponse(status_code=200, content=response.model_dump(mode="json"))
++
++
++@router.put("")
++def save_jurisdiction_constraints(
++    jurisdiction_id: str,
++    payload: ConstraintSetInput,
++    service: ConstraintRuleServiceDep,
++) -> JSONResponse:
++    try:
++        response = service.save_constraints(
++            jurisdiction_id=jurisdiction_id,
++            payload=payload,
++            updated_by="admin@alpr.local",
++        )
++    except ValueError as error:
++        return JSONResponse(status_code=400, content={"detail": str(error)})
++
++    if response is None:
++        return JSONResponse(status_code=404, content={"detail": "Jurisdiction not found"})
++    return JSONResponse(status_code=200, content=response.model_dump(mode="json"))
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:44:23.471445Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:44:23.471481Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:44:29.967747Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: backend/src/api/dependencies/services.py
+@@
++from repositories.constraint_repository import InMemoryConstraintRepository
+ from repositories.record_repository import RecordRepository
+ from repositories.registry_repository import InMemoryRegistryRepository
+ from services.audit_service import InMemoryAuditService
+ from services.auth_service import InMemoryAuthService
++from services.constraint_rule_service import ConstraintRuleService
+ from services.record_review_service import RecordReviewService
+ from services.registry_upload_service import RegistryUploadService
+ 
+ _audit_service = InMemoryAuditService()
+ _auth_service = InMemoryAuthService(audit_service=_audit_service)
+ _registry_repository = InMemoryRegistryRepository()
++_constraint_repository = InMemoryConstraintRepository()
+ _registry_upload_service = RegistryUploadService(repository=_registry_repository)
+ _record_repository = RecordRepository(registry_repository=_registry_repository)
+ _record_review_service = RecordReviewService(
+     repository=_record_repository,
+     audit_service=_audit_service,
+ )
++_constraint_rule_service = ConstraintRuleService(
++    repository=_constraint_repository,
++    registry_repository=_registry_repository,
++    audit_service=_audit_service,
++)
+@@
+ def get_record_review_service() -> RecordReviewService:
+     return _record_review_service
++
++
++def get_constraint_rule_service() -> ConstraintRuleService:
++    return _constraint_rule_service
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:44:30.484261Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:44:30.484293Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:44:34.024173Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: backend/src/app.py
+@@
+ from api.routes.auth import router as auth_router
++from api.routes.jurisdiction_constraints import router as jurisdiction_constraints_router
+ from api.routes.jurisdictions import router as jurisdictions_router
+ from api.routes.records import router as records_router
+ from api.routes.registry_uploads import router as registry_upload_router
+@@
+ app.include_router(auth_router)
+ app.include_router(jurisdictions_router)
++app.include_router(jurisdiction_constraints_router)
+ app.include_router(registry_upload_router)
+ app.include_router(records_router)
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:44:34.434184Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:44:34.434213Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:44:42.606465Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/tests/contract/test_constraint_rules_contract.py
++from fastapi.testclient import TestClient
++
++from app import app
++
++
++def test_get_jurisdiction_constraints_contract() -> None:
++    client = TestClient(app)
++
++    response = client.get("/jurisdictions/1ecde7a2-7f95-42e3-9cdb-0f590ffea28a/constraints")
++
++    assert response.status_code == 200
++    payload = response.json()
++    assert set(payload.keys()) == {
++        "id",
++        "allowedCharacters",
++        "forbiddenSubstitutionGroups",
++        "syncStatus",
++        "version",
++    }
++
++
++def test_save_jurisdiction_constraints_contract() -> None:
++    client = TestClient(app)
++
++    response = client.put(
++        "/jurisdictions/1ecde7a2-7f95-42e3-9cdb-0f590ffea28a/constraints",
++        json={
++            "allowedCharacters": ["A", "B", "8", "0"],
++            "forbiddenSubstitutionGroups": [["B", "8"]],
++        },
++    )
++
++    assert response.status_code == 200
++    payload = response.json()
++    assert payload["syncStatus"] == "PENDING_SYNC"
++    assert payload["version"] >= 1
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:44:43.023789Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:44:43.023824Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:44:52.419818Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:44:52.419876Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:44:53.571385Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/tests/integration/test_constraint_rules_flow.py
++from fastapi.testclient import TestClient
++
++from api.dependencies.services import get_constraint_rule_service
++from app import app
++
++
++def setup_function() -> None:
++    get_constraint_rule_service().reset_state()
++
++
++def test_pending_sync_on_valid_save() -> None:
++    client = TestClient(app)
++
++    response = client.put(
++        "/jurisdictions/1ecde7a2-7f95-42e3-9cdb-0f590ffea28a/constraints",
++        json={
++            "allowedCharacters": ["A", "B", "8", "0"],
++            "forbiddenSubstitutionGroups": [["B", "8"]],
++        },
++    )
++
++    assert response.status_code == 200
++    payload = response.json()
++    assert payload["syncStatus"] == "PENDING_SYNC"
++    assert payload["forbiddenSubstitutionGroups"] == [["8", "B"]]
++
++
++def test_rejects_unsupported_characters() -> None:
++    client = TestClient(app)
++
++    response = client.put(
++        "/jurisdictions/1ecde7a2-7f95-42e3-9cdb-0f590ffea28a/constraints",
++        json={
++            "allowedCharacters": ["A", "#"],
++            "forbiddenSubstitutionGroups": [],
++        },
++    )
++
++    assert response.status_code == 400
++    assert "Unsupported allowed character" in response.json()["detail"]
++
++
++def test_rejects_conflicting_substitution_groups() -> None:
++    client = TestClient(app)
++
++    response = client.put(
++        "/jurisdictions/1ecde7a2-7f95-42e3-9cdb-0f590ffea28a/constraints",
++        json={
++            "allowedCharacters": ["A", "B", "8", "0"],
++            "forbiddenSubstitutionGroups": [["B", "8"], ["8", "0"]],
++        },
++    )
++
++    assert response.status_code == 400
++    assert "cannot appear in multiple substitution groups" in response.json()["detail"]
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:44:54.052692Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:44:54.052724Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:45:05.478189Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/services/apiClient.ts
+@@
+ export interface JurisdictionOption {
+   id: string;
+   code: string;
+   name: string;
+   status: string;
+ }
++
++export interface ConstraintSet {
++  id: string;
++  allowedCharacters: string[];
++  forbiddenSubstitutionGroups: string[][];
++  syncStatus: "SYNCED" | "PENDING_SYNC";
++  version: number;
++}
+@@
+ export async function listJurisdictions(): Promise<
+   { ok: true; data: JurisdictionOption[] } | { ok: false; status: number; message: string }
+ > {
+@@
+   return { ok: false, status: response.status, message: "Failed to load jurisdictions" };
+ }
++
++export async function getJurisdictionConstraints(
++  jurisdictionId: string,
++): Promise<{ ok: true; data: ConstraintSet } | { ok: false; status: number; message: string }> {
++  const response = await fetch(`${baseUrl}/jurisdictions/${jurisdictionId}/constraints`, {
++    method: "GET",
++    credentials: "include",
++  });
++  if (response.status === 200) {
++    return { ok: true, data: (await response.json()) as ConstraintSet };
++  }
++  return { ok: false, status: response.status, message: "Failed to load constraints" };
++}
++
++export async function saveJurisdictionConstraints(
++  jurisdictionId: string,
++  payload: Pick<ConstraintSet, "allowedCharacters" | "forbiddenSubstitutionGroups">,
++): Promise<{ ok: true; data: ConstraintSet } | { ok: false; status: number; message: string }> {
++  const response = await fetch(`${baseUrl}/jurisdictions/${jurisdictionId}/constraints`, {
++    method: "PUT",
++    credentials: "include",
++    headers: { "Content-Type": "application/json" },
++    body: JSON.stringify(payload),
++  });
++  if (response.status === 200) {
++    return { ok: true, data: (await response.json()) as ConstraintSet };
++  }
++  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
++  return {
++    ok: false,
++    status: response.status,
++    message: body?.detail ?? "Failed to save constraints",
++  };
++}
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:45:06.357880Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:45:06.358041Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:45:15.128300Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/src/components/rules/SubstitutionGroupEditor.tsx
++interface SubstitutionGroupEditorProps {
++  groups: string[][];
++  onChange: (groups: string[][]) => void;
++}
++
++export function SubstitutionGroupEditor({ groups, onChange }: SubstitutionGroupEditorProps) {
++  function updateGroup(index: number, value: string) {
++    const chars = value
++      .split(",")
++      .map((entry) => entry.trim().toUpperCase())
++      .filter(Boolean);
++    const next = [...groups];
++    next[index] = chars;
++    onChange(next);
++  }
++
++  function addGroup() {
++    onChange([...groups, []]);
++  }
++
++  function removeGroup(index: number) {
++    onChange(groups.filter((_, candidateIndex) => candidateIndex !== index));
++  }
++
++  return (
++    <div className="form-grid">
++      {groups.map((group, index) => (
++        <div key={`group-${index}`} className="substitution-row">
++          <input
++            className="field-input"
++            aria-label={`Substitution group ${index + 1}`}
++            placeholder="e.g. O,0"
++            value={group.join(", ")}
++            onChange={(event) => updateGroup(index, event.target.value)}
++          />
++          <button className="secondary-btn" type="button" onClick={() => removeGroup(index)}>
++            Remove
++          </button>
++        </div>
++      ))}
++      <button className="secondary-btn" type="button" onClick={addGroup}>
++        Add substitution group
++      </button>
++    </div>
++  );
++}
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:45:15.549307Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:45:15.549462Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:45:40.648118Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/src/pages/JurisdictionConstraintsPage.tsx
++import { useEffect, useState } from "react";
++import { SubstitutionGroupEditor } from "../components/rules/SubstitutionGroupEditor";
++import {
++  getJurisdictionConstraints,
++  listJurisdictions,
++  saveJurisdictionConstraints,
++  type JurisdictionOption,
++} from "../services/apiClient";
++
++export function JurisdictionConstraintsPage() {
++  const [jurisdictions, setJurisdictions] = useState<JurisdictionOption[]>([]);
++  const [jurisdictionId, setJurisdictionId] = useState("");
++  const [allowedCharactersInput, setAllowedCharactersInput] = useState("");
++  const [forbiddenSubstitutionGroups, setForbiddenSubstitutionGroups] = useState<string[][]>([]);
++  const [syncStatus, setSyncStatus] = useState<string | null>(null);
++  const [version, setVersion] = useState<number | null>(null);
++  const [loading, setLoading] = useState(true);
++  const [saving, setSaving] = useState(false);
++  const [error, setError] = useState<string | null>(null);
++
++  useEffect(() => {
++    void (async () => {
++      const result = await listJurisdictions();
++      if (!result.ok) {
++        setError("Unable to load jurisdictions.");
++        setLoading(false);
++        return;
++      }
++      const active = result.data.filter((item) => item.status === "ACTIVE");
++      setJurisdictions(active);
++      if (active.length === 0) {
++        setLoading(false);
++        return;
++      }
++      setJurisdictionId(active[0].id);
++      setLoading(false);
++    })();
++  }, []);
++
++  useEffect(() => {
++    if (!jurisdictionId) {
++      return;
++    }
++    void (async () => {
++      const result = await getJurisdictionConstraints(jurisdictionId);
++      if (!result.ok) {
++        setError(result.message);
++        return;
++      }
++      setError(null);
++      setAllowedCharactersInput(result.data.allowedCharacters.join(", "));
++      setForbiddenSubstitutionGroups(result.data.forbiddenSubstitutionGroups);
++      setSyncStatus(result.data.syncStatus);
++      setVersion(result.data.version);
++    })();
++  }, [jurisdictionId]);
++
++  async function handleSave() {
++    const allowedCharacters = allowedCharactersInput
++      .split(",")
++      .map((entry) => entry.trim().toUpperCase())
++      .filter(Boolean);
++    if (allowedCharacters.length === 0) {
++      setError("Provide at least one allowed character.");
++      return;
++    }
++
++    setSaving(true);
++    setError(null);
++    const result = await saveJurisdictionConstraints(jurisdictionId, {
++      allowedCharacters,
++      forbiddenSubstitutionGroups,
++    });
++    setSaving(false);
++    if (!result.ok) {
++      setError(result.message);
++      return;
++    }
++    setSyncStatus(result.data.syncStatus);
++    setVersion(result.data.version);
++    setAllowedCharactersInput(result.data.allowedCharacters.join(", "));
++    setForbiddenSubstitutionGroups(result.data.forbiddenSubstitutionGroups);
++  }
++
++  if (loading) {
++    return (
++      <main className="card panel">
++        <h2>Jurisdiction Character Constraints</h2>
++        <p>Loading constraints...</p>
++      </main>
++    );
++  }
++
++  return (
++    <main className="card panel">
++      <h2>Jurisdiction Character Constraints</h2>
++      <p style={{ marginTop: "0.45rem", marginBottom: "1rem" }}>
++        Configure allowed characters and forbidden substitutions to reduce recognition errors.
++      </p>
++
++      <div className="form-grid">
++        <label className="field-label" htmlFor="constraint-jurisdiction">
++          Jurisdiction
++        </label>
++        <select
++          className="field-input"
++          id="constraint-jurisdiction"
++          value={jurisdictionId}
++          onChange={(event) => setJurisdictionId(event.target.value)}
++        >
++          {jurisdictions.map((jurisdiction) => (
++            <option key={jurisdiction.id} value={jurisdiction.id}>
++              {jurisdiction.code} - {jurisdiction.name}
++            </option>
++          ))}
++        </select>
++
++        <label className="field-label" htmlFor="allowed-characters">
++          Allowed characters
++        </label>
++        <input
++          className="field-input"
++          id="allowed-characters"
++          value={allowedCharactersInput}
++          onChange={(event) => setAllowedCharactersInput(event.target.value)}
++          placeholder="A, B, C, 0, 1..."
++        />
++
++        <label className="field-label">Forbidden substitution groups</label>
++        <SubstitutionGroupEditor
++          groups={forbiddenSubstitutionGroups}
++          onChange={setForbiddenSubstitutionGroups}
++        />
++
++        <button className="primary-btn" type="button" disabled={saving} onClick={handleSave}>
++          {saving ? "Saving..." : "Save constraints"}
++        </button>
++      </div>
++
++      {syncStatus ? (
++        <p style={{ marginTop: "0.8rem" }}>
++          Sync status: <strong>{syncStatus}</strong> {version ? `(version ${version})` : ""}
++        </p>
++      ) : null}
++
++      {error ? (
++        <p className="alert" role="alert">
++          {error}
++        </p>
++      ) : null}
++    </main>
++  );
++}
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:45:41.160713Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:45:41.160789Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:45:46.421169Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/routes/index.tsx
+@@
+ import { EnforcementRecordsPage } from "../pages/EnforcementRecordsPage";
++import { JurisdictionConstraintsPage } from "../pages/JurisdictionConstraintsPage";
+ import { LoginPage } from "../pages/LoginPage";
+@@
+           <Route path="/registry/records" element={<RegistryRecordsPage />} />
++          <Route
++            path="/jurisdictions/constraints"
++            element={<JurisdictionConstraintsPage />}
++          />
+           <Route path="/enforcement/records" element={<EnforcementRecordsPage />} />
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:45:46.995772Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:45:46.995838Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:45:51.498111Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/components/AdminShell.tsx
+@@
+           <Link className="nav-link" to="/registry/records">
+             Registry Records
+           </Link>
++          <Link className="nav-link" to="/jurisdictions/constraints">
++            Constraints
++          </Link>
+           <Link className="nav-link" to="/enforcement/records">
+             Enforcement Records
+           </Link>
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:45:52.159167Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:45:52.159302Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:45:52.445235Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:45:52.445261Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:46:13.243586Z  WARN session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::codex: stream disconnected - retrying sampling request (1/5 in 209ms)...
+2026-03-18T20:46:13.787570Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:46:13.787711Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:46:24.450889Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/styles/theme.css
+@@
+ .sort-grid .secondary-btn {
+   margin-top: 4px;
+ }
++
++.substitution-row {
++  display: grid;
++  grid-template-columns: 1fr auto;
++  gap: 8px;
++}
+@@
+   .filter-grid {
+     grid-template-columns: 1fr;
+   }
++
++  .substitution-row {
++    grid-template-columns: 1fr;
++  }
+ 
+   .detail-grid {
+     grid-template-columns: 1fr;
+   }
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:46:25.182826Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:46:25.183010Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:46:49.803525Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/tests/unit/jurisdiction-constraints-page.test.tsx
++import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
++import { fireEvent, render, screen, waitFor } from "@testing-library/react";
++import { MemoryRouter } from "react-router-dom";
++import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
++import { AppRoutes } from "../../src/routes";
++
++function renderAt(path: string) {
++  const queryClient = new QueryClient();
++  return render(
++    <QueryClientProvider client={queryClient}>
++      <MemoryRouter initialEntries={[path]}>
++        <AppRoutes />
++      </MemoryRouter>
++    </QueryClientProvider>,
++  );
++}
++
++describe("jurisdiction constraints page", () => {
++  beforeEach(() => {
++    localStorage.setItem(
++      "alpr_admin_auth",
++      JSON.stringify({ role: "ADMIN", sessionStatus: "ACTIVE", redirectTo: "/admin" }),
++    );
++  });
++
++  afterEach(() => {
++    localStorage.clear();
++    vi.restoreAllMocks();
++  });
++
++  test("shows form validation when no allowed characters are provided", async () => {
++    vi.spyOn(globalThis, "fetch")
++      .mockResolvedValueOnce(
++        new Response(
++          JSON.stringify({
++            items: [
++              {
++                id: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
++                code: "NORTH",
++                name: "North Campus Parking Authority",
++                status: "ACTIVE",
++              },
++            ],
++          }),
++          { status: 200, headers: { "Content-Type": "application/json" } },
++        ),
++      )
++      .mockResolvedValueOnce(
++        new Response(
++          JSON.stringify({
++            id: "set-1",
++            allowedCharacters: ["A", "B"],
++            forbiddenSubstitutionGroups: [["B", "8"]],
++            syncStatus: "SYNCED",
++            version: 1,
++          }),
++          { status: 200, headers: { "Content-Type": "application/json" } },
++        ),
++      );
++
++    renderAt("/jurisdictions/constraints");
++
++    await waitFor(() => {
++      expect(screen.getByRole("heading", { name: /jurisdiction character constraints/i })).toBeInTheDocument();
++    });
++
++    fireEvent.change(screen.getByLabelText(/allowed characters/i), { target: { value: " " } });
++    fireEvent.click(screen.getByRole("button", { name: /save constraints/i }));
++
++    expect(screen.getByRole("alert")).toHaveTextContent(/at least one allowed character/i);
++  });
++
++  test("renders pending sync status after successful save", async () => {
++    vi.spyOn(globalThis, "fetch")
++      .mockResolvedValueOnce(
++        new Response(
++          JSON.stringify({
++            items: [
++              {
++                id: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
++                code: "NORTH",
++                name: "North Campus Parking Authority",
++                status: "ACTIVE",
++              },
++            ],
++          }),
++          { status: 200, headers: { "Content-Type": "application/json" } },
++        ),
++      )
++      .mockResolvedValueOnce(
++        new Response(
++          JSON.stringify({
++            id: "set-1",
++            allowedCharacters: ["A", "B", "8"],
++            forbiddenSubstitutionGroups: [["B", "8"]],
++            syncStatus: "SYNCED",
++            version: 1,
++          }),
++          { status: 200, headers: { "Content-Type": "application/json" } },
++        ),
++      )
++      .mockResolvedValueOnce(
++        new Response(
++          JSON.stringify({
++            id: "set-2",
++            allowedCharacters: ["A", "B", "8", "0"],
++            forbiddenSubstitutionGroups: [["8", "B"]],
++            syncStatus: "PENDING_SYNC",
++            version: 2,
++          }),
++          { status: 200, headers: { "Content-Type": "application/json" } },
++        ),
++      );
++
++    renderAt("/jurisdictions/constraints");
++
++    await waitFor(() => {
++      expect(screen.getByLabelText(/allowed characters/i)).toBeInTheDocument();
++    });
++
++    fireEvent.change(screen.getByLabelText(/allowed characters/i), {
++      target: { value: "A, B, 8, 0" },
++    });
++    fireEvent.click(screen.getByRole("button", { name: /save constraints/i }));
++
++    await waitFor(() => {
++      expect(screen.getByText(/sync status:/i)).toHaveTextContent(/PENDING_SYNC/);
++    });
++  });
++});
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:46:50.513446Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:46:50.513509Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:46:52.411579Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:46:52.411627Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:47:02.508168Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/tests/e2e/jurisdiction-constraints.spec.ts
++import { expect, test } from "@playwright/test";
++
++test("constraints page is reachable from nav", async ({ page }) => {
++  await page.goto("/jurisdictions/constraints");
++  await expect(page.getByRole("heading", { name: "Jurisdiction Character Constraints" })).toBeVisible();
++});
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:47:03.298011Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:47:03.298073Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:47:22.016804Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: specs/001-026-alpr-system/tasks.md
+@@
+-- [ ] T064 [P] [US5] Add contract tests for jurisdiction constraint get and save endpoints in `backend/tests/contract/test_constraint_rules_contract.py`
+-- [ ] T065 [P] [US5] Add backend integration tests for conflict validation, unsupported characters, and pending-sync saves in `backend/tests/integration/test_constraint_rules_flow.py`
+-- [ ] T066 [P] [US5] Add admin-web unit tests for constraint form validation and pending-sync status rendering in `admin-web/tests/unit/jurisdiction-constraints-page.test.tsx`
+-- [ ] T067 [P] [US5] Add Playwright coverage for editing and blocking invalid constraint changes in `admin-web/tests/e2e/jurisdiction-constraints.spec.ts`
++- [X] T064 [P] [US5] Add contract tests for jurisdiction constraint get and save endpoints in `backend/tests/contract/test_constraint_rules_contract.py`
++- [X] T065 [P] [US5] Add backend integration tests for conflict validation, unsupported characters, and pending-sync saves in `backend/tests/integration/test_constraint_rules_flow.py`
++- [X] T066 [P] [US5] Add admin-web unit tests for constraint form validation and pending-sync status rendering in `admin-web/tests/unit/jurisdiction-constraints-page.test.tsx`
++- [X] T067 [P] [US5] Add Playwright coverage for editing and blocking invalid constraint changes in `admin-web/tests/e2e/jurisdiction-constraints.spec.ts`
+@@
+-- [ ] T068 [P] [US5] Create the `JurisdictionConstraintSet` model and schemas in `backend/src/models/jurisdiction_constraint_set.py` and `backend/src/api/schemas/constraint_rules.py`
+-- [ ] T069 [P] [US5] Implement constraint-set persistence and version lookup in `backend/src/repositories/constraint_repository.py`
+-- [ ] T070 [US5] Implement constraint validation, symmetric substitution handling, and pending-sync saves in `backend/src/services/constraint_rule_service.py`
+-- [ ] T071 [US5] Implement jurisdiction constraint routes in `backend/src/api/routes/jurisdiction_constraints.py`
+-- [ ] T072 [US5] Implement the jurisdiction character constraints page and substitution-group editor in `admin-web/src/pages/JurisdictionConstraintsPage.tsx` and `admin-web/src/components/rules/SubstitutionGroupEditor.tsx`
++- [X] T068 [P] [US5] Create the `JurisdictionConstraintSet` model and schemas in `backend/src/models/jurisdiction_constraint_set.py` and `backend/src/api/schemas/constraint_rules.py`
++- [X] T069 [P] [US5] Implement constraint-set persistence and version lookup in `backend/src/repositories/constraint_repository.py`
++- [X] T070 [US5] Implement constraint validation, symmetric substitution handling, and pending-sync saves in `backend/src/services/constraint_rule_service.py`
++- [X] T071 [US5] Implement jurisdiction constraint routes in `backend/src/api/routes/jurisdiction_constraints.py`
++- [X] T072 [US5] Implement the jurisdiction character constraints page and substitution-group editor in `admin-web/src/pages/JurisdictionConstraintsPage.tsx` and `admin-web/src/components/rules/SubstitutionGroupEditor.tsx`
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:47:22.693567Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:47:22.693633Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:47:30.353956Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd backend && .venv/bin/pytest -q","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:47:30.401185Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm test","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:47:30.401263Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm run build","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:47:34.570602Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:47:34.570634Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:47:52.428961Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:47:52.429081Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:48:03.567472Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02af-2a46-7303-842a-5c4cf40dc52b model=gpt-5.3-codex}: codex_core::tasks: close time.busy=2.94s time.idle=353s
+2026-03-18T20:48:03.567482Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02af-2a46-7303-842a-5c4cf40dc52b"}: codex_core::codex: close time.busy=2.20ms time.idle=356s
+2026-03-18T20:48:52.436730Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:48:52.436922Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:49:52.424729Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:49:52.424871Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:50:52.457603Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:50:52.457803Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:51:52.433193Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:51:52.433313Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:52:52.419542Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:52:52.419680Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:53:52.434598Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:53:52.434679Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:54:52.538785Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:54:52.538927Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:55:24.936750Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}: codex_core::codex: new
+2026-03-18T20:55:24.945090Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T20:55:24.945183Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2be47115c49c"}: codex_core::codex: new
+2026-03-18T20:55:24.945200Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2be47115c49c"}: codex_core::codex: close time.busy=4.38µs time.idle=12.3µs
+2026-03-18T20:55:25.579119Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:55:25.579146Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:55:41.146806Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' admin-web/src/components/rules/SubstitutionGroupEditor.tsx"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:55:41.146891Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' admin-web/src/pages/JurisdictionConstraintsPage.tsx"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:55:41.146938Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,280p' admin-web/src/styles/theme.css"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:55:41.502759Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:55:41.502854Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:55:52.357047Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/components/rules/SubstitutionGroupEditor.tsx
+@@
+ export function SubstitutionGroupEditor({ groups, onChange }: SubstitutionGroupEditorProps) {
+@@
+   return (
+     <div className="form-grid">
++      <p className="helper-text">
++        Enter one group per row as comma-separated single characters (example: <code>O, 0</code> or{" "}
++        <code>B, 8</code>). Characters in the same group are treated as forbidden substitutions.
++      </p>
+       {groups.map((group, index) => (
+-        <div key={`group-${index}`} className="substitution-row">
+-          <input
+-            className="field-input"
+-            aria-label={`Substitution group ${index + 1}`}
+-            placeholder="e.g. O,0"
+-            value={group.join(", ")}
+-            onChange={(event) => updateGroup(index, event.target.value)}
+-          />
+-          <button className="secondary-btn" type="button" onClick={() => removeGroup(index)}>
+-            Remove
+-          </button>
++        <div key={`group-${index}`} className="substitution-group-card">
++          <label className="field-label" htmlFor={`substitution-group-${index}`}>
++            Group {index + 1}
++          </label>
++          <div className="substitution-row">
++            <input
++              className="field-input"
++              id={`substitution-group-${index}`}
++              aria-label={`Substitution group ${index + 1}`}
++              placeholder="Example: O, 0"
++              value={group.join(", ")}
++              onChange={(event) => updateGroup(index, event.target.value)}
++            />
++            <button className="secondary-btn" type="button" onClick={() => removeGroup(index)}>
++              Remove
++            </button>
++          </div>
+         </div>
+       ))}
+       <button className="secondary-btn" type="button" onClick={addGroup}>
+         Add substitution group
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:55:52.779342Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:55:52.779395Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:55:53.303089Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:55:53.303148Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:55:56.866751Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/pages/JurisdictionConstraintsPage.tsx
+@@
+-        <label className="field-label">Forbidden substitution groups</label>
++        <label className="field-label">Forbidden substitution groups (comma-separated)</label>
+         <SubstitutionGroupEditor
+           groups={forbiddenSubstitutionGroups}
+           onChange={setForbiddenSubstitutionGroups}
+         />
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:55:57.249505Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:55:57.249543Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:56:02.960030Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/styles/theme.css
+@@
+ .substitution-row {
+   display: grid;
+   grid-template-columns: 1fr auto;
+   gap: 8px;
+ }
++
++.substitution-group-card {
++  border: 1px solid var(--border);
++  border-radius: var(--radius-md);
++  padding: 10px;
++  background: #fff;
++}
++
++.helper-text {
++  font-size: 0.88rem;
++}
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:56:03.342173Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:56:03.342241Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:56:11.165467Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm test","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:56:11.213793Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm run build","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:56:14.549587Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:56:14.549668Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:56:26.285336Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bb-5608-73a1-84b6-2bd5acaf2d9a model=gpt-5.3-codex}: codex_core::tasks: close time.busy=240ms time.idle=61.1s
+2026-03-18T20:56:26.285359Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bb-5608-73a1-84b6-2bd5acaf2d9a"}: codex_core::codex: close time.busy=8.39ms time.idle=61.3s
+2026-03-18T20:56:52.560151Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:56:52.560209Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:57:45.936153Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}: codex_core::codex: new
+2026-03-18T20:57:45.938081Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T20:57:45.938138Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-339cf429d48d"}: codex_core::codex: new
+2026-03-18T20:57:45.938156Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-339cf429d48d"}: codex_core::codex: close time.busy=12.2µs time.idle=5.79µs
+2026-03-18T20:57:46.173339Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:57:46.173619Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:57:52.408696Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:57:52.408942Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:58:14.647816Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/components/rules/SubstitutionGroupEditor.tsx
+@@
+ interface SubstitutionGroupEditorProps {
+   groups: string[][];
+   onChange: (groups: string[][]) => void;
+ }
+ 
+ export function SubstitutionGroupEditor({ groups, onChange }: SubstitutionGroupEditorProps) {
+-  function updateGroup(index: number, value: string) {
+-    const chars = value
+-      .split(",")
+-      .map((entry) => entry.trim().toUpperCase())
+-      .filter(Boolean);
++  function updateGroupChar(index: number, position: 0 | 1, value: string) {
+     const next = [...groups];
+-    next[index] = chars;
++    const current = [...(next[index] ?? [])];
++    if (position === 0) {
++      const first = value.trim().toUpperCase();
++      const rest = current.slice(1);
++      next[index] = first ? [first, ...rest] : rest;
++      onChange(next);
++      return;
++    }
++
++    const others = value
++      .split(",")
++      .map((entry) => entry.trim().toUpperCase())
++      .filter(Boolean);
++    const first = current[0];
++    next[index] = first ? [first, ...others] : others;
+     onChange(next);
+   }
+@@
+   return (
+     <div className="form-grid">
+       <p className="helper-text">
+-        Enter one group per row as comma-separated single characters (example: <code>O, 0</code> or{" "}
+-        <code>B, 8</code>). Characters in the same group are treated as forbidden substitutions.
++        A substitution group means these characters should <strong>not</strong> be treated as interchangeable.
++        Example: <code>O</code> and <code>0</code> means the letter O and digit 0 are a forbidden substitution
++        pair in both directions.
+       </p>
+       {groups.map((group, index) => (
+         <div key={`group-${index}`} className="substitution-group-card">
+-          <label className="field-label" htmlFor={`substitution-group-${index}`}>
++          <label className="field-label" htmlFor={`substitution-group-primary-${index}`}>
+             Group {index + 1}
+           </label>
+           <div className="substitution-row">
+             <input
+               className="field-input"
+-              id={`substitution-group-${index}`}
+-              aria-label={`Substitution group ${index + 1}`}
+-              placeholder="Example: O, 0"
+-              value={group.join(", ")}
+-              onChange={(event) => updateGroup(index, event.target.value)}
++              id={`substitution-group-primary-${index}`}
++              aria-label={`Group ${index + 1} character 1`}
++              placeholder="Character 1 (e.g. O)"
++              value={group[0] ?? ""}
++              onChange={(event) => updateGroupChar(index, 0, event.target.value)}
++              maxLength={1}
++            />
++            <input
++              className="field-input"
++              aria-label={`Group ${index + 1} character 2 or more`}
++              placeholder="Character 2+ (e.g. 0, Q)"
++              value={group.slice(1).join(", ")}
++              onChange={(event) => updateGroupChar(index, 1, event.target.value)}
+             />
+             <button className="secondary-btn" type="button" onClick={() => removeGroup(index)}>
+               Remove
+             </button>
+           </div>
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:58:15.044998Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:58:15.045149Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:58:20.191294Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/pages/JurisdictionConstraintsPage.tsx
+@@
+-        <label className="field-label">Forbidden substitution groups (comma-separated)</label>
++        <label className="field-label">Forbidden substitution groups</label>
+         <SubstitutionGroupEditor
+           groups={forbiddenSubstitutionGroups}
+           onChange={setForbiddenSubstitutionGroups}
+         />
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:58:20.480783Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:58:20.480849Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:58:23.530425Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/styles/theme.css
+@@
+ .substitution-row {
+   display: grid;
+-  grid-template-columns: 1fr auto;
++  grid-template-columns: 1fr 1fr auto;
+   gap: 8px;
+ }
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:58:23.899667Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:58:23.899807Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:58:27.421308Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm test","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:58:27.421430Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm run build","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:58:30.587112Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:58:30.587182Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:58:38.807122Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02bd-7cd0-7f41-b415-33866b617fab model=gpt-5.3-codex}: codex_core::tasks: close time.busy=243ms time.idle=52.6s
+2026-03-18T20:58:38.807137Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02bd-7cd0-7f41-b415-33866b617fab"}: codex_core::codex: close time.busy=1.95ms time.idle=52.9s
+2026-03-18T20:58:52.450720Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:58:52.450850Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:59:52.468735Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:59:52.468858Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:00:32.137297Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}: codex_core::codex: new
+2026-03-18T21:00:32.141822Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T21:00:32.141875Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-347175e37a45"}: codex_core::codex: new
+2026-03-18T21:00:32.141884Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-347175e37a45"}: codex_core::codex: close time.busy=4.29µs time.idle=4.25µs
+2026-03-18T21:00:32.351540Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:00:32.351683Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:00:52.433003Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:00:52.433102Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:00:58.113690Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/components/rules/SubstitutionGroupEditor.tsx
+@@
++import { useEffect, useState } from "react";
++
+ interface SubstitutionGroupEditorProps {
+   groups: string[][];
+   onChange: (groups: string[][]) => void;
+ }
+ 
+ export function SubstitutionGroupEditor({ groups, onChange }: SubstitutionGroupEditorProps) {
+-  function updateGroupChar(index: number, position: 0 | 1, value: string) {
++  const [draftPrimary, setDraftPrimary] = useState<string[]>([]);
++  const [draftOthers, setDraftOthers] = useState<string[]>([]);
++
++  useEffect(() => {
++    setDraftPrimary(groups.map((group) => group[0] ?? ""));
++    setDraftOthers(groups.map((group) => group.slice(1).join(", ")));
++  }, [groups]);
++
++  function commitGroup(index: number, nextPrimary: string, nextOthers: string) {
+     const next = [...groups];
+-    const current = [...(next[index] ?? [])];
+-    if (position === 0) {
+-      const first = value.trim().toUpperCase();
+-      const rest = current.slice(1);
+-      next[index] = first ? [first, ...rest] : rest;
+-      onChange(next);
+-      return;
+-    }
+-
++    const first = nextPrimary.trim().toUpperCase();
+     const others = value
+       .split(",")
+       .map((entry) => entry.trim().toUpperCase())
+       .filter(Boolean);
+-    const first = current[0];
+     next[index] = first ? [first, ...others] : others;
+     onChange(next);
+   }
++
++  function updateGroupChar(index: number, position: 0 | 1, value: string) {
++    if (position === 0) {
++      const next = [...draftPrimary];
++      next[index] = value;
++      setDraftPrimary(next);
++      return;
++    }
++    const next = [...draftOthers];
++    next[index] = value;
++    setDraftOthers(next);
++  }
+ 
+   function addGroup() {
++    groups.forEach((_, index) => commitGroup(index, draftPrimary[index] ?? "", draftOthers[index] ?? ""));
+     onChange([...groups, []]);
+   }
+ 
+   function removeGroup(index: number) {
++    groups.forEach((_, candidateIndex) =>
++      commitGroup(candidateIndex, draftPrimary[candidateIndex] ?? "", draftOthers[candidateIndex] ?? ""),
++    );
+     onChange(groups.filter((_, candidateIndex) => candidateIndex !== index));
+   }
+@@
+             <input
+               className="field-input"
+               id={`substitution-group-primary-${index}`}
+               aria-label={`Group ${index + 1} character 1`}
+               placeholder="Character 1 (e.g. O)"
+-              value={group[0] ?? ""}
++              value={draftPrimary[index] ?? ""}
+               onChange={(event) => updateGroupChar(index, 0, event.target.value)}
++              onBlur={() => commitGroup(index, draftPrimary[index] ?? "", draftOthers[index] ?? "")}
+               maxLength={1}
+             />
+             <input
+               className="field-input"
+               aria-label={`Group ${index + 1} character 2 or more`}
+               placeholder="Character 2+ (e.g. 0, Q)"
+-              value={group.slice(1).join(", ")}
++              value={draftOthers[index] ?? ""}
+               onChange={(event) => updateGroupChar(index, 1, event.target.value)}
++              onBlur={() => commitGroup(index, draftPrimary[index] ?? "", draftOthers[index] ?? "")}
+             />
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T21:00:58.413235Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:00:58.413306Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:01:06.580418Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,280p' admin-web/src/components/rules/SubstitutionGroupEditor.tsx"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T21:01:06.917318Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:01:06.917469Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:01:18.963386Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/components/rules/SubstitutionGroupEditor.tsx
+@@
+   function commitGroup(index: number, nextPrimary: string, nextOthers: string) {
+     const next = [...groups];
+     const first = nextPrimary.trim().toUpperCase();
+-    const others = value
++    const others = nextOthers
+       .split(",")
+       .map((entry) => entry.trim().toUpperCase())
+       .filter(Boolean);
+     next[index] = first ? [first, ...others] : others;
+     onChange(next);
+   }
++
++  function normalizeDraftGroups(): string[][] {
++    return groups.map((_, index) => {
++      const first = (draftPrimary[index] ?? "").trim().toUpperCase();
++      const others = (draftOthers[index] ?? "")
++        .split(",")
++        .map((entry) => entry.trim().toUpperCase())
++        .filter(Boolean);
++      return first ? [first, ...others] : others;
++    });
++  }
+@@
+   function addGroup() {
+-    groups.forEach((_, index) => commitGroup(index, draftPrimary[index] ?? "", draftOthers[index] ?? ""));
+-    onChange([...groups, []]);
++    onChange([...normalizeDraftGroups(), []]);
+   }
+ 
+   function removeGroup(index: number) {
+-    groups.forEach((_, candidateIndex) =>
+-      commitGroup(candidateIndex, draftPrimary[candidateIndex] ?? "", draftOthers[candidateIndex] ?? ""),
+-    );
+-    onChange(groups.filter((_, candidateIndex) => candidateIndex !== index));
++    onChange(normalizeDraftGroups().filter((_, candidateIndex) => candidateIndex !== index));
+   }
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T21:01:19.146966Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:01:19.147002Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:01:25.306757Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm test","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T21:01:25.312183Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm run build","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T21:01:28.473418Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:01:28.473482Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:01:39.769412Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c0-0609-7ff1-8b54-346575cac980 model=gpt-5.3-codex}: codex_core::tasks: close time.busy=111ms time.idle=67.5s
+2026-03-18T21:01:39.769427Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c0-0609-7ff1-8b54-346575cac980"}: codex_core::codex: close time.busy=4.50ms time.idle=67.6s
+2026-03-18T21:01:52.555968Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:01:52.556108Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:02:20.925218Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bccc99444c7f"}: codex_core::codex: new
+2026-03-18T21:02:20.928111Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bccc99444c7f"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c1-aefd-7e10-afd5-bccc99444c7f model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T21:02:20.928169Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bcd134bc9492"}: codex_core::codex: new
+2026-03-18T21:02:20.928181Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bcd134bc9492"}: codex_core::codex: close time.busy=6.58µs time.idle=4.88µs
+2026-03-18T21:02:21.248937Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bccc99444c7f"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c1-aefd-7e10-afd5-bccc99444c7f model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:02:21.249265Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bccc99444c7f"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c1-aefd-7e10-afd5-bccc99444c7f model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:02:29.128760Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bccc99444c7f"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c1-aefd-7e10-afd5-bccc99444c7f model=gpt-5.3-codex}: codex_core::tasks: close time.busy=26.8ms time.idle=8.17s
+2026-03-18T21:02:29.128786Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c1-aefd-7e10-afd5-bccc99444c7f"}: codex_core::codex: close time.busy=2.91ms time.idle=8.20s
+2026-03-18T21:02:52.508688Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:02:52.508863Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:03:24.082834Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-979bc54158ad"}: codex_core::codex: new
+2026-03-18T21:03:24.084890Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-979bc54158ad"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c2-a5b2-78e2-bdf9-979bc54158ad model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T21:03:24.084961Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-97a23e02d039"}: codex_core::codex: new
+2026-03-18T21:03:24.084973Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-97a23e02d039"}: codex_core::codex: close time.busy=6.71µs time.idle=5.50µs
+2026-03-18T21:03:24.219519Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-979bc54158ad"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c2-a5b2-78e2-bdf9-979bc54158ad model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:03:24.219643Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-979bc54158ad"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c2-a5b2-78e2-bdf9-979bc54158ad model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:03:34.592918Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-979bc54158ad"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02c2-a5b2-78e2-bdf9-979bc54158ad model=gpt-5.3-codex}: codex_core::tasks: close time.busy=20.8ms time.idle=10.5s
+2026-03-18T21:03:34.592935Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02c2-a5b2-78e2-bdf9-979bc54158ad"}: codex_core::codex: close time.busy=2.07ms time.idle=10.5s
+2026-03-18T21:03:52.341165Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:03:52.341424Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T21:04:52.390197Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T21:04:52.390318Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.

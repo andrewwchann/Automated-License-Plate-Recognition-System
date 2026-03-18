@@ -17,6 +17,9 @@ export function AdminShell() {
           <Link className="nav-link" to="/registry/records">
             Registry Records
           </Link>
+          <Link className="nav-link" to="/jurisdictions/constraints">
+            Constraints
+          </Link>
           <Link className="nav-link" to="/enforcement/records">
             Enforcement Records
           </Link>

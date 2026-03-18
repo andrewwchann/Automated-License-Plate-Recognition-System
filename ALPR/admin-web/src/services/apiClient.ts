@@ -66,6 +66,14 @@ export interface JurisdictionOption {
   status: string;
 }
 
+export interface ConstraintSet {
+  id: string;
+  allowedCharacters: string[];
+  forbiddenSubstitutionGroups: string[][];
+  syncStatus: "SYNCED" | "PENDING_SYNC";
+  version: number;
+}
+
 export interface RegistryRecord {
   id: string;
   jurisdictionId: string;
@@ -151,6 +159,40 @@ export async function listJurisdictions(): Promise<
     return { ok: true, data: payload.items };
   }
   return { ok: false, status: response.status, message: "Failed to load jurisdictions" };
+}
+
+export async function getJurisdictionConstraints(
+  jurisdictionId: string,
+): Promise<{ ok: true; data: ConstraintSet } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/jurisdictions/${jurisdictionId}/constraints`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as ConstraintSet };
+  }
+  return { ok: false, status: response.status, message: "Failed to load constraints" };
+}
+
+export async function saveJurisdictionConstraints(
+  jurisdictionId: string,
+  payload: Pick<ConstraintSet, "allowedCharacters" | "forbiddenSubstitutionGroups">,
+): Promise<{ ok: true; data: ConstraintSet } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/jurisdictions/${jurisdictionId}/constraints`, {
+    method: "PUT",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as ConstraintSet };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to save constraints",
+  };
 }
 
 export async function createRegistryUpload(params: {
