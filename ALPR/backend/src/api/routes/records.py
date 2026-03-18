@@ -25,6 +25,7 @@ def list_registry_records(
     search: str | None = None,
     permitType: str | None = None,
     zone: str | None = None,
+    notes: str | None = None,
     expiryStatus: str | None = None,
 ) -> JSONResponse:
     result = service.list_registry_records(
@@ -34,9 +35,19 @@ def list_registry_records(
         jurisdiction_id=jurisdictionId,
         permit_type=permitType,
         zone=zone,
+        notes=notes,
         sort_by=sortBy,
         sort_direction=sortDirection,
     )
+    return JSONResponse(status_code=200, content=result.model_dump(mode="json"))
+
+
+@router.get("/registry/records/filter-options")
+def get_registry_filter_options(
+    service: RecordReviewServiceDep,
+    jurisdictionId: str | None = None,
+) -> JSONResponse:
+    result = service.get_registry_filter_options(jurisdiction_id=jurisdictionId)
     return JSONResponse(status_code=200, content=result.model_dump(mode="json"))
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 from api.schemas.records import (
     EnforcementRecordPageResponse,
     EnforcementRecordResponse,
+    RegistryFilterOptionsResponse,
     RegistryRecordPageResponse,
     RegistryRecordResponse,
 )
@@ -24,6 +25,7 @@ class RecordReviewService:
         jurisdiction_id: str | None,
         permit_type: str | None,
         zone: str | None,
+        notes: str | None,
         sort_by: str | None,
         sort_direction: str,
     ) -> RegistryRecordPageResponse:
@@ -39,9 +41,23 @@ class RecordReviewService:
         if zone:
             records = [record for record in records if (record.zone or "") == zone]
 
+        if notes:
+            query = notes.strip().lower()
+            records = [record for record in records if query in (record.notes or "").lower()]
+
         reverse = sort_direction.upper() == "DESC"
         if sort_by == "normalizedPlate":
             records = sorted(records, key=lambda item: item.normalized_plate, reverse=reverse)
+        elif sort_by == "expiryDate":
+            records = sorted(
+                records,
+                key=lambda item: (
+                    item.expiry_date is None,
+                    item.expiry_date or "",
+                    item.normalized_plate,
+                ),
+                reverse=reverse,
+            )
         else:
             records = sorted(records, key=lambda item: item.id, reverse=reverse)
 
@@ -64,6 +80,19 @@ class RecordReviewService:
             for record in paged
         ]
         return RegistryRecordPageResponse(items=items, page=page, pageSize=page_size, total=total)
+
+    def get_registry_filter_options(
+        self,
+        *,
+        jurisdiction_id: str | None,
+    ) -> RegistryFilterOptionsResponse:
+        records = self._repository.list_registry_records(jurisdiction_id)
+        permit_types = sorted({record.permit_type for record in records if record.permit_type})
+        zones = sorted({record.zone for record in records if record.zone})
+        return RegistryFilterOptionsResponse(
+            permitTypes=permit_types,
+            zones=zones,
+        )
 
     def get_registry_record(self, record_id: str) -> RegistryRecordResponse | None:
         record = self._repository.get_registry_record(record_id)

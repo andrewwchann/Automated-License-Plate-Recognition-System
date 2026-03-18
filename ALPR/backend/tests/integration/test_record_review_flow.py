@@ -47,6 +47,24 @@ def test_registry_filtering_and_pagination() -> None:
     assert len(payload["items"]) == 1
     assert payload["items"][0]["normalizedPlate"] == "AAA111"
 
+    filtered_by_columns = client.get(
+        "/registry/records",
+        params={"permitType": "staff", "zone": "A1", "notes": "one"},
+    )
+    assert filtered_by_columns.status_code == 200
+    column_payload = filtered_by_columns.json()
+    assert len(column_payload["items"]) == 1
+    assert column_payload["items"][0]["normalizedPlate"] == "AAA111"
+
+    sorted_by_expiry = client.get(
+        "/registry/records",
+        params={"sortBy": "expiryDate", "sortDirection": "ASC"},
+    )
+    assert sorted_by_expiry.status_code == 200
+    sorted_items = sorted_by_expiry.json()["items"]
+    assert len(sorted_items) >= 2
+    assert sorted_items[0]["normalizedPlate"] == "AAA111"
+
 
 def test_registry_record_not_found_returns_404() -> None:
     client = TestClient(app)

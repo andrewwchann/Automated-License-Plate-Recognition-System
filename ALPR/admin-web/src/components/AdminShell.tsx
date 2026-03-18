@@ -4,7 +4,9 @@ export function AdminShell() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <h1 className="brand">ALPR Admin Portal</h1>
+        <Link className="brand brand-link" to="/admin">
+          ALPR Admin Portal
+        </Link>
         <nav aria-label="Primary">
           <Link className="nav-link" to="/admin">
             Dashboard

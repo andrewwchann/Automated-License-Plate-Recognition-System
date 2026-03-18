@@ -67,25 +67,34 @@ describe("record review pages", () => {
   });
 
   test("registry list supports filters and detail panel", async () => {
-    vi.spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(registryList), {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      if (url.includes("/registry/records/filter-options")) {
+        return new Response(
+          JSON.stringify({ permitTypes: ["staff", "visitor"], zones: ["A1", "B2"] }),
+          {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          },
+        );
+      }
+      if (url.includes("/registry/records/reg-1")) {
+        return new Response(JSON.stringify(registryList.items[0]), {
           status: 200,
           headers: { "Content-Type": "application/json" },
-        }),
-      )
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(registryList), {
+        });
+      }
+      if (url.includes("/registry/records?")) {
+        return new Response(JSON.stringify(registryList), {
           status: 200,
           headers: { "Content-Type": "application/json" },
-        }),
-      )
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(registryList.items[0]), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }),
-      );
+        });
+      }
+      return new Response(JSON.stringify({ detail: "not found" }), {
+        status: 404,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
 
     renderAt("/registry/records");
 
@@ -93,17 +102,24 @@ describe("record review pages", () => {
       expect(screen.getByRole("heading", { name: /registry records/i })).toBeInTheDocument();
     });
 
-    expect(screen.getByText("2030-01-01")).toBeInTheDocument();
-    expect(screen.getByText("night")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText("2030-01-01")).toBeInTheDocument();
+      expect(screen.getByText("night")).toBeInTheDocument();
+    });
 
-    fireEvent.change(screen.getByLabelText(/search plate/i), { target: { value: "AAA" } });
-    fireEvent.click(screen.getByRole("button", { name: /apply filters/i }));
+    fireEvent.change(screen.getByLabelText(/plate/i), { target: { value: "AAA" } });
+    fireEvent.change(screen.getByLabelText(/permit/i), { target: { value: "staff" } });
+    fireEvent.change(screen.getByLabelText(/zone/i), { target: { value: "A1" } });
+    fireEvent.change(screen.getByLabelText(/sort by/i), { target: { value: "expiryDate" } });
+    fireEvent.click(screen.getByRole("button", { name: /remove filters/i }));
     fireEvent.click(screen.getByRole("button", { name: /view details/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/record details/i)).toBeInTheDocument();
       expect(screen.getAllByText(/aaa111/i).length).toBeGreaterThan(0);
     });
+
+    expect(fetchMock).toHaveBeenCalled();
   });
 
   test("enforcement list shows retry state and detail panel", async () => {

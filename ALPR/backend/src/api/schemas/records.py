@@ -21,6 +21,11 @@ class RegistryRecordPageResponse(BaseModel):
     total: int
 
 
+class RegistryFilterOptionsResponse(BaseModel):
+    permitTypes: list[str]
+    zones: list[str]
+
+
 class EnforcementRecordResponse(BaseModel):
     id: str
     recordType: str

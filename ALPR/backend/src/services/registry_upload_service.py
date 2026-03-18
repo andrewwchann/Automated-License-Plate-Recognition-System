@@ -144,6 +144,13 @@ class RegistryUploadService:
                 message="Upload is in UNKNOWN status and requires manual recovery",
             )
 
+        if upload.status in {"COMMITTED", "CANCELLED", "FAILED"}:
+            return RegistryCommitResultResponse(
+                decision=decision,
+                status=RegistryCommitStatus.FAILED,
+                message="Upload already finalized and cannot be changed again",
+            )
+
         if decision == RegistryCommitDecision.CANCEL:
             upload.status = "CANCELLED"
             upload.updated_at = datetime.now(UTC)

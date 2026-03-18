@@ -1,3 +1,5 @@
+model = "gpt-5.3-codex"
+model_reasoning_effort = "medium"
 [projects."/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition"]
 trust_level = "trusted"
 

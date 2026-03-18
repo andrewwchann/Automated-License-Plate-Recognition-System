@@ -163,6 +163,16 @@ a:hover {
   font-size: 1.3rem;
 }
 
+.brand-link {
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  text-decoration: none;
+}
+
 .nav-link {
   display: inline-flex;
   align-items: center;
@@ -223,8 +233,47 @@ a:hover {
   margin-top: 1rem;
   display: grid;
   gap: 10px;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   align-items: end;
+}
+
+.filter-row .secondary-btn {
+  width: 100%;
+}
+
+.filter-layout {
+  margin-top: 1rem;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 2fr 1fr;
+}
+
+.filter-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  padding: 12px;
+}
+
+.filter-card h3 {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.filter-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sort-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.sort-grid .secondary-btn {
+  margin-top: 4px;
 }
 
 .detail-drawer {
@@ -272,6 +321,14 @@ a:hover {
   }
 
   .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-grid {
     grid-template-columns: 1fr;
   }
 

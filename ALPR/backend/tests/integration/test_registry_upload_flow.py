@@ -110,3 +110,23 @@ def test_unknown_status_recovery_path_returns_409() -> None:
 
     assert commit_response.status_code == 409
     assert commit_response.json()["status"] == "UNKNOWN"
+
+
+def test_finalized_upload_cannot_be_committed_twice() -> None:
+    client = TestClient(app)
+
+    upload_id = _create_upload(client, "MERGE", ["EEE555,staff,2030-01-01,Z1,first"])
+    first_commit = client.post(
+        f"/registry/uploads/{upload_id}/commit",
+        json={"decision": "COMMIT_ACCEPTED_ROWS"},
+    )
+    assert first_commit.status_code == 200
+
+    second_commit = client.post(
+        f"/registry/uploads/{upload_id}/commit",
+        json={"decision": "COMMIT_ACCEPTED_ROWS"},
+    )
+
+    assert second_commit.status_code == 409
+    assert second_commit.json()["status"] == "FAILED"
+    assert "finalized" in second_commit.json()["message"]

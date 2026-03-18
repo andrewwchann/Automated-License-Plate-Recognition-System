@@ -65,7 +65,10 @@ export function RegistryUploadReviewPage() {
 
     const result = await commitRegistryUpload(uploadId, "COMMIT_ACCEPTED_ROWS");
     if (result.ok) {
-      setMessage(result.data.message ?? "Commit completed");
+      navigate("/registry/records", {
+        replace: true,
+        state: { notice: result.data.message ?? "Commit completed" },
+      });
       setSubmitting(false);
       return;
     }
@@ -86,7 +89,10 @@ export function RegistryUploadReviewPage() {
     const result = await commitRegistryUpload(uploadId, "CANCEL");
     setSubmitting(false);
     if (result.ok) {
-      navigate("/registry/uploads");
+      navigate("/registry/uploads", {
+        replace: true,
+        state: { notice: result.data.message ?? "Upload cancelled" },
+      });
       return;
     }
     setMessage(result.message);

@@ -84,6 +84,11 @@ export interface RegistryRecordPage {
   total: number;
 }
 
+export interface RegistryFilterOptions {
+  permitTypes: string[];
+  zones: string[];
+}
+
 export interface EnforcementRecord {
   id: string;
   recordType: string;
@@ -227,12 +232,32 @@ export async function listRegistryRecords(params: {
   page?: number;
   pageSize?: number;
   search?: string;
+  permitType?: string;
+  zone?: string;
+  notes?: string;
+  sortBy?: "expiryDate" | "normalizedPlate";
+  sortDirection?: "ASC" | "DESC";
 }): Promise<{ ok: true; data: RegistryRecordPage } | { ok: false; status: number; message: string }> {
   const query = new URLSearchParams();
   query.set("page", String(params.page ?? 1));
   query.set("pageSize", String(params.pageSize ?? 25));
   if (params.search) {
     query.set("search", params.search);
+  }
+  if (params.permitType) {
+    query.set("permitType", params.permitType);
+  }
+  if (params.zone) {
+    query.set("zone", params.zone);
+  }
+  if (params.notes) {
+    query.set("notes", params.notes);
+  }
+  if (params.sortBy) {
+    query.set("sortBy", params.sortBy);
+  }
+  if (params.sortDirection) {
+    query.set("sortDirection", params.sortDirection);
   }
 
   const response = await fetch(`${baseUrl}/registry/records?${query.toString()}`, {
@@ -243,6 +268,20 @@ export async function listRegistryRecords(params: {
     return { ok: true, data: (await response.json()) as RegistryRecordPage };
   }
   return { ok: false, status: response.status, message: "Failed to load registry records" };
+}
+
+export async function listRegistryFilterOptions(): Promise<
+  { ok: true; data: RegistryFilterOptions } | { ok: false; status: number; message: string }
+> {
+  const response = await fetch(`${baseUrl}/registry/records/filter-options`, {
+    method: "GET",
+    credentials: "include",
+  });
+
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as RegistryFilterOptions };
+  }
+  return { ok: false, status: response.status, message: "Failed to load filter options" };
 }
 
 export async function getRegistryRecord(

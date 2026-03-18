@@ -92,3 +92,16 @@ def test_jurisdiction_list_contract() -> None:
     assert "items" in payload
     assert isinstance(payload["items"], list)
     assert payload["items"][0]["status"] == "ACTIVE"
+
+
+def test_registry_filter_options_contract() -> None:
+    client = TestClient(app)
+    _seed_registry_records(client)
+
+    response = client.get("/registry/records/filter-options")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert set(payload.keys()) == {"permitTypes", "zones"}
+    assert "staff" in payload["permitTypes"]
+    assert "Z1" in payload["zones"]

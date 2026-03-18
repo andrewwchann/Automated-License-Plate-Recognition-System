@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   createRegistryUpload,
   listJurisdictions,
@@ -9,6 +9,7 @@ import {
 
 export function RegistryUploadPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [jurisdictions, setJurisdictions] = useState<JurisdictionOption[]>([]);
   const [jurisdictionId, setJurisdictionId] = useState("");
   const [mode, setMode] = useState<RegistryUpdateMode>("MERGE");
@@ -16,7 +17,16 @@ export function RegistryUploadPage() {
   const [file, setFile] = useState<File | null>(null);
   const [loadingJurisdictions, setLoadingJurisdictions] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const state = location.state as { notice?: string } | null;
+    if (state?.notice) {
+      setNotice(state.notice);
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.pathname, location.state, navigate]);
 
   useEffect(() => {
     void (async () => {
@@ -62,6 +72,7 @@ export function RegistryUploadPage() {
 
     setSubmitting(true);
     setError(null);
+    setNotice(null);
 
     const result = await createRegistryUpload({ jurisdictionId, mode, file });
     if (result.ok) {
@@ -152,6 +163,7 @@ export function RegistryUploadPage() {
           {error}
         </p>
       ) : null}
+      {notice ? <p style={{ marginTop: "0.7rem" }}>{notice}</p> : null}
     </main>
   );
 }
