@@ -3,7 +3,11 @@ import { AdminShell } from "../components/AdminShell";
 import { isAdminAuthenticated } from "../lib/auth";
 import { AccessDeniedPage } from "../pages/AccessDeniedPage";
 import { AdminDashboardPage } from "../pages/AdminDashboardPage";
+import { EnforcementRecordsPage } from "../pages/EnforcementRecordsPage";
 import { LoginPage } from "../pages/LoginPage";
+import { RegistryRecordsPage } from "../pages/RegistryRecordsPage";
+import { RegistryUploadPage } from "../pages/RegistryUploadPage";
+import { RegistryUploadReviewPage } from "../pages/RegistryUploadReviewPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 
 function RootRedirect() {
@@ -20,6 +24,13 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AdminShell />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/registry/uploads" element={<RegistryUploadPage />} />
+          <Route
+            path="/registry/uploads/:uploadId/review"
+            element={<RegistryUploadReviewPage />}
+          />
+          <Route path="/registry/records" element={<RegistryRecordsPage />} />
+          <Route path="/enforcement/records" element={<EnforcementRecordsPage />} />
         </Route>
       </Route>
 

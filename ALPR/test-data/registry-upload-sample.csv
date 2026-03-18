@@ -1,0 +1,13 @@
+plate,permit_type,expiry,zone,notes
+ABC123,staff,2030-12-31,A1,Night shift parking permit
+KLM-908,visitor,2027-05-15,B3,Visitor pass from front desk
+XY 4421,contractor,2026-11-30,C2,Contractor weekly access
+TRN777,staff,2029-03-01,A2,Transit operations team
+ZQX100,student,2026-09-01,D1,Student commuter permit
+MNB555,staff,2028-01-20,A4,Facilities manager vehicle
+PQR321,visitor,2026-06-10,B1,Temporary two-day approval
+JH8T90,contractor,2027-08-22,C4,Vendor maintenance window
+LMN222,,2026-12-01,A3,No permit type provided (optional)
+QWE999,staff,,A5,No expiry set (optional)
+RTY456,staff,2031-02-14,,No zone specified (optional)
+,staff,2031-12-31,Z9,Invalid row: missing plate

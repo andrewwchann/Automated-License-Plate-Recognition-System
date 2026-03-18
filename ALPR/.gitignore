@@ -34,3 +34,4 @@ admin-web/.vite/
 admin-web/playwright-report/
 admin-web/test-results/
 build/
+*.tsbuildinfo

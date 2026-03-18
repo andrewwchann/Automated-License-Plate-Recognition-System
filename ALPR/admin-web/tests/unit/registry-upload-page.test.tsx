@@ -1,0 +1,283 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { AppRoutes } from "../../src/routes";
+
+const jurisdictionsPayload = {
+  items: [
+    {
+      id: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
+      code: "NORTH",
+      name: "North Campus Parking Authority",
+      status: "ACTIVE",
+    },
+  ],
+};
+
+const reviewPayload = {
+  id: "upload-123",
+  jurisdictionId: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
+  mode: "MERGE",
+  status: "REVIEW_READY",
+  totalRows: 2,
+  acceptedRows: 1,
+  rejectedRows: 1,
+  duplicateResolution: "In-memory dedupe",
+  rowResults: [
+    {
+      rowReference: "ROW-1",
+      status: "ACCEPTED",
+      rawPlate: "ABC 123",
+      normalizedPlate: "ABC123",
+      permitType: "staff",
+      expiryDate: "2030-01-01",
+      zone: "A1",
+      notes: "night shift",
+      rejectionReason: null,
+      normalizationChanged: true,
+      normalizedBefore: "ABC 123",
+      normalizedAfter: "ABC123",
+    },
+    {
+      rowReference: "ROW-2",
+      status: "REJECTED",
+      rawPlate: "",
+      normalizedPlate: null,
+      permitType: "visitor",
+      expiryDate: "2030-01-02",
+      zone: "A2",
+      notes: "missing plate",
+      rejectionReason: "Plate value is required",
+      normalizationChanged: false,
+      normalizedBefore: null,
+      normalizedAfter: null,
+    },
+  ],
+};
+
+const unsortedReviewPayload = {
+  ...reviewPayload,
+  rowResults: [
+    { ...reviewPayload.rowResults[0], rowReference: "ROW-10", rawPlate: "TEN100" },
+    { ...reviewPayload.rowResults[1], rowReference: "ROW-2", rawPlate: "TWO200" },
+    { ...reviewPayload.rowResults[0], rowReference: "ROW-1", rawPlate: "ONE300" },
+  ],
+};
+
+function renderAt(path: string) {
+  const queryClient = new QueryClient();
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
+describe("registry upload pages", () => {
+  beforeEach(() => {
+    localStorage.setItem(
+      "alpr_admin_auth",
+      JSON.stringify({ role: "ADMIN", sessionStatus: "ACTIVE", redirectTo: "/admin" }),
+    );
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  test("upload form submits and navigates to review page", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(jurisdictionsPayload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(reviewPayload), {
+          status: 201,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(reviewPayload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    renderAt("/registry/uploads");
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/jurisdiction/i)).toBeInTheDocument();
+    });
+    fireEvent.change(screen.getByLabelText(/update mode/i), {
+      target: { value: "MERGE" },
+    });
+
+    const fileInput = screen.getByLabelText(/registry file/i) as HTMLInputElement;
+    const file = new File(["plate\nABC123\n"], "plates.csv", { type: "text/csv" });
+    Object.defineProperty(fileInput, "files", { value: [file] });
+    fireEvent.change(fileInput);
+
+    fireEvent.click(screen.getByRole("button", { name: /upload for review/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /review upload/i })).toBeInTheDocument();
+    });
+
+    expect(screen.getByText("night shift")).toBeInTheDocument();
+    expect(screen.getByText("2030-01-01")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalled();
+  });
+
+  test("review page shows unknown-status messaging on failed commit", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(reviewPayload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            decision: "COMMIT_ACCEPTED_ROWS",
+            status: "UNKNOWN",
+            registryVersionId: null,
+            message: "Upload is in UNKNOWN status and requires manual recovery",
+          }),
+          {
+            status: 409,
+            headers: { "Content-Type": "application/json" },
+          },
+        ),
+      );
+
+    renderAt("/registry/uploads/upload-123/review");
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /review upload/i })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /commit accepted rows/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/unknown status/i);
+    });
+  });
+
+  test("replace mode requires explicit confirmation before upload", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(jurisdictionsPayload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValue(
+        new Response(JSON.stringify(reviewPayload), {
+        status: 201,
+        headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    renderAt("/registry/uploads");
+    await waitFor(() => {
+      expect(screen.getByLabelText(/jurisdiction/i)).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText(/update mode/i), {
+      target: { value: "REPLACE" },
+    });
+
+    const fileInput = screen.getByLabelText(/registry file/i) as HTMLInputElement;
+    const file = new File(["plate\nABC123\n"], "plates.csv", { type: "text/csv" });
+    Object.defineProperty(fileInput, "files", { value: [file] });
+    fireEvent.change(fileInput);
+
+    fireEvent.click(screen.getByRole("button", { name: /upload for review/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/confirm full replacement/i);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(
+      screen.getByLabelText(/i understand this will replace all current registry records/i),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /upload for review/i }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("alert")).toHaveTextContent(/replace upload cancelled/i);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  test("replace mode submits only after confirm dialog is accepted", async () => {
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(jurisdictionsPayload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(reviewPayload), {
+          status: 201,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(reviewPayload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    renderAt("/registry/uploads");
+    await waitFor(() => {
+      expect(screen.getByLabelText(/jurisdiction/i)).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText(/update mode/i), {
+      target: { value: "REPLACE" },
+    });
+
+    const fileInput = screen.getByLabelText(/registry file/i) as HTMLInputElement;
+    const file = new File(["plate\nABC123\n"], "plates.csv", { type: "text/csv" });
+    Object.defineProperty(fileInput, "files", { value: [file] });
+    fireEvent.change(fileInput);
+
+    fireEvent.click(
+      screen.getByLabelText(/i understand this will replace all current registry records/i),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /upload for review/i }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+  });
+
+  test("review rows are sorted by numeric row reference", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(JSON.stringify(unsortedReviewPayload), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    renderAt("/registry/uploads/upload-123/review");
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /review upload/i })).toBeInTheDocument();
+    });
+
+    const rowCells = screen.getAllByRole("cell", { name: /ROW-/i });
+    expect(rowCells.map((cell) => cell.textContent)).toEqual(["ROW-1", "ROW-2", "ROW-10"]);
+  });
+});

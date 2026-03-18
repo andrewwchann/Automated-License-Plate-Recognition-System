@@ -101,19 +101,19 @@ behavior.
 
 #### Tests for User Story 2
 
-- [ ] T027 [P] [US2] Add contract tests for registry upload, review, and commit endpoints in `backend/tests/contract/test_registry_upload_contract.py`
-- [ ] T028 [P] [US2] Add backend integration tests for replace, merge, cancel, commit failure, and unknown-status recovery in `backend/tests/integration/test_registry_upload_flow.py`
-- [ ] T029 [P] [US2] Add admin-web unit tests for upload form state, review summary decisions, and unknown-status messaging in `admin-web/tests/unit/registry-upload-page.test.tsx`
-- [ ] T030 [P] [US2] Add Playwright coverage for upload review, commit accepted rows, cancel, and failed upload recovery in `admin-web/tests/e2e/registry-upload.spec.ts`
+- [X] T027 [P] [US2] Add contract tests for registry upload, review, and commit endpoints in `backend/tests/contract/test_registry_upload_contract.py`
+- [X] T028 [P] [US2] Add backend integration tests for replace, merge, cancel, commit failure, and unknown-status recovery in `backend/tests/integration/test_registry_upload_flow.py`
+- [X] T029 [P] [US2] Add admin-web unit tests for upload form state, review summary decisions, and unknown-status messaging in `admin-web/tests/unit/registry-upload-page.test.tsx`
+- [X] T030 [P] [US2] Add Playwright coverage for upload review, commit accepted rows, cancel, and failed upload recovery in `admin-web/tests/e2e/registry-upload.spec.ts`
 
 #### Implementation for User Story 2
 
-- [ ] T031 [P] [US2] Create the `Jurisdiction`, `RegistryUpload`, `RegistryVersion`, `AuthorizedPlateRecord`, and `RegistryUploadRowResult` models in `backend/src/models/jurisdiction.py`, `backend/src/models/registry_upload.py`, `backend/src/models/registry_version.py`, `backend/src/models/authorized_plate_record.py`, and `backend/src/models/registry_upload_row_result.py`
-- [ ] T032 [P] [US2] Create registry upload and commit schemas from the contract in `backend/src/api/schemas/registry_upload.py`
-- [ ] T033 [P] [US2] Implement repository helpers for jurisdiction-scoped registry uploads, row-review persistence, authorized-plate writes, and version activation in `backend/src/repositories/registry_repository.py`
-- [ ] T034 [US2] Implement upload parsing, review-state persistence, canonical normalization, metadata validation, commit, cancel, and version creation in `backend/src/services/registry_upload_service.py`
-- [ ] T035 [US2] Implement registry upload and commit routes in `backend/src/api/routes/registry_uploads.py`
-- [ ] T036 [US2] Implement the registry upload page, review summary page, and commit/cancel actions in `admin-web/src/pages/RegistryUploadPage.tsx` and `admin-web/src/pages/RegistryUploadReviewPage.tsx`
+- [X] T031 [P] [US2] Create the `Jurisdiction`, `RegistryUpload`, `RegistryVersion`, `AuthorizedPlateRecord`, and `RegistryUploadRowResult` models in `backend/src/models/jurisdiction.py`, `backend/src/models/registry_upload.py`, `backend/src/models/registry_version.py`, `backend/src/models/authorized_plate_record.py`, and `backend/src/models/registry_upload_row_result.py`
+- [X] T032 [P] [US2] Create registry upload and commit schemas from the contract in `backend/src/api/schemas/registry_upload.py`
+- [X] T033 [P] [US2] Implement repository helpers for jurisdiction-scoped registry uploads, row-review persistence, authorized-plate writes, and version activation in `backend/src/repositories/registry_repository.py`
+- [X] T034 [US2] Implement upload parsing, review-state persistence, canonical normalization, metadata validation, commit, cancel, and version creation in `backend/src/services/registry_upload_service.py`
+- [X] T035 [US2] Implement registry upload and commit routes in `backend/src/api/routes/registry_uploads.py`
+- [X] T036 [US2] Implement the registry upload page, review summary page, and commit/cancel actions in `admin-web/src/pages/RegistryUploadPage.tsx` and `admin-web/src/pages/RegistryUploadReviewPage.tsx`
 
 **Checkpoint**: Registry upload and update workflows are independently usable,
 including safe recovery from failure or unknown commit state.
@@ -189,18 +189,18 @@ redactions.
 
 #### Tests for User Story 3
 
-- [ ] T055 [P] [US3] Add contract tests for registry and enforcement record list and detail endpoints in `backend/tests/contract/test_record_review_contract.py`
-- [ ] T056 [P] [US3] Add backend integration tests for filtering, pagination, not-found fallback, and detail-view auditing in `backend/tests/integration/test_record_review_flow.py`
-- [ ] T057 [P] [US3] Add admin-web unit tests for list filters, retry states, and record detail panels in `admin-web/tests/unit/record-review-pages.test.tsx`
-- [ ] T058 [P] [US3] Add Playwright coverage for registry and enforcement review flows in `admin-web/tests/e2e/record-review.spec.ts`
+- [X] T055 [P] [US3] Add contract tests for registry and enforcement record list and detail endpoints in `backend/tests/contract/test_record_review_contract.py`
+- [X] T056 [P] [US3] Add backend integration tests for filtering, pagination, not-found fallback, and detail-view auditing in `backend/tests/integration/test_record_review_flow.py`
+- [X] T057 [P] [US3] Add admin-web unit tests for list filters, retry states, and record detail panels in `admin-web/tests/unit/record-review-pages.test.tsx`
+- [X] T058 [P] [US3] Add Playwright coverage for registry and enforcement review flows in `admin-web/tests/e2e/record-review.spec.ts`
 
 #### Implementation for User Story 3
 
-- [ ] T059 [P] [US3] Create the `EnforcementRecord` model and list/detail query schemas in `backend/src/models/enforcement_record.py` and `backend/src/api/schemas/records.py`
-- [ ] T060 [P] [US3] Implement registry and enforcement query repositories with pagination and sorting in `backend/src/repositories/record_repository.py`
-- [ ] T061 [US3] Implement record review and redaction policy services in `backend/src/services/record_review_service.py`
-- [ ] T062 [US3] Implement registry and enforcement record routes in `backend/src/api/routes/records.py`
-- [ ] T063 [US3] Implement registry and enforcement list/detail pages in `admin-web/src/pages/RegistryRecordsPage.tsx`, `admin-web/src/pages/EnforcementRecordsPage.tsx`, and `admin-web/src/components/records/RecordDetailDrawer.tsx`
+- [X] T059 [P] [US3] Create the `EnforcementRecord` model and list/detail query schemas in `backend/src/models/enforcement_record.py` and `backend/src/api/schemas/records.py`
+- [X] T060 [P] [US3] Implement registry and enforcement query repositories with pagination and sorting in `backend/src/repositories/record_repository.py`
+- [X] T061 [US3] Implement record review and redaction policy services in `backend/src/services/record_review_service.py`
+- [X] T062 [US3] Implement registry and enforcement record routes in `backend/src/api/routes/records.py`
+- [X] T063 [US3] Implement registry and enforcement list/detail pages in `admin-web/src/pages/RegistryRecordsPage.tsx`, `admin-web/src/pages/EnforcementRecordsPage.tsx`, and `admin-web/src/components/records/RecordDetailDrawer.tsx`
 
 **Checkpoint**: Registry and enforcement review is independently demonstrable
 without enabling the rule-editing workflows.

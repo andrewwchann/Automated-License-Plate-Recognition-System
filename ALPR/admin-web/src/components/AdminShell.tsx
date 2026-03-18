@@ -9,6 +9,15 @@ export function AdminShell() {
           <Link className="nav-link" to="/admin">
             Dashboard
           </Link>
+          <Link className="nav-link" to="/registry/uploads">
+            Registry Uploads
+          </Link>
+          <Link className="nav-link" to="/registry/records">
+            Registry Records
+          </Link>
+          <Link className="nav-link" to="/enforcement/records">
+            Enforcement Records
+          </Link>
         </nav>
       </header>
       <div className="content-wrap">

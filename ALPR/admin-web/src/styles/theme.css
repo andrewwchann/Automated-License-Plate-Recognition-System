@@ -153,6 +153,11 @@ a:hover {
   backdrop-filter: blur(8px);
 }
 
+.topbar nav {
+  display: flex;
+  gap: 16px;
+}
+
 .brand {
   color: var(--primary-700);
   font-size: 1.3rem;
@@ -174,6 +179,84 @@ a:hover {
   padding: 24px;
 }
 
+.secondary-btn {
+  width: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.review-actions {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.review-actions .primary-btn,
+.review-actions .secondary-btn {
+  width: 100%;
+}
+
+.registry-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.registry-table th,
+.registry-table td {
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 8px;
+}
+
+.registry-table th {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.filter-row {
+  margin-top: 1rem;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+
+.detail-drawer {
+  margin-top: 1rem;
+  border: 1px solid var(--primary-500);
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.detail-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.detail-grid dt {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.detail-grid dd {
+  margin: 0;
+  color: var(--ink);
+}
+
 @media (max-width: 640px) {
   .topbar {
     padding: 14px 16px;
@@ -186,6 +269,14 @@ a:hover {
 
   .auth-card {
     padding: 22px;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
   }
 }
 

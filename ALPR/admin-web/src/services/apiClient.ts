@@ -19,9 +19,98 @@ export interface LoginResponse {
   redirectTo: string | null;
 }
 
+export type RegistryUpdateMode = "REPLACE" | "MERGE";
+export type RegistryRowStatus = "ACCEPTED" | "REJECTED";
+export type RegistryUploadStatus = "PARSED" | "REVIEW_READY" | "FAILED" | "UNKNOWN";
+export type RegistryCommitDecision = "COMMIT_ACCEPTED_ROWS" | "CANCEL";
+export type RegistryCommitStatus = "COMMITTED" | "CANCELLED" | "FAILED" | "UNKNOWN";
+
+export interface RegistryUploadRowResult {
+  rowReference: string;
+  status: RegistryRowStatus;
+  rawPlate: string;
+  normalizedPlate: string | null;
+  permitType: string | null;
+  expiryDate: string | null;
+  zone: string | null;
+  notes: string | null;
+  rejectionReason: string | null;
+  normalizationChanged: boolean;
+  normalizedBefore: string | null;
+  normalizedAfter: string | null;
+}
+
+export interface RegistryUploadReview {
+  id: string;
+  jurisdictionId: string;
+  mode: RegistryUpdateMode;
+  status: RegistryUploadStatus;
+  totalRows: number;
+  acceptedRows: number;
+  rejectedRows: number;
+  duplicateResolution: string;
+  rowResults: RegistryUploadRowResult[];
+}
+
+export interface RegistryCommitResult {
+  decision: RegistryCommitDecision;
+  status: RegistryCommitStatus;
+  registryVersionId: string | null;
+  message: string | null;
+}
+
+export interface JurisdictionOption {
+  id: string;
+  code: string;
+  name: string;
+  status: string;
+}
+
+export interface RegistryRecord {
+  id: string;
+  jurisdictionId: string;
+  normalizedPlate: string;
+  permitType: string | null;
+  expiryDate: string | null;
+  zone: string | null;
+  notes: string | null;
+  updatedAt: string;
+}
+
+export interface RegistryRecordPage {
+  items: RegistryRecord[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface EnforcementRecord {
+  id: string;
+  recordType: string;
+  recognizedPlate: string;
+  normalizedPlate: string;
+  status: string;
+  capturedAt: string;
+  confidence: number;
+  location: string | null;
+  evidenceMetadata: Record<string, string>;
+  redactionApplied: boolean;
+}
+
+export interface EnforcementRecordPage {
+  items: EnforcementRecord[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
-export async function login(payload: LoginRequest): Promise<{ ok: true; data: LoginResponse } | { ok: false; status: number; message: string; data?: LoginResponse }> {
+export async function login(
+  payload: LoginRequest,
+): Promise<
+  { ok: true; data: LoginResponse } | { ok: false; status: number; message: string; data?: LoginResponse }
+> {
   const response = await fetch(`${baseUrl}/auth/login`, {
     method: "POST",
     credentials: "include",
@@ -34,8 +123,176 @@ export async function login(payload: LoginRequest): Promise<{ ok: true; data: Lo
     if (response.status === 200) {
       return { ok: true, data };
     }
-    return { ok: false, status: 403, message: "Only admins can access this portal.", data };
+    return {
+      ok: false,
+      status: 403,
+      message: "Only admins can access this portal.",
+      data,
+    };
   }
 
   return { ok: false, status: response.status, message: "Invalid credentials." };
+}
+
+export async function listJurisdictions(): Promise<
+  { ok: true; data: JurisdictionOption[] } | { ok: false; status: number; message: string }
+> {
+  const response = await fetch(`${baseUrl}/jurisdictions`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    const payload = (await response.json()) as { items: JurisdictionOption[] };
+    return { ok: true, data: payload.items };
+  }
+  return { ok: false, status: response.status, message: "Failed to load jurisdictions" };
+}
+
+export async function createRegistryUpload(params: {
+  jurisdictionId: string;
+  mode: RegistryUpdateMode;
+  file: File;
+}): Promise<{ ok: true; data: RegistryUploadReview } | { ok: false; status: number; message: string }> {
+  const formData = new FormData();
+  formData.set("jurisdictionId", params.jurisdictionId);
+  formData.set("mode", params.mode);
+  formData.set("file", params.file);
+
+  const response = await fetch(`${baseUrl}/registry/uploads`, {
+    method: "POST",
+    credentials: "include",
+    body: formData,
+  });
+
+  if (response.status === 201) {
+    return { ok: true, data: (await response.json()) as RegistryUploadReview };
+  }
+
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Upload failed",
+  };
+}
+
+export async function getRegistryUpload(
+  uploadId: string,
+): Promise<{ ok: true; data: RegistryUploadReview } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/registry/uploads/${uploadId}`, {
+    method: "GET",
+    credentials: "include",
+  });
+
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as RegistryUploadReview };
+  }
+
+  return { ok: false, status: response.status, message: "Upload not found" };
+}
+
+export async function commitRegistryUpload(
+  uploadId: string,
+  decision: RegistryCommitDecision,
+): Promise<{ ok: true; data: RegistryCommitResult } | { ok: false; status: number; message: string; data?: RegistryCommitResult }> {
+  const response = await fetch(`${baseUrl}/registry/uploads/${uploadId}/commit`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ decision }),
+  });
+
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as RegistryCommitResult };
+  }
+
+  const data = (await response.json().catch(() => null)) as RegistryCommitResult | { detail?: string } | null;
+  if (response.status === 409 && data && "status" in data) {
+    return {
+      ok: false,
+      status: 409,
+      message: data.message ?? "Commit failed",
+      data,
+    };
+  }
+
+  return {
+    ok: false,
+    status: response.status,
+    message: data && "detail" in data && data.detail ? data.detail : "Commit failed",
+  };
+}
+
+export async function listRegistryRecords(params: {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+}): Promise<{ ok: true; data: RegistryRecordPage } | { ok: false; status: number; message: string }> {
+  const query = new URLSearchParams();
+  query.set("page", String(params.page ?? 1));
+  query.set("pageSize", String(params.pageSize ?? 25));
+  if (params.search) {
+    query.set("search", params.search);
+  }
+
+  const response = await fetch(`${baseUrl}/registry/records?${query.toString()}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as RegistryRecordPage };
+  }
+  return { ok: false, status: response.status, message: "Failed to load registry records" };
+}
+
+export async function getRegistryRecord(
+  recordId: string,
+): Promise<{ ok: true; data: RegistryRecord } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/registry/records/${recordId}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as RegistryRecord };
+  }
+  return { ok: false, status: response.status, message: "Record not found" };
+}
+
+export async function listEnforcementRecords(params: {
+  page?: number;
+  pageSize?: number;
+  recordType?: string;
+  search?: string;
+}): Promise<{ ok: true; data: EnforcementRecordPage } | { ok: false; status: number; message: string }> {
+  const query = new URLSearchParams();
+  query.set("page", String(params.page ?? 1));
+  query.set("pageSize", String(params.pageSize ?? 25));
+  if (params.recordType) {
+    query.set("recordType", params.recordType);
+  }
+  if (params.search) {
+    query.set("search", params.search);
+  }
+
+  const response = await fetch(`${baseUrl}/enforcement/records?${query.toString()}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as EnforcementRecordPage };
+  }
+  return { ok: false, status: response.status, message: "Failed to load enforcement records" };
+}
+
+export async function getEnforcementRecord(
+  recordId: string,
+): Promise<{ ok: true; data: EnforcementRecord } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/enforcement/records/${recordId}`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as EnforcementRecord };
+  }
+  return { ok: false, status: response.status, message: "Record not found" };
 }

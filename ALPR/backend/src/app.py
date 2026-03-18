@@ -2,6 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes.auth import router as auth_router
+from api.routes.jurisdictions import router as jurisdictions_router
+from api.routes.records import router as records_router
+from api.routes.registry_uploads import router as registry_upload_router
 
 app = FastAPI(title="ALPR Backend", version="0.1.0")
 app.add_middleware(
@@ -12,6 +15,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth_router)
+app.include_router(jurisdictions_router)
+app.include_router(registry_upload_router)
+app.include_router(records_router)
 
 
 @app.get("/health", tags=["system"])
