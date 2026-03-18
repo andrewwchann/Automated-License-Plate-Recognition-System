@@ -71,19 +71,19 @@ feedback and redirects.
 
 #### Tests for User Story 1
 
-- [ ] T017 [P] [US1] Add contract tests for `POST /auth/login` in `backend/tests/contract/test_auth_login.py`
-- [ ] T018 [P] [US1] Add backend integration tests for session creation, non-admin denial, and suspicious-threshold audit behavior in `backend/tests/integration/test_auth_login_flow.py`
-- [ ] T019 [P] [US1] Add admin-web unit tests for the login form and password-reset entry point in `admin-web/tests/unit/login-page.test.tsx`
-- [ ] T020 [P] [US1] Add Playwright coverage for admin login, non-admin redirect, and reset-link navigation in `admin-web/tests/e2e/auth-login.spec.ts`
+- [X] T017 [P] [US1] Add contract tests for `POST /auth/login` in `backend/tests/contract/test_auth_login.py`
+- [X] T018 [P] [US1] Add backend integration tests for session creation, non-admin denial, and suspicious-threshold audit behavior in `backend/tests/integration/test_auth_login_flow.py`
+- [X] T019 [P] [US1] Add admin-web unit tests for the login form and password-reset entry point in `admin-web/tests/unit/login-page.test.tsx`
+- [X] T020 [P] [US1] Add Playwright coverage for admin login, non-admin redirect, and reset-link navigation in `admin-web/tests/e2e/auth-login.spec.ts`
 
 #### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Create the `UserAccount` and `AuthSession` models in `backend/src/models/user_account.py` and `backend/src/models/auth_session.py`
-- [ ] T022 [P] [US1] Create auth request and response schemas from the contract in `backend/src/api/schemas/auth.py`
-- [ ] T023 [US1] Implement the external-auth adapter and admin session policy in `backend/src/services/auth_service.py`
-- [ ] T024 [US1] Implement the login route and session cookie handling in `backend/src/api/routes/auth.py`
-- [ ] T025 [US1] Implement the login page, reset-link handling, and non-admin redirect UX in `admin-web/src/pages/LoginPage.tsx` and `admin-web/src/routes/ProtectedRoute.tsx`
-- [ ] T026 [US1] Implement the admin landing page and authenticated shell navigation in `admin-web/src/pages/AdminDashboardPage.tsx` and `admin-web/src/components/AdminShell.tsx`
+- [X] T021 [P] [US1] Create the `UserAccount` and `AuthSession` models in `backend/src/models/user_account.py` and `backend/src/models/auth_session.py`
+- [X] T022 [P] [US1] Create auth request and response schemas from the contract in `backend/src/api/schemas/auth.py`
+- [X] T023 [US1] Implement the external-auth adapter and admin session policy in `backend/src/services/auth_service.py`
+- [X] T024 [US1] Implement the login route and session cookie handling in `backend/src/api/routes/auth.py`
+- [X] T025 [US1] Implement the login page, reset-link handling, and non-admin redirect UX in `admin-web/src/pages/LoginPage.tsx` and `admin-web/src/routes/ProtectedRoute.tsx`
+- [X] T026 [US1] Implement the admin landing page and authenticated shell navigation in `admin-web/src/pages/AdminDashboardPage.tsx` and `admin-web/src/components/AdminShell.tsx`
 
 **Checkpoint**: User Story 1 is independently functional and can serve as the
 MVP entry point.

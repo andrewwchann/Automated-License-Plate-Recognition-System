@@ -77,20 +77,6 @@ __nvm_options ()
     OPTIONS='';
     __nvm_generate_completion "${OPTIONS}"
 }
-_pyenv () 
-{ 
-    COMPREPLY=();
-    local word="${COMP_WORDS[COMP_CWORD]}";
-    if [ "$COMP_CWORD" -eq 1 ]; then
-        COMPREPLY=($(compgen -W "$(pyenv commands)" -- "$word"));
-    else
-        local words=("${COMP_WORDS[@]}");
-        unset words[0];
-        unset words[$COMP_CWORD];
-        local completions=$(pyenv completions "${words[@]}");
-        COMPREPLY=($(compgen -W "$completions" -- "$word"));
-    fi
-}
 nvm () 
 { 
     if [ "$#" -lt 1 ]; then
@@ -4571,19 +4557,6 @@ nvm_write_nvmrc ()
         nvm_echo "Wrote version number ($VERSION_STRING) to .nvmrc";
     fi
 }
-pyenv () 
-{ 
-    local command=${1:-};
-    [ "$#" -gt 0 ] && shift;
-    case "$command" in 
-        rehash | shell)
-            eval "$(pyenv "sh-$command" "$@")"
-        ;;
-        *)
-            command pyenv "$command" "$@"
-        ;;
-    esac
-}
 
 # setopts 3
 set -o braceexpand
@@ -4592,9 +4565,8 @@ set -o interactive-comments
 
 # aliases 0
 
-# exports 32
-declare -x CODEX_HOME="/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/lab3/ece493lab1/.codex"
-declare -x CPPFLAGS="-I/opt/homebrew/opt/tcl-tk/include"
+# exports 27
+declare -x CODEX_HOME="/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/.codex"
 declare -x DISPLAY="/private/tmp/com.apple.launchd.xPpQ4rPPuI/org.xquartz:0"
 declare -x HOME="/Users/nicholasweiss"
 declare -x HOMEBREW_CELLAR="/opt/homebrew/Cellar"
@@ -4602,16 +4574,12 @@ declare -x HOMEBREW_PREFIX="/opt/homebrew"
 declare -x HOMEBREW_REPOSITORY="/opt/homebrew"
 declare -x INFOPATH="/opt/homebrew/share/info:/opt/homebrew/share/info:"
 declare -x LANG="en_CA.UTF-8"
-declare -x LDFLAGS="-L/opt/homebrew/opt/tcl-tk/lib"
 declare -x LOGNAME="nicholasweiss"
 declare -x NVM_BIN="/Users/nicholasweiss/.nvm/versions/node/v22.15.1/bin"
 declare -x NVM_CD_FLAGS=""
 declare -x NVM_DIR="/Users/nicholasweiss/.nvm"
 declare -x NVM_INC="/Users/nicholasweiss/.nvm/versions/node/v22.15.1/include/node"
-declare -x PATH="/Users/nicholasweiss/.local/bin:/Users/nicholasweiss/.nvm/versions/node/v22.15.1/bin:/opt/homebrew/opt/tcl-tk/bin:/Users/nicholasweiss/.pyenv/shims:/Users/nicholasweiss/.pyenv/bin:/Users/nicholasweiss/.local/bin:/opt/homebrew/opt/qemu/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/Applications/Python\\ 3.12/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/opt/X11/bin:/Library/Apple/usr/bin:/Applications/VMware Fusion.app/Contents/Public:/usr/local/share/dotnet:~/.dotnet/tools:/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/.codex/tmp/arg0/codex-arg0l3VWRb:/Users/nicholasweiss/.local/bin:/Users/nicholasweiss/.cargo/bin:/opt/homebrew/opt/qemu/bin"
-declare -x PKG_CONFIG_PATH="/opt/homebrew/opt/tcl-tk/lib/pkgconfig"
-declare -x PYENV_ROOT="/Users/nicholasweiss/.pyenv"
-declare -x PYENV_SHELL="bash"
+declare -x PATH="/Users/nicholasweiss/.local/bin:/Users/nicholasweiss/.local/bin:/Users/nicholasweiss/.nvm/versions/node/v22.15.1/bin:/Users/nicholasweiss/.local/bin:/opt/homebrew/opt/qemu/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/opt/X11/bin:/Library/Apple/usr/bin:/Applications/VMware Fusion.app/Contents/Public:/usr/local/share/dotnet:~/.dotnet/tools:/Users/nicholasweiss/Desktop/Winter 2026/ECE 493/project/Automated-License-Plate-Recognition/ALPR/.codex/tmp/arg0/codex-arg01uaqRd:/Users/nicholasweiss/.local/bin:/Users/nicholasweiss/.cargo/bin:/opt/homebrew/opt/qemu/bin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/Applications/Python\\ 3.12/bin"
 declare -x SHELL="/bin/bash"
 declare -x SHLVL="2"
 declare -x SSH_AUTH_SOCK="/private/tmp/com.apple.launchd.U2hHubROLB/Listeners"

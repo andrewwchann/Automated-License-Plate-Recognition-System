@@ -1,0 +1,36 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Env
+.env
+.env.*
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+backend/.venv/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/**/__pycache__/
+backend/src/alpr_backend.egg-info/
+
+# Node
+node_modules/
+admin-web/node_modules/
+admin-web/dist/
+admin-web/.vite/
+admin-web/playwright-report/
+admin-web/test-results/
+build/
