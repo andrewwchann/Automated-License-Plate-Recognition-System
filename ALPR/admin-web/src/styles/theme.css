@@ -335,6 +335,22 @@ a:hover {
   gap: 10px 14px;
 }
 
+.role-dialog {
+  border-color: var(--primary-500);
+}
+
+.dialog-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 10px;
+}
+
+.dialog-actions .primary-btn,
+.dialog-actions .secondary-btn {
+  width: auto;
+  margin-top: 0;
+}
+
 @media (max-width: 920px) {
   .filter-layout {
     grid-template-columns: 1fr;

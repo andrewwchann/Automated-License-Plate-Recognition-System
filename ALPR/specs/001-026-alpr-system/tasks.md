@@ -160,18 +160,18 @@ it applies on next login, and cannot perform invalid or self-role changes.
 
 #### Tests for User Story 7
 
-- [ ] T046 [P] [US7] Add contract tests for user listing and role-change endpoints in `backend/tests/contract/test_user_role_management_contract.py`
-- [ ] T047 [P] [US7] Add backend integration tests for self-change blocking, last-admin protection, and next-login application in `backend/tests/integration/test_user_role_management.py`
-- [ ] T048 [P] [US7] Add admin-web unit tests for the user-management table and role-change confirmation UX in `admin-web/tests/unit/user-management-page.test.tsx`
-- [ ] T049 [P] [US7] Add Playwright coverage for successful and blocked role changes in `admin-web/tests/e2e/user-role-management.spec.ts`
+- [X] T046 [P] [US7] Add contract tests for user listing and role-change endpoints in `backend/tests/contract/test_user_role_management_contract.py`
+- [X] T047 [P] [US7] Add backend integration tests for self-change blocking, last-admin protection, and next-login application in `backend/tests/integration/test_user_role_management.py`
+- [X] T048 [P] [US7] Add admin-web unit tests for the user-management table and role-change confirmation UX in `admin-web/tests/unit/user-management-page.test.tsx`
+- [X] T049 [P] [US7] Add Playwright coverage for successful and blocked role changes in `admin-web/tests/e2e/user-role-management.spec.ts`
 
 #### Implementation for User Story 7
 
-- [ ] T050 [P] [US7] Create user-management schemas and result payloads in `backend/src/api/schemas/users.py`
-- [ ] T051 [P] [US7] Implement user listing and role-change repository logic in `backend/src/repositories/user_repository.py`
-- [ ] T052 [US7] Implement role-change validation and audit behavior in `backend/src/services/user_role_service.py`
-- [ ] T053 [US7] Implement the user listing and role-change routes in `backend/src/api/routes/users.py`
-- [ ] T054 [US7] Implement the user-management page and role-change dialog in `admin-web/src/pages/UserManagementPage.tsx` and `admin-web/src/components/users/RoleChangeDialog.tsx`
+- [X] T050 [P] [US7] Create user-management schemas and result payloads in `backend/src/api/schemas/users.py`
+- [X] T051 [P] [US7] Implement user listing and role-change repository logic in `backend/src/repositories/user_repository.py`
+- [X] T052 [US7] Implement role-change validation and audit behavior in `backend/src/services/user_role_service.py`
+- [X] T053 [US7] Implement the user listing and role-change routes in `backend/src/api/routes/users.py`
+- [X] T054 [US7] Implement the user-management page and role-change dialog in `admin-web/src/pages/UserManagementPage.tsx` and `admin-web/src/components/users/RoleChangeDialog.tsx`
 
 **Checkpoint**: Role management is independently functional and preserves the
 admin security boundary.

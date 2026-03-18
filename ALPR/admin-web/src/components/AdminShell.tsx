@@ -32,6 +32,9 @@ export function AdminShell() {
             <Link className="nav-link" to="/jurisdictions/format-rules">
               Format Rules
             </Link>
+            <Link className="nav-link" to="/users">
+              User Management
+            </Link>
             <Link className="nav-link" to="/enforcement/records">
               Enforcement Records
             </Link>

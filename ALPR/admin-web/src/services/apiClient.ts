@@ -83,6 +83,20 @@ export interface FormatRuleSet {
   version: number;
 }
 
+export interface ManageableUser {
+  id: string;
+  email: string;
+  displayName: string;
+  role: UserRole;
+  status: "ACTIVE" | "DISABLED";
+}
+
+export interface UserRoleChangeResult {
+  user: ManageableUser;
+  effectiveOnNextLogin: boolean;
+  message: string | null;
+}
+
 export interface RegistryRecord {
   id: string;
   jurisdictionId: string;
@@ -245,6 +259,50 @@ export async function saveJurisdictionFormatRules(
     ok: false,
     status: response.status,
     message: body?.detail ?? "Failed to save format rules",
+  };
+}
+
+export async function listUsers(): Promise<
+  { ok: true; data: ManageableUser[] } | { ok: false; status: number; message: string }
+> {
+  const response = await fetch(`${baseUrl}/users`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    const payload = (await response.json()) as { users: ManageableUser[] };
+    return { ok: true, data: payload.users };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to load users",
+  };
+}
+
+export async function changeUserRole(params: {
+  userId: string;
+  role: UserRole;
+  actingUserId: string;
+}): Promise<{ ok: true; data: UserRoleChangeResult } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/users/${params.userId}/role`, {
+    method: "PATCH",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Acting-User-Id": params.actingUserId,
+    },
+    body: JSON.stringify({ role: params.role }),
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as UserRoleChangeResult };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to change user role",
   };
 }
 

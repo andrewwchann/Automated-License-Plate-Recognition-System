@@ -6,7 +6,8 @@ from uuid import uuid4
 
 from api.schemas.auth import LoginResponse, Role, SessionStatus, UserSummary
 from models.auth_session import AuthSession, SessionClientType
-from models.user_account import UserAccount, UserRole, UserStatus
+from models.user_account import UserRole, UserStatus
+from repositories.user_repository import InMemoryUserRepository
 from services.audit_service import InMemoryAuditService
 
 
@@ -19,38 +20,16 @@ class LoginOutcome:
 
 
 class InMemoryAuthService:
-    def __init__(self, audit_service: InMemoryAuditService) -> None:
+    def __init__(self, audit_service: InMemoryAuditService, user_repository: InMemoryUserRepository) -> None:
         self._audit_service = audit_service
-        self._users_by_email: dict[str, tuple[UserAccount, str]] = {}
+        self._user_repository = user_repository
         self._sessions: dict[str, AuthSession] = {}
         self._failed_attempts: dict[str, list[datetime]] = {}
-        self._seed_users()
-
-    def _seed_users(self) -> None:
-        admin = UserAccount(
-            id="f5a7c162-b2eb-4874-b982-5f8f6f53cf6a",
-            email="admin@alpr.local",
-            display_name="Admin User",
-            role=UserRole.ADMIN,
-            status=UserStatus.ACTIVE,
-            mfa_enabled=True,
-        )
-        operator = UserAccount(
-            id="f82423f2-e5c2-4318-a7d3-d7f6561ea9c0",
-            email="operator@alpr.local",
-            display_name="Operator User",
-            role=UserRole.OPERATOR,
-            status=UserStatus.ACTIVE,
-            mfa_enabled=False,
-        )
-        self._users_by_email = {
-            admin.email: (admin, "Admin123!"),
-            operator.email: (operator, "Operator123!"),
-        }
 
     def reset_state(self) -> None:
         self._sessions.clear()
         self._failed_attempts.clear()
+        self._user_repository.reset_state()
         self._audit_service.clear()
 
     def _track_failed_login(self, source: str, identifier: str) -> None:
@@ -77,9 +56,8 @@ class InMemoryAuthService:
 
     def authenticate(self, identifier: str, password: str, source: str) -> LoginOutcome:
         normalized_identifier = identifier.strip().lower()
-        user_tuple = self._users_by_email.get(normalized_identifier)
-
-        if user_tuple is None:
+        user = self._user_repository.verify_credentials(normalized_identifier, password)
+        if user is None:
             self._track_failed_login(source=source, identifier=normalized_identifier)
             return LoginOutcome(
                 status_code=401,
@@ -87,9 +65,7 @@ class InMemoryAuthService:
                 session_token=None,
                 message="Invalid credentials",
             )
-
-        user, stored_password = user_tuple
-        if user.status != UserStatus.ACTIVE or stored_password != password:
+        if user.status != UserStatus.ACTIVE:
             self._track_failed_login(source=source, identifier=normalized_identifier)
             return LoginOutcome(
                 status_code=401,

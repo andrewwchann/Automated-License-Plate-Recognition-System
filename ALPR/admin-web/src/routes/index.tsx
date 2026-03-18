@@ -10,6 +10,7 @@ import { LoginPage } from "../pages/LoginPage";
 import { RegistryRecordsPage } from "../pages/RegistryRecordsPage";
 import { RegistryUploadPage } from "../pages/RegistryUploadPage";
 import { RegistryUploadReviewPage } from "../pages/RegistryUploadReviewPage";
+import { UserManagementPage } from "../pages/UserManagementPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 
 function RootRedirect() {
@@ -40,6 +41,7 @@ export function AppRoutes() {
             path="/jurisdictions/format-rules"
             element={<JurisdictionFormatRulesPage />}
           />
+          <Route path="/users" element={<UserManagementPage />} />
           <Route path="/enforcement/records" element={<EnforcementRecordsPage />} />
         </Route>
       </Route>
