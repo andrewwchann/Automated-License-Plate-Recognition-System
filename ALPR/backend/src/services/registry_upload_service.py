@@ -17,16 +17,23 @@ from api.schemas.registry_upload import (
     RegistryUploadRowStatus,
     RegistryUploadStatus,
 )
+from lib.upload_aliases import normalize_row_headers
 from models.authorized_plate_record import AuthorizedPlateRecord
 from models.registry_upload import RegistryUpload
 from models.registry_upload_row_result import RegistryUploadRowResult
 from models.registry_version import RegistryVersion
 from repositories.registry_repository import InMemoryRegistryRepository
+from services.plate_normalization_service import PlateNormalizationService
 
 
 class RegistryUploadService:
-    def __init__(self, repository: InMemoryRegistryRepository) -> None:
+    def __init__(
+        self,
+        repository: InMemoryRegistryRepository,
+        normalization_service: PlateNormalizationService | None = None,
+    ) -> None:
         self._repository = repository
+        self._normalization_service = normalization_service or PlateNormalizationService()
 
     def reset_state(self) -> None:
         self._repository.reset_state()
@@ -52,13 +59,15 @@ class RegistryUploadService:
 
         for index, row in enumerate(rows, start=1):
             raw_plate = (row.get("plate") or "").strip()
-            normalized_plate = self._normalize_plate(raw_plate)
+            plate_result = self._normalization_service.normalize_plate(raw_plate)
+            normalized_plate = plate_result.normalized_plate
             permit_type = self._optional_value(row.get("permit_type"))
             expiry_date = self._optional_value(row.get("expiry"))
             zone = self._optional_value(row.get("zone") or row.get("lot"))
             notes = self._optional_value(row.get("notes"))
+            metadata_validation_error = self._normalization_service.validate_expiry(expiry_date)
 
-            if not normalized_plate:
+            if plate_result.rejection_reason or metadata_validation_error:
                 row_results.append(
                     RegistryUploadRowResult(
                         id=str(uuid4()),
@@ -67,7 +76,7 @@ class RegistryUploadService:
                         raw_plate=raw_plate,
                         normalized_plate=None,
                         status="REJECTED",
-                        rejection_reason="Plate value is required",
+                        rejection_reason=plate_result.rejection_reason or metadata_validation_error,
                         normalization_changed=False,
                         metadata_snapshot={
                             "permitType": permit_type,
@@ -101,6 +110,8 @@ class RegistryUploadService:
                 )
             )
 
+        duplicate_summary = self._resolve_duplicate_rows(row_results)
+
         accepted_count = sum(1 for result in row_results if result.status == "ACCEPTED")
         rejected_count = len(row_results) - accepted_count
 
@@ -114,7 +125,7 @@ class RegistryUploadService:
             row_count=len(row_results),
             accepted_count=accepted_count,
             rejected_count=rejected_count,
-            duplicate_resolution_summary="In-memory dedupe by normalized plate",
+            duplicate_resolution_summary=duplicate_summary,
             row_results=row_results,
             updated_at=datetime.now(UTC),
         )
@@ -217,7 +228,7 @@ class RegistryUploadService:
         if extension == ".csv":
             text = file_bytes.decode("utf-8")
             reader = csv.DictReader(StringIO(text))
-            return [self._normalize_headers(row) for row in reader]
+            return [normalize_row_headers(row) for row in reader]
 
         from openpyxl import load_workbook  # type: ignore[import-untyped]
 
@@ -236,34 +247,35 @@ class RegistryUploadService:
                     row[header] = ""
                 else:
                     row[header] = str(row_values[index])
-            rows.append(self._normalize_headers(row))
+            rows.append(normalize_row_headers(row))
         return rows
-
-    def _normalize_headers(self, row: dict[str, str]) -> dict[str, str]:
-        aliases = {
-            "permit type": "permit_type",
-            "permit_type": "permit_type",
-            "expiry date": "expiry",
-            "expiry": "expiry",
-            "lot": "lot",
-            "zone": "zone",
-            "plate": "plate",
-            "notes": "notes",
-        }
-        normalized: dict[str, str] = {}
-        for key, value in row.items():
-            canonical_key = aliases.get(key.strip().lower(), key.strip().lower())
-            normalized[canonical_key] = value
-        return normalized
-
-    def _normalize_plate(self, raw_plate: str) -> str:
-        return "".join(ch for ch in raw_plate.upper().strip() if ch.isalnum())
 
     def _optional_value(self, value: Any) -> str | None:
         if value is None:
             return None
         text = str(value).strip()
         return text or None
+
+    def _resolve_duplicate_rows(self, row_results: list[RegistryUploadRowResult]) -> str:
+        latest_row_index_for_plate: dict[str, int] = {}
+        for index, result in enumerate(row_results):
+            if result.status != "ACCEPTED" or not result.normalized_plate:
+                continue
+            latest_row_index_for_plate[result.normalized_plate] = index
+
+        duplicates_resolved = 0
+        for index, result in enumerate(row_results):
+            if result.status != "ACCEPTED" or not result.normalized_plate:
+                continue
+            if latest_row_index_for_plate[result.normalized_plate] == index:
+                continue
+            result.status = "REJECTED"
+            result.rejection_reason = "Superseded by a later duplicate plate in upload"
+            duplicates_resolved += 1
+
+        if duplicates_resolved == 0:
+            return "No duplicate normalized plates were found"
+        return f"Resolved {duplicates_resolved} duplicate rows using last occurrence"
 
     def _to_review_response(self, upload: RegistryUpload) -> RegistryUploadReviewResponse:
         status = upload.status

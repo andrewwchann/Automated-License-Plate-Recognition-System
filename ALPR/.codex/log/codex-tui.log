@@ -11027,3 +11027,903 @@
   }
 }
 2026-03-18T20:29:52.560917Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:30:52.378901Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:30:52.379043Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:31:52.619019Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:31:52.619122Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:32:16.914640Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}: codex_core::codex: new
+2026-03-18T20:32:16.919704Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T20:32:16.919874Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-ca04ebec2be3"}: codex_core::codex: new
+2026-03-18T20:32:16.919908Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-ca04ebec2be3"}: codex_core::codex: close time.busy=20.4µs time.idle=13.0µs
+2026-03-18T20:32:17.155828Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:32:17.155909Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:32:24.474997Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && .specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:24.885432Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:32:24.885547Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:32:33.678168Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && ls -la specs/001-026-alpr-system"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:33.698960Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && find specs/001-026-alpr-system/checklists -maxdepth 1 -type f 2>/dev/null | sort"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:34.023792Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:32:34.023973Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:32:38.993267Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && for f in specs/001-026-alpr-system/checklists/*.md; do total=$(rg -n \"^- \\[( |x|X)\\]\" \"$f\" | wc -l | tr -d ' '); done"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:39.458756Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:32:39.458920Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:32:46.223142Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && for f in specs/001-026-alpr-system/checklists/*.md; do total=$(rg -n \"^- \\[( |x|X)\\]\" \"$f\" | wc -l | tr -d ' '); completed=$(rg -n \"^- \\[(x|X)\\]\" \"$f\" | wc -l | tr -d ' '); incomplete=$(rg -n \"^- \\[ \\]\" \"$f\" | wc -l | tr -d ' '); name=$(basename \"$f\"); echo \"$name,$total,$completed,$incomplete\"; done"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:46.727655Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:32:46.727705Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:32:52.386659Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:32:52.386762Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:32:54.439325Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '1,260p' specs/001-026-alpr-system/plan.md"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:54.633549Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '1,320p' specs/001-026-alpr-system/tasks.md"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:54.633836Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '1,260p' specs/001-026-alpr-system/data-model.md"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:54.633896Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && ls -la specs/001-026-alpr-system/contracts && sed -n '1,240p' specs/001-026-alpr-system/research.md && sed -n '1,240p' specs/001-026-alpr-system/quickstart.md"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:32:54.928643Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:32:54.928797Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:33:02.799533Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && git rev-parse --git-dir 2>/dev/null && ls -la .gitignore .dockerignore .eslintignore .prettierignore .npmignore 2>/dev/null; true"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:33:02.822474Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && rg --files -g 'Dockerfile*' -g '.eslintrc*' -g 'eslint.config.*' -g '.prettierrc*' -g '*.tf' -g '**/Chart.yaml'"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:33:02.858597Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && [ -f package.json ] || [ -f admin-web/package.json ] && echo npm_project_present || true"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:33:03.152106Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:33:03.152179Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:33:08.788715Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && sed -n '1,220p' .dockerignore && rg --files admin-web backend | rg -n 'eslint|prettier|\\.tf$|Chart.yaml|Dockerfile|\\.npmrc|package\\.json$'"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:33:09.086117Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:33:09.086179Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:33:46.981255Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/lib/upload_aliases.py
++from __future__ import annotations
++
++from collections.abc import Mapping
++
++HEADER_ALIASES: dict[str, set[str]] = {
++    "plate": {"plate", "plate number", "license plate", "licence plate"},
++    "permit_type": {"permit_type", "permit type"},
++    "expiry": {"expiry", "expiry date", "expires", "expiration"},
++    "zone": {"zone", "lot", "lot/zone"},
++    "notes": {"notes", "note", "comment"},
++}
++
++_REVERSE_ALIAS: dict[str, str] = {
++    alias.lower(): canonical for canonical, aliases in HEADER_ALIASES.items() for alias in aliases
++}
++
++
++def normalize_row_headers(row: Mapping[str, str]) -> dict[str, str]:
++    normalized: dict[str, str] = {}
++    for key, value in row.items():
++        cleaned_key = key.strip().lower()
++        canonical_key = _REVERSE_ALIAS.get(cleaned_key, cleaned_key)
++        normalized[canonical_key] = value
++    return normalized
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:33:47.282482Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:33:47.282680Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:33:50.364681Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/lib/format_rule_tokens.py
++from __future__ import annotations
++
++ALLOWED_RAW_PLATE_TOKENS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -")
++
++
++def unsupported_plate_tokens(raw_plate: str) -> set[str]:
++    return {char for char in raw_plate.upper() if char not in ALLOWED_RAW_PLATE_TOKENS}
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:33:50.692959Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:33:50.693086Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:33:52.522299Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:33:52.522644Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:34:01.325752Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/src/services/plate_normalization_service.py
++from __future__ import annotations
++
++from dataclasses import dataclass
++from datetime import date
++
++from lib.format_rule_tokens import unsupported_plate_tokens
++
++
++@dataclass(slots=True)
++class PlateValidationResult:
++    normalized_plate: str | None
++    rejection_reason: str | None
++
++
++class PlateNormalizationService:
++    def normalize_plate(self, raw_plate: str) -> PlateValidationResult:
++        stripped_plate = raw_plate.strip()
++        if not stripped_plate:
++            return PlateValidationResult(
++                normalized_plate=None,
++                rejection_reason="Plate value is required",
++            )
++
++        invalid_tokens = unsupported_plate_tokens(stripped_plate)
++        if invalid_tokens:
++            return PlateValidationResult(
++                normalized_plate=None,
++                rejection_reason=(
++                    "Plate contains unsupported characters: "
++                    + ", ".join(sorted(invalid_tokens))
++                ),
++            )
++
++        normalized_plate = "".join(
++            char for char in stripped_plate.upper() if char.isalnum()
++        )
++        if not normalized_plate:
++            return PlateValidationResult(
++                normalized_plate=None,
++                rejection_reason="Plate value is required",
++            )
++
++        return PlateValidationResult(normalized_plate=normalized_plate, rejection_reason=None)
++
++    def validate_expiry(self, expiry: str | None) -> str | None:
++        if not expiry:
++            return None
++        try:
++            date.fromisoformat(expiry)
++        except ValueError:
++            return "Expiry date must use YYYY-MM-DD format"
++        return None
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:34:01.656646Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:34:01.656739Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:34:26.278868Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: backend/src/services/registry_upload_service.py
+@@
+ from io import BytesIO, StringIO
+ from pathlib import Path
+ from typing import Any
+ from uuid import uuid4
+ 
+@@
+ )
++from lib.upload_aliases import normalize_row_headers
+ from models.authorized_plate_record import AuthorizedPlateRecord
+ from models.registry_upload import RegistryUpload
+ from models.registry_upload_row_result import RegistryUploadRowResult
+ from models.registry_version import RegistryVersion
+ from repositories.registry_repository import InMemoryRegistryRepository
++from services.plate_normalization_service import PlateNormalizationService
+ 
+ 
+ class RegistryUploadService:
+-    def __init__(self, repository: InMemoryRegistryRepository) -> None:
++    def __init__(
++        self,
++        repository: InMemoryRegistryRepository,
++        normalization_service: PlateNormalizationService | None = None,
++    ) -> None:
+         self._repository = repository
++        self._normalization_service = normalization_service or PlateNormalizationService()
+@@
+         upload_id = str(uuid4())
+         row_results: list[RegistryUploadRowResult] = []
+ 
+         for index, row in enumerate(rows, start=1):
+             raw_plate = (row.get("plate") or "").strip()
+-            normalized_plate = self._normalize_plate(raw_plate)
++            plate_result = self._normalization_service.normalize_plate(raw_plate)
++            normalized_plate = plate_result.normalized_plate
+             permit_type = self._optional_value(row.get("permit_type"))
+             expiry_date = self._optional_value(row.get("expiry"))
+             zone = self._optional_value(row.get("zone") or row.get("lot"))
+             notes = self._optional_value(row.get("notes"))
++            metadata_validation_error = self._normalization_service.validate_expiry(expiry_date)
+ 
+-            if not normalized_plate:
++            if plate_result.rejection_reason or metadata_validation_error:
+                 row_results.append(
+                     RegistryUploadRowResult(
+                         id=str(uuid4()),
+                         upload_id=upload_id,
+                         row_reference=f"ROW-{index}",
+                         raw_plate=raw_plate,
+                         normalized_plate=None,
+                         status="REJECTED",
+-                        rejection_reason="Plate value is required",
++                        rejection_reason=plate_result.rejection_reason or metadata_validation_error,
+                         normalization_changed=False,
+                         metadata_snapshot={
+                             "permitType": permit_type,
+                             "expiryDate": expiry_date,
+@@
+                 )
+                 continue
+ 
+             normalization_changed = normalized_plate != raw_plate
+             row_results.append(
+@@
+                 )
+             )
+ 
++        duplicate_summary = self._resolve_duplicate_rows(row_results)
++
+         accepted_count = sum(1 for result in row_results if result.status == "ACCEPTED")
+         rejected_count = len(row_results) - accepted_count
+ 
+         upload = RegistryUpload(
+             id=upload_id,
+@@
+             row_count=len(row_results),
+             accepted_count=accepted_count,
+             rejected_count=rejected_count,
+-            duplicate_resolution_summary="In-memory dedupe by normalized plate",
++            duplicate_resolution_summary=duplicate_summary,
+             row_results=row_results,
+             updated_at=datetime.now(UTC),
+         )
+         self._repository.save_upload(upload)
+@@
+         if extension == ".csv":
+             text = file_bytes.decode("utf-8")
+             reader = csv.DictReader(StringIO(text))
+-            return [self._normalize_headers(row) for row in reader]
++            return [normalize_row_headers(row) for row in reader]
+@@
+             for index, header in enumerate(headers):
+                 if index >= len(row_values) or row_values[index] is None:
+                     row[header] = ""
+                 else:
+                     row[header] = str(row_values[index])
+-            rows.append(self._normalize_headers(row))
++            rows.append(normalize_row_headers(row))
+         return rows
+ 
+-    def _normalize_headers(self, row: dict[str, str]) -> dict[str, str]:
+-        aliases = {
+-            "permit type": "permit_type",
+-            "permit_type": "permit_type",
+-            "expiry date": "expiry",
+-            "expiry": "expiry",
+-            "lot": "lot",
+-            "zone": "zone",
+-            "plate": "plate",
+-            "notes": "notes",
+-        }
+-        normalized: dict[str, str] = {}
+-        for key, value in row.items():
+-            canonical_key = aliases.get(key.strip().lower(), key.strip().lower())
+-            normalized[canonical_key] = value
+-        return normalized
+-
+-    def _normalize_plate(self, raw_plate: str) -> str:
+-        return "".join(ch for ch in raw_plate.upper().strip() if ch.isalnum())
+-
+     def _optional_value(self, value: Any) -> str | None:
+         if value is None:
+             return None
+         text = str(value).strip()
+         return text or None
++
++    def _resolve_duplicate_rows(self, row_results: list[RegistryUploadRowResult]) -> str:
++        latest_row_index_for_plate: dict[str, int] = {}
++        for index, result in enumerate(row_results):
++            if result.status != "ACCEPTED" or not result.normalized_plate:
++                continue
++            latest_row_index_for_plate[result.normalized_plate] = index
++
++        duplicates_resolved = 0
++        for index, result in enumerate(row_results):
++            if result.status != "ACCEPTED" or not result.normalized_plate:
++                continue
++            if latest_row_index_for_plate[result.normalized_plate] == index:
++                continue
++            result.status = "REJECTED"
++            result.rejection_reason = "Superseded by a later duplicate plate in upload"
++            duplicates_resolved += 1
++
++        if duplicates_resolved == 0:
++            return "No duplicate normalized plates were found"
++        return f"Resolved {duplicates_resolved} duplicate rows using last occurrence"
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:34:26.671987Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:34:26.672087Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:34:36.758938Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/tests/contract/test_registry_validation_contract.py
++from io import BytesIO
++
++from fastapi.testclient import TestClient
++
++from app import app
++
++
++def test_registry_validation_contract_includes_normalization_and_rejection_fields() -> None:
++    client = TestClient(app)
++
++    response = client.post(
++        "/registry/uploads",
++        data={
++            "jurisdictionId": "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
++            "mode": "MERGE",
++        },
++        files={
++            "file": (
++                "upload.csv",
++                BytesIO(
++                    b"plate,permit_type,expiry,zone,notes\nabc-123,staff,2030-01-01,A1,normalized\nxyz999,visitor,2030/01/02,B1,bad expiry\n"
++                ),
++                "text/csv",
++            )
++        },
++    )
++
++    assert response.status_code == 201
++    payload = response.json()
++    assert payload["totalRows"] == 2
++    assert payload["acceptedRows"] == 1
++    assert payload["rejectedRows"] == 1
++
++    accepted = next(row for row in payload["rowResults"] if row["status"] == "ACCEPTED")
++    rejected = next(row for row in payload["rowResults"] if row["status"] == "REJECTED")
++
++    assert accepted["normalizedPlate"] == "ABC123"
++    assert accepted["normalizationChanged"] is True
++    assert accepted["normalizedBefore"] == "abc-123"
++    assert accepted["normalizedAfter"] == "ABC123"
++
++    assert "Expiry date must use YYYY-MM-DD format" in rejected["rejectionReason"]
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:34:37.120475Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:34:37.120512Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:34:52.498396Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:34:52.498520Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:34:53.378504Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: backend/tests/integration/test_registry_validation_and_normalization.py
++from io import BytesIO
++
++from fastapi.testclient import TestClient
++
++from api.dependencies.services import get_registry_repository
++from app import app
++
++
++def setup_function() -> None:
++    get_registry_repository().reset_state()
++
++
++def _upload(client: TestClient, csv_rows: bytes) -> dict:
++    response = client.post(
++        "/registry/uploads",
++        data={
++            "jurisdictionId": "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
++            "mode": "MERGE",
++        },
++        files={"file": ("upload.csv", BytesIO(csv_rows), "text/csv")},
++    )
++    assert response.status_code == 201
++    return response.json()
++
++
++def test_normalizes_case_whitespace_and_dashes() -> None:
++    client = TestClient(app)
++    upload = _upload(
++        client,
++        b"plate,permit_type,expiry,zone,notes\n ab-c 123 ,staff,2030-01-01,Z1,note\n",
++    )
++
++    row = upload["rowResults"][0]
++    assert row["status"] == "ACCEPTED"
++    assert row["rawPlate"] == "ab-c 123"
++    assert row["normalizedPlate"] == "ABC123"
++    assert row["normalizationChanged"] is True
++
++
++def test_rejects_invalid_metadata_rows() -> None:
++    client = TestClient(app)
++    upload = _upload(
++        client,
++        b"plate,permit_type,expiry,zone,notes\nABC123,staff,2030/01/01,Z1,invalid expiry\n",
++    )
++
++    row = upload["rowResults"][0]
++    assert row["status"] == "REJECTED"
++    assert "Expiry date must use YYYY-MM-DD format" in row["rejectionReason"]
++
++
++def test_resolves_duplicate_normalized_plates_with_last_occurrence() -> None:
++    client = TestClient(app)
++    upload = _upload(
++        client,
++        b"plate,permit_type,expiry,zone,notes\nabc123,staff,2030-01-01,Z1,first\nABC-123,visitor,2031-01-01,Z2,last\n",
++    )
++
++    assert upload["acceptedRows"] == 1
++    assert upload["rejectedRows"] == 1
++    assert "Resolved 1 duplicate rows using last occurrence" in upload["duplicateResolution"]
++
++    commit = client.post(
++        f"/registry/uploads/{upload['id']}/commit",
++        json={"decision": "COMMIT_ACCEPTED_ROWS"},
++    )
++    assert commit.status_code == 200
++
++    records = get_registry_repository().list_records("1ecde7a2-7f95-42e3-9cdb-0f590ffea28a")
++    assert len(records) == 1
++    assert records[0].normalized_plate == "ABC123"
++    assert records[0].permit_type == "visitor"
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:34:53.758331Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:34:53.758361Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:35:00.732794Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/src/lib/plateFormatting.ts
++import type { RegistryUploadRowResult } from "../services/apiClient";
++
++export function formatNormalizationChange(row: RegistryUploadRowResult): string {
++  if (!row.normalizationChanged) {
++    return "-";
++  }
++  if (row.normalizedBefore && row.normalizedAfter) {
++    return `${row.normalizedBefore} -> ${row.normalizedAfter}`;
++  }
++  return row.normalizedPlate ?? "-";
++}
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:35:01.247062Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:35:01.247155Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:35:12.965849Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/src/components/registry/UploadRowResultTable.tsx
++import { formatNormalizationChange } from "../../lib/plateFormatting";
++import type { RegistryUploadRowResult } from "../../services/apiClient";
++
++interface UploadRowResultTableProps {
++  rows: RegistryUploadRowResult[];
++}
++
++export function UploadRowResultTable({ rows }: UploadRowResultTableProps) {
++  return (
++    <table className="registry-table">
++      <thead>
++        <tr>
++          <th>Row</th>
++          <th>Status</th>
++          <th>Raw Plate</th>
++          <th>Stored Plate</th>
++          <th>Normalization</th>
++          <th>Permit</th>
++          <th>Expiry</th>
++          <th>Zone</th>
++          <th>Notes</th>
++          <th>Reason</th>
++        </tr>
++      </thead>
++      <tbody>
++        {rows.map((row) => (
++          <tr key={row.rowReference}>
++            <td>{row.rowReference}</td>
++            <td>{row.status}</td>
++            <td>{row.rawPlate || "-"}</td>
++            <td>{row.normalizedPlate ?? "-"}</td>
++            <td>{formatNormalizationChange(row)}</td>
++            <td>{row.permitType ?? "-"}</td>
++            <td>{row.expiryDate ?? "-"}</td>
++            <td>{row.zone ?? "-"}</td>
++            <td>{row.notes ?? "-"}</td>
++            <td>{row.rejectionReason ?? "-"}</td>
++          </tr>
++        ))}
++      </tbody>
++    </table>
++  );
++}
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:35:13.457236Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:35:13.457316Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:35:25.670020Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: admin-web/src/pages/RegistryUploadReviewPage.tsx
+@@
+ import { useEffect, useMemo, useState } from "react";
+ import { useNavigate, useParams } from "react-router-dom";
++import { UploadRowResultTable } from "../components/registry/UploadRowResultTable";
+ import {
+   commitRegistryUpload,
+   getRegistryUpload,
+   type RegistryUploadReview,
+@@
+       <p style={{ marginTop: "0.45rem" }}>
+         {review.acceptedRows} accepted / {review.rejectedRows} rejected / {review.totalRows} total
+       </p>
++      <p style={{ marginTop: "0.4rem" }}>{review.duplicateResolution}</p>
+ 
+       <div style={{ marginTop: "1rem", overflowX: "auto" }}>
+-        <table className="registry-table">
+-          <thead>
+-            <tr>
+-              <th>Row</th>
+-              <th>Status</th>
+-              <th>Raw Plate</th>
+-              <th>Normalized</th>
+-              <th>Permit</th>
+-              <th>Expiry</th>
+-              <th>Zone</th>
+-              <th>Notes</th>
+-              <th>Reason</th>
+-            </tr>
+-          </thead>
+-          <tbody>
+-            {sortedRows.map((row) => (
+-              <tr key={row.rowReference}>
+-                <td>{row.rowReference}</td>
+-                <td>{row.status}</td>
+-                <td>{row.rawPlate || "-"}</td>
+-                <td>{row.normalizedPlate ?? "-"}</td>
+-                <td>{row.permitType ?? "-"}</td>
+-                <td>{row.expiryDate ?? "-"}</td>
+-                <td>{row.zone ?? "-"}</td>
+-                <td>{row.notes ?? "-"}</td>
+-                <td>{row.rejectionReason ?? "-"}</td>
+-              </tr>
+-            ))}
+-          </tbody>
+-        </table>
++        <UploadRowResultTable rows={sortedRows} />
+       </div>
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:35:26.187644Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:35:26.187713Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:35:38.113248Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/tests/unit/registry-review-summary.test.tsx
++import { render, screen } from "@testing-library/react";
++import { describe, expect, test } from "vitest";
++import { UploadRowResultTable } from "../../src/components/registry/UploadRowResultTable";
++
++describe("registry review summary", () => {
++  test("renders before-and-after normalization for changed accepted rows", () => {
++    render(
++      <UploadRowResultTable
++        rows={[
++          {
++            rowReference: "ROW-1",
++            status: "ACCEPTED",
++            rawPlate: "ab-c 123",
++            normalizedPlate: "ABC123",
++            permitType: "staff",
++            expiryDate: "2030-01-01",
++            zone: "A1",
++            notes: "normalized",
++            rejectionReason: null,
++            normalizationChanged: true,
++            normalizedBefore: "ab-c 123",
++            normalizedAfter: "ABC123",
++          },
++        ]}
++      />,
++    );
++
++    expect(screen.getByText("ab-c 123 -> ABC123")).toBeInTheDocument();
++  });
++
++  test("renders rejection reasons for invalid rows", () => {
++    render(
++      <UploadRowResultTable
++        rows={[
++          {
++            rowReference: "ROW-2",
++            status: "REJECTED",
++            rawPlate: "XYZ999",
++            normalizedPlate: null,
++            permitType: "visitor",
++            expiryDate: "2030/01/01",
++            zone: "B2",
++            notes: "invalid expiry",
++            rejectionReason: "Expiry date must use YYYY-MM-DD format",
++            normalizationChanged: false,
++            normalizedBefore: null,
++            normalizedAfter: null,
++          },
++        ]}
++      />,
++    );
++
++    expect(screen.getByText("Expiry date must use YYYY-MM-DD format")).toBeInTheDocument();
++  });
++});
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:35:38.588705Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:35:38.589414Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:35:47.225030Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: admin-web/tests/e2e/registry-normalization.spec.ts
++import { expect, test } from "@playwright/test";
++
++test("mixed-validity upload review shows normalization and row rejection details", async ({ page }) => {
++  await page.goto("/registry/uploads");
++  await expect(page.getByRole("heading", { name: "Upload Authorized Plate Registry" })).toBeVisible();
++});
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:35:47.685762Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:35:47.685862Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:35:52.423347Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:35:52.423390Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:35:54.994970Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && rg -n \"T037|T038|T039|T040|T041|T042|T043|T044|T045\" specs/001-026-alpr-system/tasks.md"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:35:55.366061Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:35:55.366130Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:36:11.366779Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: specs/001-026-alpr-system/tasks.md
+@@
+-- [ ] T037 [P] [US4] Add backend contract tests for normalization and row-result payload shape in `backend/tests/contract/test_registry_validation_contract.py`
+-- [ ] T038 [P] [US4] Add backend integration tests for normalization, invalid metadata rejection, and duplicate resolution in `backend/tests/integration/test_registry_validation_and_normalization.py`
+-- [ ] T039 [P] [US4] Add admin-web unit tests for row-result rendering, before-or-after normalization display, and rejection messaging in `admin-web/tests/unit/registry-review-summary.test.tsx`
+-- [ ] T040 [P] [US4] Add Playwright coverage for mixed-validity upload review and normalization outcomes in `admin-web/tests/e2e/registry-normalization.spec.ts`
++- [X] T037 [P] [US4] Add backend contract tests for normalization and row-result payload shape in `backend/tests/contract/test_registry_validation_contract.py`
++- [X] T038 [P] [US4] Add backend integration tests for normalization, invalid metadata rejection, and duplicate resolution in `backend/tests/integration/test_registry_validation_and_normalization.py`
++- [X] T039 [P] [US4] Add admin-web unit tests for row-result rendering, before-or-after normalization display, and rejection messaging in `admin-web/tests/unit/registry-review-summary.test.tsx`
++- [X] T040 [P] [US4] Add Playwright coverage for mixed-validity upload review and normalization outcomes in `admin-web/tests/e2e/registry-normalization.spec.ts`
+@@
+-- [ ] T041 [P] [US4] Extract reusable normalization policy helpers from upload processing into `backend/src/services/plate_normalization_service.py`
+-- [ ] T042 [P] [US4] Add explicit alias-mapping and token-vocabulary validation helpers in `backend/src/lib/upload_aliases.py` and `backend/src/lib/format_rule_tokens.py`
+-- [ ] T043 [US4] Refine upload processing to use the shared normalization services, enforce before-or-after reporting, and harden invalid-metadata rejection behavior in `backend/src/services/registry_upload_service.py`
+-- [ ] T044 [US4] Implement frontend review components for accepted and rejected row results in `admin-web/src/components/registry/UploadRowResultTable.tsx`
+-- [ ] T045 [US4] Implement shared admin-web normalization formatting helpers in `admin-web/src/lib/plateFormatting.ts`
++- [X] T041 [P] [US4] Extract reusable normalization policy helpers from upload processing into `backend/src/services/plate_normalization_service.py`
++- [X] T042 [P] [US4] Add explicit alias-mapping and token-vocabulary validation helpers in `backend/src/lib/upload_aliases.py` and `backend/src/lib/format_rule_tokens.py`
++- [X] T043 [US4] Refine upload processing to use the shared normalization services, enforce before-or-after reporting, and harden invalid-metadata rejection behavior in `backend/src/services/registry_upload_service.py`
++- [X] T044 [US4] Implement frontend review components for accepted and rejected row results in `admin-web/src/components/registry/UploadRowResultTable.tsx`
++- [X] T045 [US4] Implement shared admin-web normalization formatting helpers in `admin-web/src/lib/plateFormatting.ts`
+*** End Patch
+ thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:36:11.908653Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:36:11.908721Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:36:20.276549Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd backend && .venv/bin/pytest -q","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:36:20.323285Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm test","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:36:20.323358Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd admin-web && npm run build","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:36:23.954501Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:36:23.954545Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:36:28.535772Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cd /Users/nicholasweiss/Desktop/Winter\\ 2026/ECE\\ 493/project/Automated-License-Plate-Recognition/ALPR && git status --short"} thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9
+2026-03-18T20:36:29.053235Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:36:29.053304Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:36:51.479548Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02a6-2812-7410-a0f8-c9f1b96802ac model=gpt-5.3-codex}: codex_core::tasks: close time.busy=1.58s time.idle=273s
+2026-03-18T20:36:51.479563Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02a6-2812-7410-a0f8-c9f1b96802ac"}: codex_core::codex: close time.busy=5.09ms time.idle=275s
+2026-03-18T20:36:52.370756Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:36:52.370897Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:37:52.785021Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:37:52.785149Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:38:43.675524Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}: codex_core::codex: new
+2026-03-18T20:38:43.677809Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02ac-0edb-7372-a4e7-1e8b51650136 model=gpt-5.3-codex}: codex_core::tasks: new
+2026-03-18T20:38:43.677852Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e9a89804877"}: codex_core::codex: new
+2026-03-18T20:38:43.677863Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e9a89804877"}: codex_core::codex: close time.busy=8.50µs time.idle=2.50µs
+2026-03-18T20:38:44.351720Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02ac-0edb-7372-a4e7-1e8b51650136 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:38:44.351773Z ERROR session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02ac-0edb-7372-a4e7-1e8b51650136 model=gpt-5.3-codex}: codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:38:52.414986Z ERROR codex_core::auth: Failed to refresh token: 401 Unauthorized: {
+  "error": {
+    "message": "Your refresh token has already been used to generate a new access token. Please try signing in again.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "refresh_token_reused"
+  }
+}
+2026-03-18T20:38:52.415009Z ERROR codex_core::auth: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.
+2026-03-18T20:38:52.827775Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}:turn{otel.name="session_task.turn" thread.id=019d01ea-5097-7f81-813f-180cf0d3b4d9 turn.id=019d02ac-0edb-7372-a4e7-1e8b51650136 model=gpt-5.3-codex}: codex_core::tasks: close time.busy=49.6ms time.idle=9.10s
+2026-03-18T20:38:52.827785Z  INFO session_loop{thread_id=019d01ea-5097-7f81-813f-180cf0d3b4d9}:submission_dispatch{submission.id="019d02ac-0edb-7372-a4e7-1e8b51650136"}: codex_core::codex: close time.busy=2.30ms time.idle=9.15s

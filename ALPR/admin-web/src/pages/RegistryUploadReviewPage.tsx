@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { UploadRowResultTable } from "../components/registry/UploadRowResultTable";
 import {
   commitRegistryUpload,
   getRegistryUpload,
@@ -122,38 +123,10 @@ export function RegistryUploadReviewPage() {
       <p style={{ marginTop: "0.45rem" }}>
         {review.acceptedRows} accepted / {review.rejectedRows} rejected / {review.totalRows} total
       </p>
+      <p style={{ marginTop: "0.4rem" }}>{review.duplicateResolution}</p>
 
       <div style={{ marginTop: "1rem", overflowX: "auto" }}>
-        <table className="registry-table">
-          <thead>
-            <tr>
-              <th>Row</th>
-              <th>Status</th>
-              <th>Raw Plate</th>
-              <th>Normalized</th>
-              <th>Permit</th>
-              <th>Expiry</th>
-              <th>Zone</th>
-              <th>Notes</th>
-              <th>Reason</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sortedRows.map((row) => (
-              <tr key={row.rowReference}>
-                <td>{row.rowReference}</td>
-                <td>{row.status}</td>
-                <td>{row.rawPlate || "-"}</td>
-                <td>{row.normalizedPlate ?? "-"}</td>
-                <td>{row.permitType ?? "-"}</td>
-                <td>{row.expiryDate ?? "-"}</td>
-                <td>{row.zone ?? "-"}</td>
-                <td>{row.notes ?? "-"}</td>
-                <td>{row.rejectionReason ?? "-"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <UploadRowResultTable rows={sortedRows} />
       </div>
 
       <div className="review-actions">

@@ -131,18 +131,18 @@ changed accepted rows.
 
 #### Tests for User Story 4
 
-- [ ] T037 [P] [US4] Add backend contract tests for normalization and row-result payload shape in `backend/tests/contract/test_registry_validation_contract.py`
-- [ ] T038 [P] [US4] Add backend integration tests for normalization, invalid metadata rejection, and duplicate resolution in `backend/tests/integration/test_registry_validation_and_normalization.py`
-- [ ] T039 [P] [US4] Add admin-web unit tests for row-result rendering, before-or-after normalization display, and rejection messaging in `admin-web/tests/unit/registry-review-summary.test.tsx`
-- [ ] T040 [P] [US4] Add Playwright coverage for mixed-validity upload review and normalization outcomes in `admin-web/tests/e2e/registry-normalization.spec.ts`
+- [X] T037 [P] [US4] Add backend contract tests for normalization and row-result payload shape in `backend/tests/contract/test_registry_validation_contract.py`
+- [X] T038 [P] [US4] Add backend integration tests for normalization, invalid metadata rejection, and duplicate resolution in `backend/tests/integration/test_registry_validation_and_normalization.py`
+- [X] T039 [P] [US4] Add admin-web unit tests for row-result rendering, before-or-after normalization display, and rejection messaging in `admin-web/tests/unit/registry-review-summary.test.tsx`
+- [X] T040 [P] [US4] Add Playwright coverage for mixed-validity upload review and normalization outcomes in `admin-web/tests/e2e/registry-normalization.spec.ts`
 
 #### Implementation for User Story 4
 
-- [ ] T041 [P] [US4] Extract reusable normalization policy helpers from upload processing into `backend/src/services/plate_normalization_service.py`
-- [ ] T042 [P] [US4] Add explicit alias-mapping and token-vocabulary validation helpers in `backend/src/lib/upload_aliases.py` and `backend/src/lib/format_rule_tokens.py`
-- [ ] T043 [US4] Refine upload processing to use the shared normalization services, enforce before-or-after reporting, and harden invalid-metadata rejection behavior in `backend/src/services/registry_upload_service.py`
-- [ ] T044 [US4] Implement frontend review components for accepted and rejected row results in `admin-web/src/components/registry/UploadRowResultTable.tsx`
-- [ ] T045 [US4] Implement shared admin-web normalization formatting helpers in `admin-web/src/lib/plateFormatting.ts`
+- [X] T041 [P] [US4] Extract reusable normalization policy helpers from upload processing into `backend/src/services/plate_normalization_service.py`
+- [X] T042 [P] [US4] Add explicit alias-mapping and token-vocabulary validation helpers in `backend/src/lib/upload_aliases.py` and `backend/src/lib/format_rule_tokens.py`
+- [X] T043 [US4] Refine upload processing to use the shared normalization services, enforce before-or-after reporting, and harden invalid-metadata rejection behavior in `backend/src/services/registry_upload_service.py`
+- [X] T044 [US4] Implement frontend review components for accepted and rejected row results in `admin-web/src/components/registry/UploadRowResultTable.tsx`
+- [X] T045 [US4] Implement shared admin-web normalization formatting helpers in `admin-web/src/lib/plateFormatting.ts`
 
 **Checkpoint**: Upload validation and normalization can be demonstrated
 independently from the rest of the rule-management stories.
