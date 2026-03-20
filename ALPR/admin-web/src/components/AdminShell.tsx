@@ -20,30 +20,54 @@ export function AdminShell() {
             <Link className="nav-link" to="/admin">
               Dashboard
             </Link>
-            <Link className="nav-link" to="/registry/uploads">
-              Registry Uploads
-            </Link>
-            <Link className="nav-link" to="/registry/records">
-              Registry Records
-            </Link>
-            <Link className="nav-link" to="/jurisdictions/constraints">
-              Constraints
-            </Link>
-            <Link className="nav-link" to="/jurisdictions/format-rules">
-              Format Rules
-            </Link>
-            <Link className="nav-link" to="/users">
-              User Management
-            </Link>
-            <Link className="nav-link" to="/enforcement/records">
-              Enforcement Records
-            </Link>
-            <Link className="nav-link" to="/audit/logs">
-              Audit Logs
-            </Link>
-            <Link className="nav-link" to="/registry/versions">
-              Version History
-            </Link>
+            <div className="nav-group">
+              <span className="nav-group-trigger" aria-hidden="true">
+                Registry
+              </span>
+              <div className="nav-group-list" role="menu" aria-label="Registry navigation">
+                <Link className="nav-link" to="/registry/uploads">
+                  Uploads
+                </Link>
+                <Link className="nav-link" to="/registry/records">
+                  Records
+                </Link>
+                <Link className="nav-link" to="/registry/versions">
+                  Version History
+                </Link>
+              </div>
+            </div>
+            <div className="nav-group">
+              <span className="nav-group-trigger" aria-hidden="true">
+                Rules
+              </span>
+              <div className="nav-group-list" role="menu" aria-label="Rules navigation">
+                <Link className="nav-link" to="/jurisdictions/constraints">
+                  Constraints
+                </Link>
+                <Link className="nav-link" to="/jurisdictions/format-rules">
+                  Format Rules
+                </Link>
+              </div>
+            </div>
+            <div className="nav-group">
+              <span className="nav-group-trigger" aria-hidden="true">
+                Operations
+              </span>
+              <div className="nav-group-list" role="menu" aria-label="Operations navigation">
+                <Link className="nav-link" to="/enforcement/records">
+                  Enforcement
+                </Link>
+                <Link className="nav-link" to="/audit/logs">
+                  Audit Logs
+                </Link>
+                <Link className="nav-link" to="/exports">
+                  Exports
+                </Link>
+                <Link className="nav-link" to="/users">
+                  User Management
+                </Link>
+              </div>
+            </div>
           </nav>
           <button className="secondary-btn topbar-logout" type="button" onClick={handleLogout}>
             Logout

@@ -190,6 +190,23 @@ export interface RegistryVersionPage {
   total: number;
 }
 
+export type ExportType = "EVENTS" | "VIOLATIONS" | "BOTH";
+export type ExportFormat = "CSV" | "XLSX";
+export type ExportStatus = "QUEUED" | "PROCESSING" | "READY" | "FAILED" | "EXPIRED";
+export type ExportDatasetLayout = "SINGLE_DATASET" | "SEPARATE_DATASETS";
+
+export interface ExportJob {
+  id: string;
+  exportType: ExportType;
+  format: ExportFormat;
+  status: ExportStatus;
+  createdAt: string;
+  readyAt: string | null;
+  expiresAt: string | null;
+  failureReason: string | null;
+  datasetLayout: ExportDatasetLayout;
+}
+
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 export async function login(
@@ -666,5 +683,70 @@ export async function getRegistryVersion(
     ok: false,
     status: response.status,
     message: body?.detail ?? "Registry version not found",
+  };
+}
+
+export async function createExport(params: {
+  exportType: ExportType;
+  format: ExportFormat;
+  filters?: Record<string, string>;
+  allowEmptyExport?: boolean;
+}): Promise<{ ok: true; data: ExportJob } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/exports`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      exportType: params.exportType,
+      format: params.format,
+      filters: params.filters ?? {},
+      allowEmptyExport: params.allowEmptyExport ?? false,
+    }),
+  });
+  if (response.status === 202) {
+    return { ok: true, data: (await response.json()) as ExportJob };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to create export",
+  };
+}
+
+export async function listExports(): Promise<
+  { ok: true; data: ExportJob[] } | { ok: false; status: number; message: string }
+> {
+  const response = await fetch(`${baseUrl}/exports`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    const payload = (await response.json()) as { exports: ExportJob[] };
+    return { ok: true, data: payload.exports };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to load exports",
+  };
+}
+
+export async function getExportDownload(
+  exportId: string,
+): Promise<{ ok: true; data: { downloadUrl: string; expiresAt: string } } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/exports/${exportId}/download`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as { downloadUrl: string; expiresAt: string } };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Export is not ready for download",
   };
 }

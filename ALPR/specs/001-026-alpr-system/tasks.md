@@ -306,18 +306,18 @@ failed, and redacted export cases handled safely.
 
 #### Tests for User Story 9
 
-- [ ] T091 [P] [US9] Add contract tests for export creation, status, listing, and download endpoints in `backend/tests/contract/test_exports_contract.py`
-- [ ] T092 [P] [US9] Add backend integration tests for empty exports, queued jobs, redacted columns, expiry, and secure download behavior in `backend/tests/integration/test_export_flow.py`
-- [ ] T093 [P] [US9] Add admin-web unit tests for export request controls, queued status, and retry messaging in `admin-web/tests/unit/export-page.test.tsx`
-- [ ] T094 [P] [US9] Add Playwright coverage for export request, queued processing, ready download, and empty-result warning in `admin-web/tests/e2e/export-workflow.spec.ts`
+- [X] T091 [P] [US9] Add contract tests for export creation, status, listing, and download endpoints in `backend/tests/contract/test_exports_contract.py`
+- [X] T092 [P] [US9] Add backend integration tests for empty exports, queued jobs, redacted columns, expiry, and secure download behavior in `backend/tests/integration/test_export_flow.py`
+- [X] T093 [P] [US9] Add admin-web unit tests for export request controls, queued status, and retry messaging in `admin-web/tests/unit/export-page.test.tsx`
+- [X] T094 [P] [US9] Add Playwright coverage for export request, queued processing, ready download, and empty-result warning in `admin-web/tests/e2e/export-workflow.spec.ts`
 
 #### Implementation for User Story 9
 
-- [ ] T095 [P] [US9] Create the `ExportJob` model and export schemas in `backend/src/models/export_job.py` and `backend/src/api/schemas/exports.py`
-- [ ] T096 [P] [US9] Implement export-job persistence and retention queries in `backend/src/repositories/export_repository.py`
-- [ ] T097 [US9] Implement export generation, queue orchestration, redaction, and signed-download handling in `backend/src/services/export_service.py`
-- [ ] T098 [US9] Implement export routes in `backend/src/api/routes/exports.py`
-- [ ] T099 [US9] Implement the export request page, export status list, and secure-download UI in `admin-web/src/pages/ExportsPage.tsx` and `admin-web/src/components/exports/ExportStatusTable.tsx`
+- [X] T095 [P] [US9] Create the `ExportJob` model and export schemas in `backend/src/models/export_job.py` and `backend/src/api/schemas/exports.py`
+- [X] T096 [P] [US9] Implement export-job persistence and retention queries in `backend/src/repositories/export_repository.py`
+- [X] T097 [US9] Implement export generation, queue orchestration, redaction, and signed-download handling in `backend/src/services/export_service.py`
+- [X] T098 [US9] Implement export routes in `backend/src/api/routes/exports.py`
+- [X] T099 [US9] Implement the export request page, export status list, and secure-download UI in `admin-web/src/pages/ExportsPage.tsx` and `admin-web/src/components/exports/ExportStatusTable.tsx`
 
 **Checkpoint**: Export workflows are independently functional on top of the
 already-available review and audit data.

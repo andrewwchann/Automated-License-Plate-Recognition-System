@@ -121,6 +121,22 @@ def ensure_schema(connection: sqlite3.Connection) -> None:
             metadata_json TEXT NOT NULL
         );
 
+        CREATE TABLE IF NOT EXISTS export_jobs (
+            id TEXT PRIMARY KEY,
+            requested_by TEXT NOT NULL,
+            export_type TEXT NOT NULL,
+            export_format TEXT NOT NULL,
+            filters_snapshot_json TEXT NOT NULL,
+            status TEXT NOT NULL,
+            dataset_layout TEXT NOT NULL,
+            result_file_path TEXT,
+            download_token TEXT,
+            ready_at TEXT,
+            expires_at TEXT,
+            failure_reason TEXT,
+            created_at TEXT NOT NULL
+        );
+
         CREATE INDEX IF NOT EXISTS idx_registry_records_jurisdiction
             ON registry_records(jurisdiction_id);
         CREATE INDEX IF NOT EXISTS idx_registry_versions_jurisdiction

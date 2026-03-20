@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes.audit_history import router as audit_history_router
 from api.routes.auth import router as auth_router
+from api.routes.exports import router as exports_router
 from api.routes.jurisdiction_constraints import router as jurisdiction_constraints_router
 from api.routes.jurisdiction_format_rules import router as jurisdiction_format_rules_router
 from api.routes.jurisdictions import router as jurisdictions_router
@@ -26,6 +27,7 @@ app.include_router(registry_upload_router)
 app.include_router(records_router)
 app.include_router(users_router)
 app.include_router(audit_history_router)
+app.include_router(exports_router)
 
 
 @app.get("/health", tags=["system"])
