@@ -55,7 +55,7 @@ export function AdminShell() {
               </span>
               <div className="nav-group-list" role="menu" aria-label="Operations navigation">
                 <Link className="nav-link" to="/enforcement/records">
-                  Enforcement
+                  Violation Evidence
                 </Link>
                 <Link className="nav-link" to="/audit/logs">
                   Audit Logs

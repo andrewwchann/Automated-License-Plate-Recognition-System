@@ -1,69 +1,163 @@
-import { useEffect, useState } from "react";
-import { RecordDetailDrawer } from "../components/records/RecordDetailDrawer";
+import { Fragment, useEffect, useState } from "react";
 import {
-  getEnforcementRecord,
   listEnforcementRecords,
   type EnforcementRecord,
 } from "../services/apiClient";
 
 export function EnforcementRecordsPage() {
   const [records, setRecords] = useState<EnforcementRecord[]>([]);
-  const [recordType, setRecordType] = useState("");
-  const [detail, setDetail] = useState<EnforcementRecord | null>(null);
+  const [search, setSearch] = useState("");
+  const [selectedOperator, setSelectedOperator] = useState("");
+  const [minConfidence, setMinConfidence] = useState("");
+  const [sortBy, setSortBy] = useState<"capturedAt" | "confidence" | "plate" | "operator">("capturedAt");
+  const [sortDirection, setSortDirection] = useState<"ASC" | "DESC">("DESC");
+  const [expandedRecordId, setExpandedRecordId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [operatorOptions, setOperatorOptions] = useState<string[]>([]);
 
   async function loadRecords() {
-    const result = await listEnforcementRecords({ recordType: recordType || undefined });
+    const result = await listEnforcementRecords({ search: search || undefined, pageSize: 200 });
     if (!result.ok) {
       setError(result.message);
       return;
     }
     setError(null);
-    setRecords(result.data.items);
+
+    let filtered = [...result.data.items];
+    if (selectedOperator) {
+      filtered = filtered.filter((record) => (record.evidenceMetadata.operatorId ?? "") === selectedOperator);
+    }
+    if (minConfidence) {
+      const threshold = Number(minConfidence);
+      if (!Number.isNaN(threshold)) {
+        filtered = filtered.filter((record) => record.confidence >= threshold);
+      }
+    }
+
+    const direction = sortDirection === "DESC" ? -1 : 1;
+    filtered.sort((a, b) => {
+      if (sortBy === "confidence") {
+        return (a.confidence - b.confidence) * direction;
+      }
+      if (sortBy === "plate") {
+        return a.normalizedPlate.localeCompare(b.normalizedPlate) * direction;
+      }
+      if (sortBy === "operator") {
+        return ((a.evidenceMetadata.operatorId ?? "").localeCompare(b.evidenceMetadata.operatorId ?? "")) * direction;
+      }
+      return (new Date(a.capturedAt).getTime() - new Date(b.capturedAt).getTime()) * direction;
+    });
+
+    setOperatorOptions(
+      [...new Set(result.data.items.map((record) => record.evidenceMetadata.operatorId).filter(Boolean) as string[])].sort(),
+    );
+    setRecords(filtered);
   }
 
   useEffect(() => {
     void loadRecords();
   }, []);
 
-  async function openDetail(recordId: string) {
-    const result = await getEnforcementRecord(recordId);
-    if (!result.ok) {
-      setError(result.message);
-      return;
-    }
-    setDetail(result.data);
-  }
-
   return (
     <main className="card panel">
-      <h2>Enforcement Records</h2>
-      <p style={{ marginTop: "0.45rem" }}>Review scan events and potential violations.</p>
+      <h2>Violation Evidence</h2>
+      <p style={{ marginTop: "0.45rem" }}>
+        View recorded parking violations from newest to oldest.
+      </p>
 
       <div className="filter-row">
-        <label className="field-label" htmlFor="record-type">
-          Record type
+        <label className="field-label" htmlFor="violation-search">
+          Search plate or violation ID
         </label>
-        <select
+        <input
           className="field-input"
-          id="record-type"
-          value={recordType}
-          onChange={(event) => setRecordType(event.target.value)}
-        >
-          <option value="">All</option>
-          <option value="SCAN_EVENT">Scan event</option>
-          <option value="POTENTIAL_VIOLATION">Potential violation</option>
-        </select>
+          id="violation-search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
         <button className="secondary-btn" onClick={() => void loadRecords()} type="button">
           Apply filters
         </button>
       </div>
 
+      <section className="filter-layout" aria-label="Violation filters and sorting">
+        <div className="filter-card">
+          <h3>Filters</h3>
+          <div className="filter-grid">
+            <label className="field-label" htmlFor="violation-operator">
+              Operator
+            </label>
+            <select
+              className="field-input"
+              id="violation-operator"
+              value={selectedOperator}
+              onChange={(event) => setSelectedOperator(event.target.value)}
+            >
+              <option value="">All operators</option>
+              {operatorOptions.map((operator) => (
+                <option key={operator} value={operator}>
+                  {operator}
+                </option>
+              ))}
+            </select>
+
+            <label className="field-label" htmlFor="violation-min-confidence">
+              Min confidence
+            </label>
+            <input
+              className="field-input"
+              id="violation-min-confidence"
+              type="number"
+              min={0}
+              max={1}
+              step="0.01"
+              value={minConfidence}
+              onChange={(event) => setMinConfidence(event.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="filter-card">
+          <h3>Sort</h3>
+          <div className="sort-grid">
+            <label className="field-label" htmlFor="violation-sort-by">
+              Sort by
+            </label>
+            <select
+              className="field-input"
+              id="violation-sort-by"
+              value={sortBy}
+              onChange={(event) =>
+                setSortBy(event.target.value as "capturedAt" | "confidence" | "plate" | "operator")
+              }
+            >
+              <option value="capturedAt">Timestamp</option>
+              <option value="confidence">Confidence</option>
+              <option value="plate">Plate</option>
+              <option value="operator">Operator</option>
+            </select>
+
+            <label className="field-label" htmlFor="violation-sort-direction">
+              Direction
+            </label>
+            <select
+              className="field-input"
+              id="violation-sort-direction"
+              value={sortDirection}
+              onChange={(event) => setSortDirection(event.target.value as "ASC" | "DESC")}
+            >
+              <option value="DESC">Descending</option>
+              <option value="ASC">Ascending</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
       {error ? (
         <div className="alert" role="alert">
           <p>{error}</p>
           <button className="secondary-btn" onClick={() => void loadRecords()} type="button">
-            Retry loading records
+            Retry loading evidence
           </button>
         </div>
       ) : null}
@@ -72,42 +166,95 @@ export function EnforcementRecordsPage() {
         <table className="registry-table">
           <thead>
             <tr>
-              <th>Type</th>
+              <th>Timestamp</th>
               <th>Plate</th>
-              <th>Status</th>
+              <th>Confidence</th>
+              <th>Operator</th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             {records.map((record) => (
-              <tr key={record.id}>
-                <td>{record.recordType}</td>
-                <td>{record.normalizedPlate}</td>
-                <td>{record.status}</td>
-                <td>
-                  <button className="secondary-btn" onClick={() => void openDetail(record.id)} type="button">
-                    View details
-                  </button>
-                </td>
-              </tr>
+              <Fragment key={record.id}>
+                <tr>
+                  <td>{new Date(record.capturedAt).toLocaleString()}</td>
+                  <td>{record.normalizedPlate}</td>
+                  <td>{record.confidence.toFixed(2)}</td>
+                  <td>{record.evidenceMetadata.operatorId ?? "-"}</td>
+                  <td>
+                    <button
+                      className="secondary-btn"
+                      onClick={() =>
+                        setExpandedRecordId((current) => (current === record.id ? null : record.id))
+                      }
+                      type="button"
+                    >
+                      {expandedRecordId === record.id ? "Hide evidence" : "View evidence"}
+                    </button>
+                  </td>
+                </tr>
+                {expandedRecordId === record.id ? (
+                  <tr>
+                    <td colSpan={5}>
+                      <section aria-label={`Evidence for ${record.normalizedPlate}`}>
+                        <dl className="detail-grid" style={{ marginTop: "0.6rem" }}>
+                          <div>
+                            <dt>Violation ID</dt>
+                            <dd>{record.id}</dd>
+                          </div>
+                          <div>
+                            <dt>Plate</dt>
+                            <dd>{record.normalizedPlate}</dd>
+                          </div>
+                          <div>
+                            <dt>Confidence</dt>
+                            <dd>{record.confidence.toFixed(2)}</dd>
+                          </div>
+                          <div>
+                            <dt>Timestamp</dt>
+                            <dd>{new Date(record.capturedAt).toLocaleString()}</dd>
+                          </div>
+                          <div>
+                            <dt>Operator</dt>
+                            <dd>{record.evidenceMetadata.operatorId ?? "-"}</dd>
+                          </div>
+                        </dl>
+
+                        <div
+                          style={{
+                            marginTop: "1rem",
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "1rem",
+                            alignItems: "flex-start",
+                          }}
+                        >
+                          <div style={{ flex: "1 1 320px" }}>
+                            <h4>Cropped Plate Image</h4>
+                            <img
+                              src={record.evidenceMetadata.s3PlateUri ?? ""}
+                              alt={`Plate crop for ${record.normalizedPlate}`}
+                              style={{ width: "100%", height: "auto", borderRadius: "10px" }}
+                            />
+                          </div>
+                          <div style={{ flex: "1 1 320px" }}>
+                            <h4>Wide Evidence Image</h4>
+                            <img
+                              src={record.evidenceMetadata.s3EvidenceUri ?? ""}
+                              alt={`Wide evidence for ${record.normalizedPlate}`}
+                              style={{ width: "100%", height: "auto", borderRadius: "10px" }}
+                            />
+                          </div>
+                        </div>
+                      </section>
+                    </td>
+                  </tr>
+                ) : null}
+              </Fragment>
             ))}
           </tbody>
         </table>
       </div>
-
-      {detail ? (
-        <RecordDetailDrawer
-          title={detail.normalizedPlate}
-          onClose={() => setDetail(null)}
-          fields={[
-            { label: "Type", value: detail.recordType },
-            { label: "Status", value: detail.status },
-            { label: "Recognized", value: detail.recognizedPlate },
-            { label: "Confidence", value: detail.confidence.toString() },
-            { label: "Location", value: detail.location ?? "REDACTED" },
-          ]}
-        />
-      ) : null}
     </main>
   );
 }

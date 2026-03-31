@@ -1,15 +1,26 @@
-import { Fragment, useEffect, useState } from "react";
+import { FormEvent, Fragment, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
+  deactivateRegistryPlate,
   getRegistryRecord,
   listRegistryFilterOptions,
   listRegistryRecords,
+  updateRegistryPlate,
+  type CloudRegistryUpdatePayload,
   type RegistryRecord,
 } from "../services/apiClient";
+
+const emptyUpdate: CloudRegistryUpdatePayload = {
+  plate_string: "",
+  new_permit_type: "",
+  new_expiry_date: "",
+  new_lot_zone: "",
+};
 
 export function RegistryRecordsPage() {
   const navigate = useNavigate();
   const location = useLocation();
+
   const [records, setRecords] = useState<RegistryRecord[]>([]);
   const [plateQuery, setPlateQuery] = useState("");
   const [notesQuery, setNotesQuery] = useState("");
@@ -22,6 +33,12 @@ export function RegistryRecordsPage() {
   const [zoneOptions, setZoneOptions] = useState<string[]>([]);
   const [detail, setDetail] = useState<RegistryRecord | null>(null);
   const [detailLoadingId, setDetailLoadingId] = useState<string | null>(null);
+  const [editTarget, setEditTarget] = useState<RegistryRecord | null>(null);
+
+  const [updatePayload, setUpdatePayload] = useState<CloudRegistryUpdatePayload>(emptyUpdate);
+  const [updateSubmitting, setUpdateSubmitting] = useState(false);
+  const [deleteSubmitting, setDeleteSubmitting] = useState(false);
+
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -95,6 +112,79 @@ export function RegistryRecordsPage() {
     }
     setError(null);
     setDetail(result.data);
+  }
+
+  async function handleUpdate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!editTarget) {
+      setError("Select a plate from the list before editing.");
+      return;
+    }
+    if (
+      !updatePayload.new_permit_type.trim() ||
+      !updatePayload.new_expiry_date.trim() ||
+      !updatePayload.new_lot_zone.trim()
+    ) {
+      setError("All update fields are required.");
+      return;
+    }
+
+    setUpdateSubmitting(true);
+    setError(null);
+    setNotice(null);
+
+    const result = await updateRegistryPlate(updatePayload);
+    setUpdateSubmitting(false);
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+
+    setUpdatePayload(emptyUpdate);
+    setEditTarget(null);
+    setNotice(`${result.data.message} (version ${result.data.version})`);
+    void loadRecords();
+  }
+
+  async function handleDelete(record: RegistryRecord) {
+    const confirmed = window.confirm(`Deactivate plate ${record.normalizedPlate}? This will perform a soft delete.`);
+    if (!confirmed) {
+      return;
+    }
+
+    setDeleteSubmitting(true);
+    setError(null);
+    setNotice(null);
+
+    const result = await deactivateRegistryPlate({ plate_string: record.normalizedPlate });
+    setDeleteSubmitting(false);
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+
+    if (editTarget?.id === record.id) {
+      setEditTarget(null);
+      setUpdatePayload(emptyUpdate);
+    }
+    setNotice(`${result.data.message} (version ${result.data.version})`);
+    void loadRecords();
+  }
+
+  function selectPlateForEdit(record: RegistryRecord) {
+    if (editTarget?.id === record.id) {
+      setEditTarget(null);
+      setUpdatePayload(emptyUpdate);
+      return;
+    }
+    setEditTarget(record);
+    setUpdatePayload({
+      plate_string: record.normalizedPlate,
+      new_permit_type: record.permitType ?? "",
+      new_expiry_date: record.expiryDate ?? "",
+      new_lot_zone: record.zone ?? "",
+    });
+    setError(null);
   }
 
   return (
@@ -246,6 +336,23 @@ export function RegistryRecordsPage() {
                           ? "Hide details"
                           : "View details"}
                     </button>
+                    <button
+                      className="secondary-btn"
+                      style={{ marginLeft: "0.45rem" }}
+                      onClick={() => selectPlateForEdit(record)}
+                      type="button"
+                    >
+                      {editTarget?.id === record.id ? "Hide edit" : "Edit plate"}
+                    </button>
+                    <button
+                      className="secondary-btn"
+                      style={{ marginLeft: "0.45rem" }}
+                      onClick={() => void handleDelete(record)}
+                      type="button"
+                      disabled={deleteSubmitting}
+                    >
+                      {deleteSubmitting ? "Deactivating..." : "Deactivate"}
+                    </button>
                   </td>
                 </tr>
                 {detail?.id === record.id ? (
@@ -275,6 +382,76 @@ export function RegistryRecordsPage() {
                             <dd>{detail.notes ?? "-"}</dd>
                           </div>
                         </dl>
+                      </section>
+                    </td>
+                  </tr>
+                ) : null}
+                {editTarget?.id === record.id ? (
+                  <tr>
+                    <td colSpan={6}>
+                      <section aria-label={`Edit ${record.normalizedPlate}`}>
+                        <h3 style={{ marginBottom: "0.6rem" }}>Edit plate</h3>
+                        <form className="form-grid" onSubmit={handleUpdate}>
+                          <label className="field-label" htmlFor={`edit-selected-plate-${record.id}`}>
+                            Selected plate
+                          </label>
+                          <input
+                            className="field-input"
+                            id={`edit-selected-plate-${record.id}`}
+                            value={editTarget.normalizedPlate}
+                            readOnly
+                          />
+
+                          <label className="field-label" htmlFor={`edit-permit-type-${record.id}`}>
+                            New permit type
+                          </label>
+                          <input
+                            className="field-input"
+                            id={`edit-permit-type-${record.id}`}
+                            value={updatePayload.new_permit_type}
+                            onChange={(event) =>
+                              setUpdatePayload((prev) => ({
+                                ...prev,
+                                new_permit_type: event.target.value,
+                              }))
+                            }
+                          />
+
+                          <label className="field-label" htmlFor={`edit-expiry-date-${record.id}`}>
+                            New expiry date
+                          </label>
+                          <input
+                            className="field-input"
+                            id={`edit-expiry-date-${record.id}`}
+                            type="date"
+                            value={updatePayload.new_expiry_date}
+                            onChange={(event) =>
+                              setUpdatePayload((prev) => ({
+                                ...prev,
+                                new_expiry_date: event.target.value,
+                              }))
+                            }
+                          />
+
+                          <label className="field-label" htmlFor={`edit-lot-zone-${record.id}`}>
+                            New lot zone
+                          </label>
+                          <input
+                            className="field-input"
+                            id={`edit-lot-zone-${record.id}`}
+                            value={updatePayload.new_lot_zone}
+                            onChange={(event) =>
+                              setUpdatePayload((prev) => ({
+                                ...prev,
+                                new_lot_zone: event.target.value,
+                              }))
+                            }
+                          />
+
+                          <button className="primary-btn" type="submit" disabled={updateSubmitting}>
+                            {updateSubmitting ? "Saving..." : "Update plate"}
+                          </button>
+                        </form>
                       </section>
                     </td>
                   </tr>

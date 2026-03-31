@@ -95,8 +95,8 @@ export function AdminDashboardPage() {
           <p>Review permit, zone, and expiry data.</p>
         </Link>
         <Link className="dashboard-quick-card" to="/enforcement/records">
-          <h3>Enforcement Records</h3>
-          <p>Inspect latest events and potential violations.</p>
+          <h3>Violation Evidence</h3>
+          <p>Inspect latest potential violations and image evidence.</p>
         </Link>
         <Link className="dashboard-quick-card" to="/audit/logs">
           <h3>Audit Logs</h3>
@@ -122,7 +122,7 @@ export function AdminDashboardPage() {
 
         <article className="dashboard-preview-card">
           <div className="dashboard-preview-header">
-            <h3>Recent Enforcement</h3>
+            <h3>Recent Violations</h3>
             <Link to="/enforcement/records">Open full page</Link>
           </div>
           <ul className="dashboard-list">

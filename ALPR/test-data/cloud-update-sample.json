@@ -1,0 +1,14 @@
+[
+  {
+    "plate_string": "NEWSTAFF1",
+    "permit_type": "Staff",
+    "expiry_date": "2027-01-01",
+    "lot_zone": "Lot A"
+  },
+  {
+    "plate_string": "VISITOR99",
+    "permit_type": "Visitor",
+    "expiry_date": "2026-05-01",
+    "lot_zone": "Main Lot"
+  }
+]

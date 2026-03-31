@@ -19,6 +19,7 @@ This workspace now includes starter foundations for admin feature implementation
 
 - `cd admin-web`
 - `npm install`
+- Optional cloud API override: set `VITE_ALPR_CLOUD_API_BASE_URL` (defaults to `https://lrxxawq4kk.execute-api.us-east-1.amazonaws.com`)
 - `npm run dev`
 - `npm test`
 - `npm run test:e2e`

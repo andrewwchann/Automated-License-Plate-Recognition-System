@@ -133,6 +133,39 @@ export interface EnforcementRecord {
   redactionApplied: boolean;
 }
 
+export interface CloudViolation {
+  violation_id: string;
+  raw_ocr_text: string;
+  confidence_score: number;
+  timestamp: string;
+  s3_evidence_uri: string;
+  s3_plate_uri: string;
+  operator_id: string;
+}
+
+export interface CloudRegistryPlateInput {
+  plate_string: string;
+  permit_type: string;
+  expiry_date: string;
+  lot_zone: string;
+}
+
+export interface CloudRegistryUpdatePayload {
+  plate_string: string;
+  new_permit_type: string;
+  new_expiry_date: string;
+  new_lot_zone: string;
+}
+
+export interface CloudRegistryDeletePayload {
+  plate_string: string;
+}
+
+export interface CloudRegistryMutationResponse {
+  message: string;
+  version: number;
+}
+
 export interface EnforcementRecordPage {
   items: EnforcementRecord[];
   page: number;
@@ -208,6 +241,12 @@ export interface ExportJob {
 }
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
+const defaultCloudApiBaseUrl = import.meta.env.DEV
+  ? "/alpr-cloud-api"
+  : "https://lrxxawq4kk.execute-api.us-east-1.amazonaws.com";
+const cloudApiBaseUrl =
+  import.meta.env.VITE_ALPR_CLOUD_API_BASE_URL ??
+  defaultCloudApiBaseUrl;
 
 export async function login(
   payload: LoginRequest,
@@ -458,6 +497,67 @@ export async function listRegistryRecords(params: {
   sortBy?: "expiryDate" | "normalizedPlate";
   sortDirection?: "ASC" | "DESC";
 }): Promise<{ ok: true; data: RegistryRecordPage } | { ok: false; status: number; message: string }> {
+  try {
+    const response = await fetch(`${cloudApiBaseUrl}/sync?version=0`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+    if (response.status === 200) {
+      const payload = (await response.json()) as Array<{
+        plate_string: string;
+        permit_type: string | null;
+        expiry_date: string | null;
+        lot_zone: string | null;
+        list_version: number;
+      }>;
+      const searchTerm = params.search?.trim().toUpperCase();
+      const requestedPage = params.page ?? 1;
+      const requestedPageSize = params.pageSize ?? 50;
+
+      let items: RegistryRecord[] = payload.map((item) => ({
+        id: item.plate_string,
+        jurisdictionId: "cloud-sync",
+        normalizedPlate: item.plate_string,
+        permitType: item.permit_type,
+        expiryDate: item.expiry_date ? item.expiry_date.slice(0, 10) : null,
+        zone: item.lot_zone,
+        notes: null,
+        updatedAt: item.expiry_date ?? new Date().toISOString(),
+      }));
+
+      if (searchTerm) {
+        items = items.filter((item) => item.normalizedPlate.toUpperCase().includes(searchTerm));
+      }
+      if (params.permitType) {
+        items = items.filter((item) => (item.permitType ?? "") === params.permitType);
+      }
+      if (params.zone) {
+        items = items.filter((item) => (item.zone ?? "") === params.zone);
+      }
+
+      const direction = params.sortDirection === "DESC" ? -1 : 1;
+      if (params.sortBy === "normalizedPlate") {
+        items.sort((a, b) => a.normalizedPlate.localeCompare(b.normalizedPlate) * direction);
+      } else {
+        items.sort((a, b) => (a.expiryDate ?? "").localeCompare(b.expiryDate ?? "") * direction);
+      }
+
+      const start = (requestedPage - 1) * requestedPageSize;
+      const paged = items.slice(start, start + requestedPageSize);
+      return {
+        ok: true,
+        data: {
+          items: paged,
+          page: requestedPage,
+          pageSize: requestedPageSize,
+          total: items.length,
+        },
+      };
+    }
+  } catch {
+    // Browser CORS/network failures fall through to backend records API.
+  }
+
   const query = new URLSearchParams();
   query.set("page", String(params.page ?? 1));
   query.set("pageSize", String(params.pageSize ?? 50));
@@ -480,33 +580,54 @@ export async function listRegistryRecords(params: {
     query.set("sortDirection", params.sortDirection);
   }
 
-  const response = await fetch(`${baseUrl}/registry/records?${query.toString()}`, {
+  const fallbackResponse = await fetch(`${baseUrl}/registry/records?${query.toString()}`, {
     method: "GET",
     credentials: "include",
   });
-  if (response.status === 200) {
-    return { ok: true, data: (await response.json()) as RegistryRecordPage };
+  if (fallbackResponse.status === 200) {
+    return { ok: true, data: (await fallbackResponse.json()) as RegistryRecordPage };
   }
-  return { ok: false, status: response.status, message: "Failed to load registry records" };
+  return { ok: false, status: fallbackResponse.status, message: "Failed to load registry records" };
 }
 
 export async function listRegistryFilterOptions(): Promise<
   { ok: true; data: RegistryFilterOptions } | { ok: false; status: number; message: string }
 > {
-  const response = await fetch(`${baseUrl}/registry/records/filter-options`, {
-    method: "GET",
-    credentials: "include",
-  });
-
-  if (response.status === 200) {
-    return { ok: true, data: (await response.json()) as RegistryFilterOptions };
+  try {
+    const result = await listRegistryRecords({ pageSize: 5000, sortBy: "normalizedPlate" });
+    if (!result.ok) {
+      return { ok: false, status: result.status, message: result.message };
+    }
+    const permitTypes = [...new Set(result.data.items.map((item) => item.permitType).filter(Boolean) as string[])];
+    const zones = [...new Set(result.data.items.map((item) => item.zone).filter(Boolean) as string[])];
+    return { ok: true, data: { permitTypes, zones } };
+  } catch {
+    const response = await fetch(`${baseUrl}/registry/records/filter-options`, {
+      method: "GET",
+      credentials: "include",
+    });
+    if (response.status === 200) {
+      return { ok: true, data: (await response.json()) as RegistryFilterOptions };
+    }
+    return { ok: false, status: response.status, message: "Failed to load filter options" };
   }
-  return { ok: false, status: response.status, message: "Failed to load filter options" };
 }
 
 export async function getRegistryRecord(
   recordId: string,
 ): Promise<{ ok: true; data: RegistryRecord } | { ok: false; status: number; message: string }> {
+  try {
+    const result = await listRegistryRecords({ pageSize: 5000, sortBy: "normalizedPlate" });
+    if (!result.ok) {
+      return { ok: false, status: result.status, message: result.message };
+    }
+    const record = result.data.items.find((item) => item.id === recordId || item.normalizedPlate === recordId);
+    if (record) {
+      return { ok: true, data: record };
+    }
+  } catch {
+    // Fall through to backend detail endpoint.
+  }
   const response = await fetch(`${baseUrl}/registry/records/${recordId}`, {
     method: "GET",
     credentials: "include",
@@ -523,37 +644,132 @@ export async function listEnforcementRecords(params: {
   recordType?: string;
   search?: string;
 }): Promise<{ ok: true; data: EnforcementRecordPage } | { ok: false; status: number; message: string }> {
-  const query = new URLSearchParams();
-  query.set("page", String(params.page ?? 1));
-  query.set("pageSize", String(params.pageSize ?? 25));
-  if (params.recordType) {
-    query.set("recordType", params.recordType);
-  }
-  if (params.search) {
-    query.set("search", params.search);
-  }
-
-  const response = await fetch(`${baseUrl}/enforcement/records?${query.toString()}`, {
+  const response = await fetch(`${cloudApiBaseUrl}/violations`, {
     method: "GET",
-    credentials: "include",
+    headers: { "Content-Type": "application/json" },
   });
   if (response.status === 200) {
-    return { ok: true, data: (await response.json()) as EnforcementRecordPage };
+    const violations = (await response.json()) as CloudViolation[];
+    const searchTerm = params.search?.trim().toUpperCase();
+    const filtered = violations.filter((violation) => {
+      if (params.recordType && params.recordType !== "POTENTIAL_VIOLATION") {
+        return false;
+      }
+      if (!searchTerm) {
+        return true;
+      }
+      return (
+        violation.raw_ocr_text.toUpperCase().includes(searchTerm) ||
+        violation.violation_id.toUpperCase().includes(searchTerm)
+      );
+    });
+    const requestedPage = params.page ?? 1;
+    const requestedPageSize = params.pageSize ?? 25;
+    const start = (requestedPage - 1) * requestedPageSize;
+    const pageItems = filtered.slice(start, start + requestedPageSize).map((violation) => ({
+      id: violation.violation_id,
+      recordType: "POTENTIAL_VIOLATION",
+      recognizedPlate: violation.raw_ocr_text,
+      normalizedPlate: violation.raw_ocr_text,
+      status: "UNAUTHORIZED",
+      capturedAt: violation.timestamp,
+      confidence: violation.confidence_score,
+      location: null,
+      evidenceMetadata: {
+        s3EvidenceUri: violation.s3_evidence_uri,
+        s3PlateUri: violation.s3_plate_uri,
+        operatorId: violation.operator_id,
+      },
+      redactionApplied: false,
+    }));
+    return {
+      ok: true,
+      data: {
+        items: pageItems,
+        page: requestedPage,
+        pageSize: requestedPageSize,
+        total: filtered.length,
+      },
+    };
   }
-  return { ok: false, status: response.status, message: "Failed to load enforcement records" };
+  return { ok: false, status: response.status, message: "Failed to load violation evidence" };
 }
 
 export async function getEnforcementRecord(
   recordId: string,
 ): Promise<{ ok: true; data: EnforcementRecord } | { ok: false; status: number; message: string }> {
-  const response = await fetch(`${baseUrl}/enforcement/records/${recordId}`, {
-    method: "GET",
-    credentials: "include",
-  });
-  if (response.status === 200) {
-    return { ok: true, data: (await response.json()) as EnforcementRecord };
+  const result = await listEnforcementRecords({});
+  if (!result.ok) {
+    return { ok: false, status: result.status, message: result.message };
   }
-  return { ok: false, status: response.status, message: "Record not found" };
+  const matched = result.data.items.find((item) => item.id === recordId);
+  if (!matched) {
+    return { ok: false, status: 404, message: "Violation not found" };
+  }
+  return { ok: true, data: matched };
+}
+
+export async function addPlatesToRegistry(
+  payload: CloudRegistryPlateInput[],
+): Promise<{ ok: true; data: CloudRegistryMutationResponse } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${cloudApiBaseUrl}/update`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (response.status === 201) {
+    return { ok: true, data: (await response.json()) as CloudRegistryMutationResponse };
+  }
+
+  const body = (await response.json().catch(() => null)) as { message?: string; detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.message ?? body?.detail ?? "Failed to add plates",
+  };
+}
+
+export async function updateRegistryPlate(
+  payload: CloudRegistryUpdatePayload,
+): Promise<{ ok: true; data: CloudRegistryMutationResponse } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${cloudApiBaseUrl}/registry`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as CloudRegistryMutationResponse };
+  }
+
+  const body = (await response.json().catch(() => null)) as { message?: string; detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.message ?? body?.detail ?? "Failed to update plate",
+  };
+}
+
+export async function deactivateRegistryPlate(
+  payload: CloudRegistryDeletePayload,
+): Promise<{ ok: true; data: CloudRegistryMutationResponse } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${cloudApiBaseUrl}/registry`, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (response.status === 200) {
+    return { ok: true, data: (await response.json()) as CloudRegistryMutationResponse };
+  }
+
+  const body = (await response.json().catch(() => null)) as { message?: string; detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.message ?? body?.detail ?? "Failed to deactivate plate",
+  };
 }
 
 export async function listAuditLogs(params: {
