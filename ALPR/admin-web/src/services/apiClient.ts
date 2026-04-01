@@ -262,6 +262,10 @@ const cloudApiBaseUrl =
   import.meta.env.VITE_ALPR_CLOUD_API_BASE_URL ??
   defaultCloudApiBaseUrl;
 
+export function normalizePlateKey(value: string): string {
+  return value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
 export async function login(
   payload: LoginRequest,
 ): Promise<
@@ -726,7 +730,11 @@ export async function getRegistryRecord(
     }
     // `id` and `normalizedPlate` are identical for current cloud-backed records.
     /* c8 ignore next */
-    const record = result.data.find((item) => item.id === recordId || item.normalizedPlate === recordId);
+    const requestedKey = normalizePlateKey(recordId);
+    const record = result.data.find(
+      (item) =>
+        normalizePlateKey(item.id) === requestedKey || normalizePlateKey(item.normalizedPlate) === requestedKey,
+    );
     if (record) {
       return { ok: true, data: record };
     }

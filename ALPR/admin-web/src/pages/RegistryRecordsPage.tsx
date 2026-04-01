@@ -7,6 +7,7 @@ import {
   getRegistryRecord,
   listRegistryFilterOptions,
   listRegistryRecords,
+  normalizePlateKey,
   updateRegistryPlate,
   type CloudRegistryUpdatePayload,
   type RegistryRecord,
@@ -34,12 +35,14 @@ export function RegistryRecordsPage() {
   const [permitOptions, setPermitOptions] = useState<string[]>([]);
   const [zoneOptions, setZoneOptions] = useState<string[]>([]);
   const [detail, setDetail] = useState<RegistryRecord | null>(null);
-  const [detailLoadingId, setDetailLoadingId] = useState<string | null>(null);
+  const [detailRowKey, setDetailRowKey] = useState<string | null>(null);
+  const [detailLoadingRowKey, setDetailLoadingRowKey] = useState<string | null>(null);
   const [editTarget, setEditTarget] = useState<RegistryRecord | null>(null);
+  const [editRowKey, setEditRowKey] = useState<string | null>(null);
 
   const [updatePayload, setUpdatePayload] = useState<CloudRegistryUpdatePayload>(emptyUpdate);
   const [updateSubmitting, setUpdateSubmitting] = useState(false);
-  const [deletingRecordId, setDeletingRecordId] = useState<string | null>(null);
+  const [deletingRecordKey, setDeletingRecordKey] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
 
@@ -108,20 +111,22 @@ export function RegistryRecordsPage() {
     setDetail(null);
   }
 
-  async function openDetail(recordId: string) {
-    if (detail?.id === recordId) {
+  async function openDetail(record: RegistryRecord, rowKey: string) {
+    if (detailRowKey === rowKey) {
       setDetail(null);
+      setDetailRowKey(null);
       return;
     }
-    setDetailLoadingId(recordId);
-    const result = await getRegistryRecord(recordId);
-    setDetailLoadingId(null);
+    setDetailLoadingRowKey(rowKey);
+    const result = await getRegistryRecord(record.normalizedPlate);
+    setDetailLoadingRowKey(null);
     if (!result.ok) {
       setError(result.message);
       return;
     }
     setError(null);
     setDetail(result.data);
+    setDetailRowKey(rowKey);
   }
 
   async function handleUpdate(event: FormEvent<HTMLFormElement>) {
@@ -144,8 +149,14 @@ export function RegistryRecordsPage() {
     setError(null);
     setNotice(null);
 
-    const originalPlate = editTarget.normalizedPlate;
-    const targetPlate = updatePayload.plate_string.trim();
+    const originalPlate = normalizePlateKey(editTarget.normalizedPlate);
+    const targetPlate = normalizePlateKey(updatePayload.plate_string);
+    const updateRequest: CloudRegistryUpdatePayload = {
+      plate_string: targetPlate,
+      new_permit_type: updatePayload.new_permit_type.trim(),
+      new_expiry_date: updatePayload.new_expiry_date.trim(),
+      new_lot_zone: updatePayload.new_lot_zone.trim(),
+    };
     const isPlateChange = targetPlate !== originalPlate;
 
     let result:
@@ -153,7 +164,7 @@ export function RegistryRecordsPage() {
       | { ok: false; status: number; message: string };
 
     if (isPlateChange) {
-      const duplicateCheck = await getRegistryRecord(targetPlate.toUpperCase());
+      const duplicateCheck = await getRegistryRecord(targetPlate);
       if (duplicateCheck.ok && duplicateCheck.data.id !== editTarget.id) {
         setUpdateSubmitting(false);
         setError("A record with that plate string already exists.");
@@ -163,9 +174,9 @@ export function RegistryRecordsPage() {
       const addResult = await addPlatesToRegistry([
         {
           plate_string: targetPlate,
-          permit_type: updatePayload.new_permit_type,
-          expiry_date: updatePayload.new_expiry_date,
-          lot_zone: updatePayload.new_lot_zone,
+          permit_type: updateRequest.new_permit_type,
+          expiry_date: updateRequest.new_expiry_date,
+          lot_zone: updateRequest.new_lot_zone,
         },
       ]);
       if (!addResult.ok) {
@@ -178,7 +189,7 @@ export function RegistryRecordsPage() {
       if (!deactivateResult.ok) {
         setUpdateSubmitting(false);
         setError(
-          `New plate was added, but failed to deactivate old plate ${originalPlate}: ${deactivateResult.message}`,
+          `New plate was added, but failed to delete old plate ${originalPlate}: ${deactivateResult.message}`,
         );
         return;
       }
@@ -191,7 +202,7 @@ export function RegistryRecordsPage() {
         },
       };
     } else {
-      result = await updateRegistryPlate(updatePayload);
+      result = await updateRegistryPlate(updateRequest);
     }
     setUpdateSubmitting(false);
     if (!result.ok) {
@@ -205,13 +216,13 @@ export function RegistryRecordsPage() {
     void loadRecords();
   }
 
-  async function handleDelete(record: RegistryRecord) {
-    const confirmed = window.confirm(`Deactivate plate ${record.normalizedPlate}? This will perform a soft delete.`);
+  async function handleDelete(record: RegistryRecord, rowKey: string) {
+    const confirmed = window.confirm(`Delete plate ${record.normalizedPlate}?`);
     if (!confirmed) {
       return;
     }
 
-    setDeletingRecordId(record.id);
+    setDeletingRecordKey(rowKey);
     setError(null);
     setNotice(null);
 
@@ -219,28 +230,31 @@ export function RegistryRecordsPage() {
     try {
       result = await deactivateRegistryPlate({ plate_string: record.normalizedPlate });
     } finally {
-      setDeletingRecordId(null);
+      setDeletingRecordKey(null);
     }
     if (!result.ok) {
       setError(result.message);
       return;
     }
 
-    if (editTarget?.id === record.id) {
+    if (editRowKey === rowKey) {
       setEditTarget(null);
+      setEditRowKey(null);
       setUpdatePayload(emptyUpdate);
     }
-    setNotice(result.data.message);
+    setNotice(`Plate ${record.normalizedPlate} deleted.`);
     void loadRecords();
   }
 
-  function selectPlateForEdit(record: RegistryRecord) {
-    if (editTarget?.id === record.id) {
+  function selectPlateForEdit(record: RegistryRecord, rowKey: string) {
+    if (editRowKey === rowKey) {
       setEditTarget(null);
+      setEditRowKey(null);
       setUpdatePayload(emptyUpdate);
       return;
     }
     setEditTarget(record);
+    setEditRowKey(rowKey);
     setUpdatePayload({
       plate_string: record.normalizedPlate,
       new_permit_type: record.permitType ?? "",
@@ -397,8 +411,10 @@ export function RegistryRecordsPage() {
             </tr>
           </thead>
           <tbody>
-            {records.map((record) => (
-              <Fragment key={record.id}>
+            {records.map((record, index) => {
+              const rowKey = `${record.id}-${index}`;
+              return (
+              <Fragment key={rowKey}>
                 <tr>
                   <td>{record.normalizedPlate}</td>
                   <td>{record.permitType ?? "-"}</td>
@@ -406,33 +422,33 @@ export function RegistryRecordsPage() {
                   <td>{record.zone ?? "-"}</td>
                   <td>{record.notes ?? "-"}</td>
                   <td>
-                    <button className="secondary-btn" onClick={() => void openDetail(record.id)} type="button">
-                      {detailLoadingId === record.id
+                    <button className="secondary-btn table-action-btn" onClick={() => void openDetail(record, rowKey)} type="button">
+                      {detailLoadingRowKey === rowKey
                         ? "Loading..."
-                        : detail?.id === record.id
+                        : detailRowKey === rowKey
                           ? "Hide details"
                           : "View details"}
                     </button>
                     <button
-                      className="secondary-btn"
+                      className="secondary-btn table-action-btn"
                       style={{ marginLeft: "0.45rem" }}
-                      onClick={() => selectPlateForEdit(record)}
+                      onClick={() => selectPlateForEdit(record, rowKey)}
                       type="button"
                     >
-                      {editTarget?.id === record.id ? "Hide edit" : "Edit plate"}
+                      {editRowKey === rowKey ? "Hide edit" : "Edit plate"}
                     </button>
                     <button
-                      className="secondary-btn"
+                      className="secondary-btn table-action-btn"
                       style={{ marginLeft: "0.45rem" }}
-                      onClick={() => void handleDelete(record)}
+                      onClick={() => void handleDelete(record, rowKey)}
                       type="button"
-                      disabled={deletingRecordId === record.id}
+                      disabled={deletingRecordKey === rowKey}
                     >
-                      {deletingRecordId === record.id ? "Deleting..." : "Delete"}
+                      {deletingRecordKey === rowKey ? "Deleting..." : "Delete"}
                     </button>
                   </td>
                 </tr>
-                {detail?.id === record.id ? (
+                {detailRowKey === rowKey ? (
                   <tr>
                     <td colSpan={6}>
                       <section aria-label={`Details for ${record.normalizedPlate}`}>
@@ -463,7 +479,7 @@ export function RegistryRecordsPage() {
                     </td>
                   </tr>
                 ) : null}
-                {editTarget?.id === record.id ? (
+                {editRowKey === rowKey ? (
                   <tr>
                     <td colSpan={6}>
                       <section aria-label={`Edit ${record.normalizedPlate}`}>
@@ -539,7 +555,8 @@ export function RegistryRecordsPage() {
                   </tr>
                 ) : null}
               </Fragment>
-            ))}
+            );
+            })}
           </tbody>
         </table>
       </div>

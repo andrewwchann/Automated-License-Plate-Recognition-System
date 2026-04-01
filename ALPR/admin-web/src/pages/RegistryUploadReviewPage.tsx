@@ -5,6 +5,7 @@ import { UploadRowResultTable } from "../components/registry/UploadRowResultTabl
 import {
   addPlatesToRegistry,
   listAllRegistryRecords,
+  normalizePlateKey,
   type CloudRegistryPlateInput,
   commitRegistryUpload,
   getRegistryUpload,
@@ -30,8 +31,9 @@ export function mapAcceptedRowsToCloudPayload(rowResults: RegistryUploadRowResul
       continue;
     }
     seenAcceptedValidCount += 1;
-    dedupedByPlate.set(row.normalizedPlate, {
-      plate_string: row.normalizedPlate,
+    const normalizedPlate = normalizePlateKey(row.normalizedPlate);
+    dedupedByPlate.set(normalizedPlate, {
+      plate_string: normalizedPlate,
       permit_type: row.permitType,
       expiry_date: row.expiryDate,
       lot_zone: row.zone,
@@ -113,11 +115,11 @@ export function RegistryUploadReviewPage() {
         const existingResult = await listAllRegistryRecords();
         if (existingResult.ok) {
           const existingPlates = new Set(
-            existingResult.data.map((item) => item.normalizedPlate.toUpperCase()),
+            existingResult.data.map((item) => normalizePlateKey(item.normalizedPlate)),
           );
           const beforeCount = payloadToSend.length;
           payloadToSend = payloadToSend.filter(
-            (item) => !existingPlates.has(item.plate_string.toUpperCase()),
+            (item) => !existingPlates.has(normalizePlateKey(item.plate_string)),
           );
           existingDuplicateCount = beforeCount - payloadToSend.length;
         }

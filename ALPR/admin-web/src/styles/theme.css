@@ -266,6 +266,13 @@ a:hover {
   cursor: pointer;
 }
 
+.table-action-btn {
+  min-width: 102px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .topbar-logout {
   padding: 8px 12px;
 }

@@ -5,6 +5,7 @@ import {
   createRegistryUpload,
   getRegistryRecord,
   listJurisdictions,
+  normalizePlateKey,
   type CloudRegistryPlateInput,
   type JurisdictionOption,
 } from "../services/apiClient";
@@ -98,14 +99,20 @@ export function RegistryUploadPage() {
     setError(null);
     setNotice(null);
 
-    const duplicateCheck = await getRegistryRecord(singlePlate.plate_string.trim().toUpperCase());
+    const normalizedPlate = normalizePlateKey(singlePlate.plate_string);
+    const duplicateCheck = await getRegistryRecord(normalizedPlate);
     if (duplicateCheck.ok) {
       setSubmittingSingle(false);
       setError("This plate already exists in the registry.");
       return;
     }
 
-    const result = await addPlatesToRegistry([singlePlate]);
+    const result = await addPlatesToRegistry([
+      {
+        ...singlePlate,
+        plate_string: normalizedPlate,
+      },
+    ]);
     setSubmittingSingle(false);
     if (!result.ok) {
       setError(result.message);
