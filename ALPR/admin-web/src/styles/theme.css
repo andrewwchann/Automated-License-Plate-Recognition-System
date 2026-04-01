@@ -353,6 +353,42 @@ a:hover {
   width: 100%;
 }
 
+.page-actions {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.status-inline {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.spinner-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.spinner {
+  border: 2px solid var(--border);
+  border-top-color: var(--primary-600);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.spinner-sm {
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+.spinner-md {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
 .substitution-row {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
@@ -584,5 +620,14 @@ a:hover {
   to {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }

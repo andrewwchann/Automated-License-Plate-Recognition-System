@@ -118,9 +118,6 @@ describe("registry upload pages", () => {
     await waitFor(() => {
       expect(screen.getByLabelText(/jurisdiction/i)).toBeInTheDocument();
     });
-    fireEvent.change(screen.getByLabelText(/update mode/i), {
-      target: { value: "MERGE" },
-    });
 
     const fileInput = screen.getByLabelText(/registry file/i) as HTMLInputElement;
     const file = new File(["plate\nABC123\n"], "plates.csv", { type: "text/csv" });
@@ -136,6 +133,7 @@ describe("registry upload pages", () => {
     expect(screen.getByText("night shift")).toBeInTheDocument();
     expect(screen.getByText("2030-01-01")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalled();
+    expect(screen.queryByLabelText(/update mode/i)).not.toBeInTheDocument();
   });
 
   test("review page shows unknown-status messaging on failed commit", async () => {
@@ -174,8 +172,7 @@ describe("registry upload pages", () => {
     });
   });
 
-  test("replace mode requires explicit confirmation before upload", async () => {
-    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+  test("single add blocks duplicate plate from current registry snapshot", async () => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(
@@ -184,84 +181,139 @@ describe("registry upload pages", () => {
           headers: { "Content-Type": "application/json" },
         }),
       )
-      .mockResolvedValue(
-        new Response(JSON.stringify(reviewPayload), {
-        status: 201,
-        headers: { "Content-Type": "application/json" },
-        }),
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify([
+            {
+              plate_string: "DUP123",
+              permit_type: "Staff",
+              expiry_date: "2030-01-01T00:00:00.000Z",
+              lot_zone: "Lot A",
+              list_version: 1,
+            },
+          ]),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
       );
 
     renderAt("/registry/uploads");
     await waitFor(() => {
-      expect(screen.getByLabelText(/jurisdiction/i)).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /add plates to registry/i })).toBeInTheDocument();
     });
 
-    fireEvent.change(screen.getByLabelText(/update mode/i), {
-      target: { value: "REPLACE" },
+    fireEvent.change(screen.getByLabelText(/plate string/i), { target: { value: "DUP123" } });
+    fireEvent.change(screen.getByLabelText(/permit type/i), { target: { value: "Staff" } });
+    fireEvent.change(screen.getByLabelText(/expiry date/i), { target: { value: "2030-01-01" } });
+    fireEvent.change(screen.getByLabelText(/lot zone/i), { target: { value: "Lot A" } });
+    fireEvent.click(screen.getByRole("button", { name: /add plate/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/already exists/i);
     });
 
-    const fileInput = screen.getByLabelText(/registry file/i) as HTMLInputElement;
-    const file = new File(["plate\nABC123\n"], "plates.csv", { type: "text/csv" });
-    Object.defineProperty(fileInput, "files", { value: [file] });
-    fireEvent.change(fileInput);
-
-    fireEvent.click(screen.getByRole("button", { name: /upload for review/i }));
-    expect(screen.getByRole("alert")).toHaveTextContent(/confirm full replacement/i);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-
-    fireEvent.click(
-      screen.getByLabelText(/i understand this will replace all current registry records/i),
-    );
-    fireEvent.click(screen.getByRole("button", { name: /upload for review/i }));
-    expect(confirmSpy).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("alert")).toHaveTextContent(/replace upload cancelled/i);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const updateCalls = fetchMock.mock.calls.filter((call) => {
+      const target = call[0];
+      const targetUrl = typeof target === "string" ? target : target instanceof URL ? target.toString() : target.url;
+      return targetUrl.endsWith("/update") && call[1]?.method === "POST";
+    });
+    expect(updateCalls).toHaveLength(0);
   });
 
-  test("replace mode submits only after confirm dialog is accepted", async () => {
-    vi.spyOn(window, "confirm").mockReturnValue(true);
-    const fetchMock = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(jurisdictionsPayload), {
+  test("commit skips cloud duplicates from currently stored registry", async () => {
+    const cloudAwareReviewPayload = {
+      ...reviewPayload,
+      acceptedRows: 2,
+      totalRows: 2,
+      rejectedRows: 0,
+      rowResults: [
+        reviewPayload.rowResults[0],
+        {
+          ...reviewPayload.rowResults[0],
+          rowReference: "ROW-3",
+          rawPlate: "DEF456",
+          normalizedPlate: "DEF456",
+        },
+      ],
+    };
+
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      if (url.includes("/registry/uploads/upload-123") && !url.includes("/commit")) {
+        return new Response(JSON.stringify(cloudAwareReviewPayload), {
           status: 200,
           headers: { "Content-Type": "application/json" },
-        }),
-      )
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(reviewPayload), {
+        });
+      }
+      if (url.includes("/registry/uploads/upload-123/commit")) {
+        return new Response(JSON.stringify({ message: "Commit completed" }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (url.includes("/sync?version=0")) {
+        return new Response(
+          JSON.stringify([
+            {
+              plate_string: "ABC123",
+              permit_type: "Staff",
+              expiry_date: "2030-01-01T00:00:00.000Z",
+              lot_zone: "Lot A",
+              list_version: 1,
+            },
+          ]),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
+      if (url.endsWith("/update") && init?.method === "POST") {
+        return new Response(JSON.stringify({ message: "Plates added successfully", version: 4 }), {
           status: 201,
           headers: { "Content-Type": "application/json" },
-        }),
-      )
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(reviewPayload), {
+        });
+      }
+      if (url.includes("/registry/records?")) {
+        return new Response(
+          JSON.stringify({
+            items: [],
+            page: 1,
+            pageSize: 25,
+            total: 0,
+          }),
+          {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          },
+        );
+      }
+      if (url.includes("/registry/records/filter-options")) {
+        return new Response(JSON.stringify({ permitTypes: [], zones: [] }), {
           status: 200,
           headers: { "Content-Type": "application/json" },
-        }),
-      );
-
-    renderAt("/registry/uploads");
-    await waitFor(() => {
-      expect(screen.getByLabelText(/jurisdiction/i)).toBeInTheDocument();
+        });
+      }
+      return new Response(JSON.stringify({ detail: "not found" }), {
+        status: 404,
+        headers: { "Content-Type": "application/json" },
+      });
     });
 
-    fireEvent.change(screen.getByLabelText(/update mode/i), {
-      target: { value: "REPLACE" },
-    });
-
-    const fileInput = screen.getByLabelText(/registry file/i) as HTMLInputElement;
-    const file = new File(["plate\nABC123\n"], "plates.csv", { type: "text/csv" });
-    Object.defineProperty(fileInput, "files", { value: [file] });
-    fireEvent.change(fileInput);
-
-    fireEvent.click(
-      screen.getByLabelText(/i understand this will replace all current registry records/i),
-    );
-    fireEvent.click(screen.getByRole("button", { name: /upload for review/i }));
+    renderAt("/registry/uploads/upload-123/review");
 
     await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledTimes(3);
+      expect(screen.getByRole("heading", { name: /review upload/i })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /commit accepted rows/i }));
+
+    await waitFor(() => {
+      const updateCall = fetchMock.mock.calls.find((call) => {
+        const target = call[0];
+        const targetUrl = typeof target === "string" ? target : target instanceof URL ? target.toString() : target.url;
+        return targetUrl.endsWith("/update") && call[1]?.method === "POST";
+      });
+      expect(updateCall).toBeDefined();
+      const body = JSON.parse(String(updateCall?.[1]?.body));
+      expect(body).toHaveLength(1);
+      expect(body[0].plate_string).toBe("DEF456");
     });
   });
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from uuid import uuid4
 
 from models.user_account import UserAccount, UserRole, UserStatus
 
@@ -55,6 +56,23 @@ class InMemoryUserRepository:
         updated = replace(user, role=role)
         self._users_by_id[user_id] = updated
         return updated
+
+    def create_user(self, *, email: str, display_name: str, role: UserRole, password: str) -> UserAccount | None:
+        normalized_email = email.strip().lower()
+        if normalized_email in self._users_by_email:
+            return None
+        created = UserAccount(
+            id=str(uuid4()),
+            email=normalized_email,
+            display_name=display_name.strip(),
+            role=role,
+            status=UserStatus.ACTIVE,
+            mfa_enabled=False,
+        )
+        self._users_by_id[created.id] = created
+        self._users_by_email[created.email] = created.id
+        self._passwords_by_user_id[created.id] = password
+        return created
 
     def _seed_users(self) -> None:
         admin = UserAccount(

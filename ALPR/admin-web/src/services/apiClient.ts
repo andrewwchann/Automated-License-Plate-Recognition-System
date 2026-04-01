@@ -97,6 +97,18 @@ export interface UserRoleChangeResult {
   message: string | null;
 }
 
+export interface UserCreatePayload {
+  email: string;
+  displayName: string;
+  role: UserRole;
+  password: string;
+}
+
+export interface UserCreateResult {
+  user: ManageableUser;
+  message: string | null;
+}
+
 export interface RegistryRecord {
   id: string;
   jurisdictionId: string;
@@ -414,6 +426,30 @@ export async function changeUserRole(params: {
   };
 }
 
+export async function createUser(params: {
+  payload: UserCreatePayload;
+  actingUserId: string;
+}): Promise<{ ok: true; data: UserCreateResult } | { ok: false; status: number; message: string }> {
+  const response = await fetch(`${baseUrl}/users`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Acting-User-Id": params.actingUserId,
+    },
+    body: JSON.stringify(params.payload),
+  });
+  if (response.status === 201) {
+    return { ok: true, data: (await response.json()) as UserCreateResult };
+  }
+  const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+  return {
+    ok: false,
+    status: response.status,
+    message: body?.detail ?? "Failed to create user",
+  };
+}
+
 export async function createRegistryUpload(params: {
   jurisdictionId: string;
   mode: RegistryUpdateMode;
@@ -592,6 +628,71 @@ export async function listRegistryRecords(params: {
   return { ok: false, status: fallbackResponse.status, message: "Failed to load registry records" };
 }
 
+export async function listAllRegistryRecords(): Promise<
+  { ok: true; data: RegistryRecord[] } | { ok: false; status: number; message: string }
+> {
+  try {
+    const response = await fetch(`${cloudApiBaseUrl}/sync?version=0`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+    if (response.status === 200) {
+      const payload = (await response.json()) as Array<{
+        plate_string: string;
+        permit_type: string | null;
+        expiry_date: string | null;
+        lot_zone: string | null;
+      }>;
+      const items: RegistryRecord[] = payload.map((item) => ({
+        id: item.plate_string,
+        jurisdictionId: "cloud-sync",
+        normalizedPlate: item.plate_string,
+        permitType: item.permit_type,
+        expiryDate: item.expiry_date ? item.expiry_date.slice(0, 10) : null,
+        zone: item.lot_zone,
+        notes: null,
+        updatedAt: item.expiry_date ?? new Date().toISOString(),
+      }));
+      return { ok: true, data: items };
+    }
+  } catch {
+    // Browser CORS/network failures fall through to backend records API.
+  }
+
+  const pageSize = 500;
+  let page = 1;
+  const allItems: RegistryRecord[] = [];
+  let total = Number.POSITIVE_INFINITY;
+
+  while (allItems.length < total) {
+    const query = new URLSearchParams();
+    query.set("page", String(page));
+    query.set("pageSize", String(pageSize));
+    query.set("sortBy", "normalizedPlate");
+    query.set("sortDirection", "ASC");
+
+    const response = await fetch(`${baseUrl}/registry/records?${query.toString()}`, {
+      method: "GET",
+      credentials: "include",
+    });
+
+    if (response.status !== 200) {
+      return { ok: false, status: response.status, message: "Failed to load registry records" };
+    }
+
+    const payload = (await response.json()) as RegistryRecordPage;
+    allItems.push(...payload.items);
+    total = payload.total;
+
+    if (payload.items.length === 0) {
+      break;
+    }
+    page += 1;
+  }
+
+  return { ok: true, data: allItems };
+}
+
 export async function listRegistryFilterOptions(): Promise<
   { ok: true; data: RegistryFilterOptions } | { ok: false; status: number; message: string }
 > {
@@ -619,13 +720,13 @@ export async function getRegistryRecord(
   recordId: string,
 ): Promise<{ ok: true; data: RegistryRecord } | { ok: false; status: number; message: string }> {
   try {
-    const result = await listRegistryRecords({ pageSize: 5000, sortBy: "normalizedPlate" });
+    const result = await listAllRegistryRecords();
     if (!result.ok) {
       return { ok: false, status: result.status, message: result.message };
     }
     // `id` and `normalizedPlate` are identical for current cloud-backed records.
     /* c8 ignore next */
-    const record = result.data.items.find((item) => item.id === recordId || item.normalizedPlate === recordId);
+    const record = result.data.find((item) => item.id === recordId || item.normalizedPlate === recordId);
     if (record) {
       return { ok: true, data: record };
     }

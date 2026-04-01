@@ -68,6 +68,9 @@ describe("apiClient", () => {
     fetchMock.mockResolvedValueOnce(makeResponse(500, {}, true));
     fetchMock.mockResolvedValueOnce(makeResponse(500, { detail: "save format detail" }));
     fetchMock.mockResolvedValueOnce(makeResponse(500, {}, true));
+    fetchMock.mockResolvedValueOnce(makeResponse(201, { user: { id: "u2", email: "new@a", displayName: "New", role: "OPERATOR", status: "ACTIVE" }, message: "created" }));
+    fetchMock.mockResolvedValueOnce(makeResponse(400, { detail: "bad create" }));
+    fetchMock.mockResolvedValueOnce(makeResponse(500, {}, true));
 
     expect((await api.listJurisdictions()).ok).toBe(true);
     expect(await api.listJurisdictions()).toEqual({ ok: false, status: 500, message: "Failed to load jurisdictions" });
@@ -124,6 +127,26 @@ describe("apiClient", () => {
       ok: false,
       status: 500,
       message: "Failed to load users",
+    });
+    expect((await api.createUser({
+      payload: { email: "new@a", displayName: "New", role: "OPERATOR", password: "Passw0rd!" },
+      actingUserId: "admin-1",
+    })).ok).toBe(true);
+    expect(await api.createUser({
+      payload: { email: "new@a", displayName: "New", role: "OPERATOR", password: "Passw0rd!" },
+      actingUserId: "admin-1",
+    })).toEqual({
+      ok: false,
+      status: 400,
+      message: "bad create",
+    });
+    expect(await api.createUser({
+      payload: { email: "new@a", displayName: "New", role: "OPERATOR", password: "Passw0rd!" },
+      actingUserId: "admin-1",
+    })).toEqual({
+      ok: false,
+      status: 500,
+      message: "Failed to create user",
     });
   });
 

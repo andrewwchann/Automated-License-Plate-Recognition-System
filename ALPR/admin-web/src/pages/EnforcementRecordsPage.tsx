@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
+import { LoadingSpinner } from "../components/LoadingSpinner";
 import {
   listEnforcementRecords,
   type EnforcementRecord,
@@ -14,44 +15,52 @@ export function EnforcementRecordsPage() {
   const [expandedRecordId, setExpandedRecordId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [operatorOptions, setOperatorOptions] = useState<string[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
 
   async function loadRecords() {
-    const result = await listEnforcementRecords({ search: search || undefined, pageSize: 200 });
-    if (!result.ok) {
-      setError(result.message);
-      return;
-    }
-    setError(null);
+    setRefreshing(true);
+    try {
+      const result = await listEnforcementRecords({ search: search || undefined, pageSize: 200 });
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      setError(null);
 
-    let filtered = [...result.data.items];
-    if (selectedOperator) {
-      filtered = filtered.filter((record) => (record.evidenceMetadata.operatorId ?? "") === selectedOperator);
-    }
-    if (minConfidence) {
-      const threshold = Number(minConfidence);
-      if (!Number.isNaN(threshold)) {
-        filtered = filtered.filter((record) => record.confidence >= threshold);
+      let filtered = [...result.data.items];
+      if (selectedOperator) {
+        filtered = filtered.filter((record) => (record.evidenceMetadata.operatorId ?? "") === selectedOperator);
       }
-    }
+      if (minConfidence) {
+        const threshold = Number(minConfidence);
+        if (!Number.isNaN(threshold)) {
+          filtered = filtered.filter((record) => record.confidence >= threshold);
+        }
+      }
 
-    const direction = sortDirection === "DESC" ? -1 : 1;
-    filtered.sort((a, b) => {
-      if (sortBy === "confidence") {
-        return (a.confidence - b.confidence) * direction;
-      }
-      if (sortBy === "plate") {
-        return a.normalizedPlate.localeCompare(b.normalizedPlate) * direction;
-      }
-      if (sortBy === "operator") {
-        return ((a.evidenceMetadata.operatorId ?? "").localeCompare(b.evidenceMetadata.operatorId ?? "")) * direction;
-      }
-      return (new Date(a.capturedAt).getTime() - new Date(b.capturedAt).getTime()) * direction;
-    });
+      const direction = sortDirection === "DESC" ? -1 : 1;
+      filtered.sort((a, b) => {
+        if (sortBy === "confidence") {
+          return (a.confidence - b.confidence) * direction;
+        }
+        if (sortBy === "plate") {
+          return a.normalizedPlate.localeCompare(b.normalizedPlate) * direction;
+        }
+        if (sortBy === "operator") {
+          return ((a.evidenceMetadata.operatorId ?? "").localeCompare(b.evidenceMetadata.operatorId ?? "")) * direction;
+        }
+        return (new Date(a.capturedAt).getTime() - new Date(b.capturedAt).getTime()) * direction;
+      });
 
-    setOperatorOptions(
-      [...new Set(result.data.items.map((record) => record.evidenceMetadata.operatorId).filter(Boolean) as string[])].sort(),
-    );
-    setRecords(filtered);
+      setOperatorOptions(
+        [...new Set(result.data.items.map((record) => record.evidenceMetadata.operatorId).filter(Boolean) as string[])].sort(),
+      );
+      setRecords(filtered);
+      setLastUpdatedAt(new Date().toISOString());
+    } finally {
+      setRefreshing(false);
+    }
   }
 
   useEffect(() => {
@@ -78,7 +87,20 @@ export function EnforcementRecordsPage() {
         <button className="secondary-btn" onClick={() => void loadRecords()} type="button">
           Apply filters
         </button>
+        <button
+          className="secondary-btn"
+          onClick={() => void loadRecords()}
+          type="button"
+          disabled={refreshing}
+        >
+          {refreshing ? <LoadingSpinner size="sm" label="Refreshing..." /> : "Refresh data"}
+        </button>
       </div>
+      {lastUpdatedAt ? (
+        <p className="status-inline" style={{ marginTop: "0.5rem" }}>
+          Last updated {new Date(lastUpdatedAt).toLocaleTimeString()}
+        </p>
+      ) : null}
 
       <section className="filter-layout" aria-label="Violation filters and sorting">
         <div className="filter-card">

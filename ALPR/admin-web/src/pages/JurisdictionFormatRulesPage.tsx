@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LoadingSpinner } from "../components/LoadingSpinner";
 import { FormatPatternEditor } from "../components/rules/FormatPatternEditor";
 import {
   getJurisdictionFormatRules,
@@ -96,7 +97,7 @@ export function JurisdictionFormatRulesPage() {
     return (
       <main className="card panel">
         <h2>Jurisdiction Format Rules</h2>
-        <p>Loading format rules...</p>
+        <LoadingSpinner label="Loading format rules..." />
       </main>
     );
   }

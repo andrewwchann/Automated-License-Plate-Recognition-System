@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { LoadingSpinner } from "../components/LoadingSpinner";
 import { UploadRowResultTable } from "../components/registry/UploadRowResultTable";
 import {
   addPlatesToRegistry,
+  listAllRegistryRecords,
   type CloudRegistryPlateInput,
   commitRegistryUpload,
   getRegistryUpload,
@@ -48,6 +50,7 @@ export function RegistryUploadReviewPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [submittingAction, setSubmittingAction] = useState<"commit" | "cancel" | null>(null);
 
   useEffect(() => {
     if (!uploadId) {
@@ -96,18 +99,35 @@ export function RegistryUploadReviewPage() {
       return;
     }
     setSubmitting(true);
+    setSubmittingAction("commit");
     setMessage(null);
 
     const result = await commitRegistryUpload(uploadId, "COMMIT_ACCEPTED_ROWS");
     if (result.ok) {
       const cloudSyncInput = mapAcceptedRowsToCloudPayload(review.rowResults);
       let notice = result.data.message ?? "Commit completed";
+      let payloadToSend = cloudSyncInput.payload;
+      let existingDuplicateCount = 0;
 
-      if (cloudSyncInput.payload.length > 0) {
+      if (payloadToSend.length > 0) {
+        const existingResult = await listAllRegistryRecords();
+        if (existingResult.ok) {
+          const existingPlates = new Set(
+            existingResult.data.map((item) => item.normalizedPlate.toUpperCase()),
+          );
+          const beforeCount = payloadToSend.length;
+          payloadToSend = payloadToSend.filter(
+            (item) => !existingPlates.has(item.plate_string.toUpperCase()),
+          );
+          existingDuplicateCount = beforeCount - payloadToSend.length;
+        }
+      }
+
+      if (payloadToSend.length > 0) {
         try {
-          const cloudResult = await addPlatesToRegistry(cloudSyncInput.payload);
+          const cloudResult = await addPlatesToRegistry(payloadToSend);
           if (cloudResult.ok) {
-            notice = `${notice}. Cloud registry updated (${cloudSyncInput.payload.length} plate(s)).`;
+            notice = `${notice}. Cloud registry updated (${payloadToSend.length} plate(s)).`;
           } else {
             notice = `${notice}. Local commit succeeded, but cloud update failed: ${cloudResult.message}`;
           }
@@ -115,7 +135,7 @@ export function RegistryUploadReviewPage() {
           notice = `${notice}. Local commit succeeded, but cloud update failed due to a network error.`;
         }
       } else {
-        notice = `${notice}. No accepted rows had complete cloud fields, so no cloud update was sent.`;
+        notice = `${notice}. No new cloud rows were sent.`;
       }
 
       if (cloudSyncInput.skippedCount > 0) {
@@ -123,6 +143,9 @@ export function RegistryUploadReviewPage() {
       }
       if (cloudSyncInput.duplicateCount > 0) {
         notice = `${notice} ${cloudSyncInput.duplicateCount} duplicate accepted row(s) were collapsed before cloud update.`;
+      }
+      if (existingDuplicateCount > 0) {
+        notice = `${notice} ${existingDuplicateCount} row(s) already existed and were not re-added.`;
       }
 
       if (review.mode === "REPLACE") {
@@ -134,6 +157,7 @@ export function RegistryUploadReviewPage() {
         state: { notice },
       });
       setSubmitting(false);
+      setSubmittingAction(null);
       return;
     }
 
@@ -143,6 +167,7 @@ export function RegistryUploadReviewPage() {
       setMessage(result.message);
     }
     setSubmitting(false);
+    setSubmittingAction(null);
   }
 
   async function handleCancel() {
@@ -150,8 +175,10 @@ export function RegistryUploadReviewPage() {
       return;
     }
     setSubmitting(true);
+    setSubmittingAction("cancel");
     const result = await commitRegistryUpload(uploadId, "CANCEL");
     setSubmitting(false);
+    setSubmittingAction(null);
     if (result.ok) {
       navigate("/registry/uploads", {
         replace: true,
@@ -166,7 +193,7 @@ export function RegistryUploadReviewPage() {
     return (
       <main className="card panel">
         <h2>Review Upload</h2>
-        <p>Loading upload details...</p>
+        <LoadingSpinner label="Loading upload details..." />
       </main>
     );
   }
@@ -194,10 +221,10 @@ export function RegistryUploadReviewPage() {
 
       <div className="review-actions">
         <button className="primary-btn" disabled={submitting} onClick={handleCommit} type="button">
-          Commit accepted rows
+          {submittingAction === "commit" ? <LoadingSpinner size="sm" label="Submitting..." /> : "Commit accepted rows"}
         </button>
         <button className="secondary-btn" disabled={submitting} onClick={handleCancel} type="button">
-          Cancel upload
+          {submittingAction === "cancel" ? <LoadingSpinner size="sm" label="Submitting..." /> : "Cancel upload"}
         </button>
       </div>
 

@@ -3,10 +3,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import {
   addPlatesToRegistry,
   createRegistryUpload,
+  getRegistryRecord,
   listJurisdictions,
   type CloudRegistryPlateInput,
   type JurisdictionOption,
-  type RegistryUpdateMode,
 } from "../services/apiClient";
 
 const emptySinglePlate: CloudRegistryPlateInput = {
@@ -22,8 +22,6 @@ export function RegistryUploadPage() {
 
   const [jurisdictions, setJurisdictions] = useState<JurisdictionOption[]>([]);
   const [jurisdictionId, setJurisdictionId] = useState("");
-  const [mode, setMode] = useState<RegistryUpdateMode>("MERGE");
-  const [replaceConfirmed, setReplaceConfirmed] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [loadingJurisdictions, setLoadingJurisdictions] = useState(true);
 
@@ -69,25 +67,12 @@ export function RegistryUploadPage() {
       setError("Please choose a CSV or XLSX file.");
       return;
     }
-    if (mode === "REPLACE" && !replaceConfirmed) {
-      setError("Confirm full replacement before continuing.");
-      return;
-    }
-    if (mode === "REPLACE") {
-      const accepted = window.confirm(
-        "Replace mode will overwrite all existing registry records for this jurisdiction. Continue?",
-      );
-      if (!accepted) {
-        setError("Replace upload cancelled.");
-        return;
-      }
-    }
 
     setSubmittingLegacy(true);
     setError(null);
     setNotice(null);
 
-    const result = await createRegistryUpload({ jurisdictionId, mode, file });
+    const result = await createRegistryUpload({ jurisdictionId, mode: "MERGE", file });
     setSubmittingLegacy(false);
     if (result.ok) {
       navigate(`/registry/uploads/${result.data.id}/review`);
@@ -112,6 +97,13 @@ export function RegistryUploadPage() {
     setSubmittingSingle(true);
     setError(null);
     setNotice(null);
+
+    const duplicateCheck = await getRegistryRecord(singlePlate.plate_string.trim().toUpperCase());
+    if (duplicateCheck.ok) {
+      setSubmittingSingle(false);
+      setError("This plate already exists in the registry.");
+      return;
+    }
 
     const result = await addPlatesToRegistry([singlePlate]);
     setSubmittingSingle(false);
@@ -150,38 +142,6 @@ export function RegistryUploadPage() {
               </option>
             ))}
           </select>
-
-          <label className="field-label" htmlFor="mode">
-            Update mode
-          </label>
-          <select
-            className="field-input"
-            id="mode"
-            value={mode}
-            onChange={(event) => {
-              const selectedMode = event.target.value as RegistryUpdateMode;
-              setMode(selectedMode);
-              if (selectedMode !== "REPLACE") {
-                setReplaceConfirmed(false);
-              }
-            }}
-          >
-            <option value="MERGE">Merge</option>
-            <option value="REPLACE">Replace</option>
-          </select>
-
-          {mode === "REPLACE" ? (
-            <label className="field-label" htmlFor="replace-confirm">
-              <input
-                id="replace-confirm"
-                type="checkbox"
-                checked={replaceConfirmed}
-                onChange={(event) => setReplaceConfirmed(event.target.checked)}
-                style={{ marginRight: "0.5rem" }}
-              />
-              I understand this will replace all current registry records.
-            </label>
-          ) : null}
 
           <label className="field-label" htmlFor="registryFile">
             Registry file

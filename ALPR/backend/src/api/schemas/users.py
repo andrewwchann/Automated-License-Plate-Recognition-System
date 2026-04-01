@@ -25,3 +25,15 @@ class UserRoleChangeResult(BaseModel):
     user: ManageableUserSummary
     effectiveOnNextLogin: bool
     message: str | None = None
+
+
+class UserCreateRequest(BaseModel):
+    email: str
+    displayName: str
+    role: Literal["ADMIN", "OPERATOR"]
+    password: str
+
+
+class UserCreateResult(BaseModel):
+    user: ManageableUserSummary
+    message: str | None = None

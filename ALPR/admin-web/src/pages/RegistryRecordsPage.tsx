@@ -1,5 +1,6 @@
 import { FormEvent, Fragment, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { LoadingSpinner } from "../components/LoadingSpinner";
 import {
   addPlatesToRegistry,
   deactivateRegistryPlate,
@@ -38,27 +39,35 @@ export function RegistryRecordsPage() {
 
   const [updatePayload, setUpdatePayload] = useState<CloudRegistryUpdatePayload>(emptyUpdate);
   const [updateSubmitting, setUpdateSubmitting] = useState(false);
-  const [deleteSubmitting, setDeleteSubmitting] = useState(false);
+  const [deletingRecordId, setDeletingRecordId] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
 
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function loadRecords() {
-    const result = await listRegistryRecords({
-      search: plateQuery,
-      notes: notesQuery,
-      permitType: selectedPermit,
-      zone: selectedZone,
-      pageSize,
-      sortBy,
-      sortDirection,
-    });
-    if (!result.ok) {
-      setError(result.message);
-      return;
+    setRefreshing(true);
+    try {
+      const result = await listRegistryRecords({
+        search: plateQuery,
+        notes: notesQuery,
+        permitType: selectedPermit,
+        zone: selectedZone,
+        pageSize,
+        sortBy,
+        sortDirection,
+      });
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      setError(null);
+      setRecords(result.data.items);
+      setLastUpdatedAt(new Date().toISOString());
+    } finally {
+      setRefreshing(false);
     }
-    setError(null);
-    setRecords(result.data.items);
   }
 
   useEffect(() => {
@@ -144,6 +153,13 @@ export function RegistryRecordsPage() {
       | { ok: false; status: number; message: string };
 
     if (isPlateChange) {
+      const duplicateCheck = await getRegistryRecord(targetPlate.toUpperCase());
+      if (duplicateCheck.ok && duplicateCheck.data.id !== editTarget.id) {
+        setUpdateSubmitting(false);
+        setError("A record with that plate string already exists.");
+        return;
+      }
+
       const addResult = await addPlatesToRegistry([
         {
           plate_string: targetPlate,
@@ -195,12 +211,16 @@ export function RegistryRecordsPage() {
       return;
     }
 
-    setDeleteSubmitting(true);
+    setDeletingRecordId(record.id);
     setError(null);
     setNotice(null);
 
-    const result = await deactivateRegistryPlate({ plate_string: record.normalizedPlate });
-    setDeleteSubmitting(false);
+    let result: Awaited<ReturnType<typeof deactivateRegistryPlate>>;
+    try {
+      result = await deactivateRegistryPlate({ plate_string: record.normalizedPlate });
+    } finally {
+      setDeletingRecordId(null);
+    }
     if (!result.ok) {
       setError(result.message);
       return;
@@ -234,6 +254,20 @@ export function RegistryRecordsPage() {
     <main className="card panel">
       <h2>Registry Records</h2>
       <p style={{ marginTop: "0.45rem" }}>Review uploaded authorized plate data.</p>
+      <div className="page-actions">
+        <button
+          className="secondary-btn"
+          id="registry-refresh"
+          onClick={() => void loadRecords()}
+          type="button"
+          disabled={refreshing}
+        >
+          {refreshing ? <LoadingSpinner size="sm" label="Refreshing..." /> : "Refresh data"}
+        </button>
+        {lastUpdatedAt ? (
+          <span className="status-inline">Last updated {new Date(lastUpdatedAt).toLocaleTimeString()}</span>
+        ) : null}
+      </div>
 
       <section className="filter-layout" aria-label="Registry filters and sorting">
         <div className="filter-card">
@@ -392,9 +426,9 @@ export function RegistryRecordsPage() {
                       style={{ marginLeft: "0.45rem" }}
                       onClick={() => void handleDelete(record)}
                       type="button"
-                      disabled={deleteSubmitting}
+                      disabled={deletingRecordId === record.id}
                     >
-                      {deleteSubmitting ? "Deactivating..." : "Deactivate"}
+                      {deletingRecordId === record.id ? "Deleting..." : "Delete"}
                     </button>
                   </td>
                 </tr>

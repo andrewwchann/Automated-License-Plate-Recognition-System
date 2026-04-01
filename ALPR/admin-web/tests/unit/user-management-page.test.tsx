@@ -78,6 +78,21 @@ describe("user management page", () => {
           { status: 200, headers: { "Content-Type": "application/json" } },
         );
       }
+      if (url.pathname === "/users" && init?.method === "POST") {
+        return new Response(
+          JSON.stringify({
+            user: {
+              id: "new-user-1",
+              email: "new.user@alpr.local",
+              displayName: "New User",
+              role: "OPERATOR",
+              status: "ACTIVE",
+            },
+            message: "User created successfully.",
+          }),
+          { status: 201, headers: { "Content-Type": "application/json" } },
+        );
+      }
       return new Response(JSON.stringify({ detail: "Not found" }), { status: 404 });
     });
 
@@ -93,6 +108,17 @@ describe("user management page", () => {
     await waitFor(() => {
       expect(screen.getByText(/applies on the user's next login/i)).toBeInTheDocument();
       expect(screen.getAllByText("ADMIN").length).toBeGreaterThan(0);
+    });
+
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "new.user@alpr.local" } });
+    fireEvent.change(screen.getByLabelText(/display name/i), { target: { value: "New User" } });
+    fireEvent.change(screen.getByLabelText(/role/i), { target: { value: "OPERATOR" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "NewUser123!" } });
+    fireEvent.click(screen.getByRole("button", { name: /add user/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText("new.user@alpr.local")).toBeInTheDocument();
+      expect(screen.getByText(/user created successfully/i)).toBeInTheDocument();
     });
   });
 

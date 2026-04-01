@@ -37,3 +37,24 @@ def test_change_user_role_contract_shape() -> None:
     assert set(payload.keys()) == {"user", "effectiveOnNextLogin", "message"}
     assert payload["effectiveOnNextLogin"] is True
     assert payload["user"]["role"] == "ADMIN"
+
+
+def test_create_user_contract_shape() -> None:
+    client = TestClient(app)
+
+    response = client.post(
+        "/users",
+        headers={"X-Acting-User-Id": ADMIN_ID},
+        json={
+            "email": "create.contract@alpr.local",
+            "displayName": "Create Contract",
+            "role": "OPERATOR",
+            "password": "CreatePass123!",
+        },
+    )
+
+    assert response.status_code == 201
+    payload = response.json()
+    assert set(payload.keys()) == {"user", "message"}
+    assert set(payload["user"].keys()) == {"id", "email", "displayName", "role", "status"}
+    assert payload["user"]["email"] == "create.contract@alpr.local"

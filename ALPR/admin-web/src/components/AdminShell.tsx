@@ -26,7 +26,7 @@ export function AdminShell() {
               </span>
               <div className="nav-group-list" role="menu" aria-label="Registry navigation">
                 <Link className="nav-link" to="/registry/uploads">
-                  Uploads
+                  Upload
                 </Link>
                 <Link className="nav-link" to="/registry/records">
                   Records

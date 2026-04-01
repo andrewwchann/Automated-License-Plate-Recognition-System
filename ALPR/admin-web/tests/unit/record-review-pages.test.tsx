@@ -138,6 +138,12 @@ describe("record review pages", () => {
       expect(urls.some((url) => url.includes("pageSize=100"))).toBe(true);
     });
 
+    const callsBeforeRefresh = fetchMock.mock.calls.length;
+    fireEvent.click(screen.getByRole("button", { name: /refresh data/i }));
+    await waitFor(() => {
+      expect(fetchMock.mock.calls.length).toBeGreaterThan(callsBeforeRefresh);
+    });
+
     fireEvent.click(screen.getByRole("button", { name: /remove filters/i }));
     fireEvent.click(screen.getByRole("button", { name: /view details/i }));
 
@@ -185,9 +191,25 @@ describe("record review pages", () => {
   });
 
   test("enforcement list shows retry state and inline evidence panel", async () => {
-    vi.spyOn(globalThis, "fetch")
+    const fetchMock = vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ detail: "boom" }), { status: 500, headers: { "Content-Type": "application/json" } }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([
+          {
+            violation_id: "enf-1",
+            raw_ocr_text: "ZZZ999",
+            confidence_score: 0.91,
+            timestamp: "2026-03-18T00:00:00Z",
+            s3_evidence_uri: "https://example.com/wide.jpg",
+            s3_plate_uri: "https://example.com/plate.jpg",
+            operator_id: "Device_Alpha",
+          },
+        ]), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
       )
       .mockResolvedValueOnce(
         new Response(JSON.stringify([
@@ -216,6 +238,12 @@ describe("record review pages", () => {
 
     await waitFor(() => {
       expect(screen.getByText(/zzz999/i)).toBeInTheDocument();
+    });
+
+    const callsBeforeRefresh = fetchMock.mock.calls.length;
+    fireEvent.click(screen.getByRole("button", { name: /refresh data/i }));
+    await waitFor(() => {
+      expect(fetchMock.mock.calls.length).toBeGreaterThan(callsBeforeRefresh);
     });
 
     fireEvent.click(screen.getByRole("button", { name: /view evidence/i }));

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LoadingSpinner } from "../components/LoadingSpinner";
 import { SubstitutionGroupEditor } from "../components/rules/SubstitutionGroupEditor";
 import {
   getJurisdictionConstraints,
@@ -95,7 +96,7 @@ export function JurisdictionConstraintsPage() {
     return (
       <main className="card panel">
         <h2>Jurisdiction Character Constraints</h2>
-        <p>Loading constraints...</p>
+        <LoadingSpinner label="Loading constraints..." />
       </main>
     );
   }
