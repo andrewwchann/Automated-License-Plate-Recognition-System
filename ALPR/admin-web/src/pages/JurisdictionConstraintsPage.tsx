@@ -13,7 +13,6 @@ export function JurisdictionConstraintsPage() {
   const [allowedCharactersInput, setAllowedCharactersInput] = useState("");
   const [forbiddenSubstitutionGroups, setForbiddenSubstitutionGroups] = useState<string[][]>([]);
   const [syncStatus, setSyncStatus] = useState<string | null>(null);
-  const [version, setVersion] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +50,6 @@ export function JurisdictionConstraintsPage() {
           setAllowedCharactersInput("");
           setForbiddenSubstitutionGroups([]);
           setSyncStatus(null);
-          setVersion(null);
           setInfo("No constraints configured yet for this jurisdiction.");
           return;
         }
@@ -63,7 +61,6 @@ export function JurisdictionConstraintsPage() {
       setAllowedCharactersInput(result.data.allowedCharacters.join(", "));
       setForbiddenSubstitutionGroups(result.data.forbiddenSubstitutionGroups);
       setSyncStatus(result.data.syncStatus);
-      setVersion(result.data.version);
     })();
   }, [jurisdictionId]);
 
@@ -90,7 +87,6 @@ export function JurisdictionConstraintsPage() {
     }
     setInfo(null);
     setSyncStatus(result.data.syncStatus);
-    setVersion(result.data.version);
     setAllowedCharactersInput(result.data.allowedCharacters.join(", "));
     setForbiddenSubstitutionGroups(result.data.forbiddenSubstitutionGroups);
   }
@@ -152,7 +148,7 @@ export function JurisdictionConstraintsPage() {
 
       {syncStatus ? (
         <p style={{ marginTop: "0.8rem" }}>
-          Sync status: <strong>{syncStatus}</strong> {version ? `(version ${version})` : ""}
+          Sync status: <strong>{syncStatus}</strong>
         </p>
       ) : null}
 

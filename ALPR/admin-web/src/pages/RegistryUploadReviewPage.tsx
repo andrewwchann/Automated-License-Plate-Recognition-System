@@ -2,10 +2,44 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { UploadRowResultTable } from "../components/registry/UploadRowResultTable";
 import {
+  addPlatesToRegistry,
+  type CloudRegistryPlateInput,
   commitRegistryUpload,
   getRegistryUpload,
   type RegistryUploadReview,
+  type RegistryUploadRowResult,
 } from "../services/apiClient";
+
+export function mapAcceptedRowsToCloudPayload(rowResults: RegistryUploadRowResult[]): {
+  payload: CloudRegistryPlateInput[];
+  skippedCount: number;
+  duplicateCount: number;
+} {
+  const dedupedByPlate = new Map<string, CloudRegistryPlateInput>();
+  let seenAcceptedValidCount = 0;
+  let skippedCount = 0;
+
+  for (const row of rowResults) {
+    if (row.status !== "ACCEPTED") {
+      continue;
+    }
+    if (!row.normalizedPlate || !row.permitType || !row.expiryDate || !row.zone) {
+      skippedCount += 1;
+      continue;
+    }
+    seenAcceptedValidCount += 1;
+    dedupedByPlate.set(row.normalizedPlate, {
+      plate_string: row.normalizedPlate,
+      permit_type: row.permitType,
+      expiry_date: row.expiryDate,
+      lot_zone: row.zone,
+    });
+  }
+
+  const payload = [...dedupedByPlate.values()];
+  const duplicateCount = seenAcceptedValidCount - payload.length;
+  return { payload, skippedCount, duplicateCount };
+}
 
 export function RegistryUploadReviewPage() {
   const { uploadId } = useParams();
@@ -66,9 +100,38 @@ export function RegistryUploadReviewPage() {
 
     const result = await commitRegistryUpload(uploadId, "COMMIT_ACCEPTED_ROWS");
     if (result.ok) {
+      const cloudSyncInput = mapAcceptedRowsToCloudPayload(review.rowResults);
+      let notice = result.data.message ?? "Commit completed";
+
+      if (cloudSyncInput.payload.length > 0) {
+        try {
+          const cloudResult = await addPlatesToRegistry(cloudSyncInput.payload);
+          if (cloudResult.ok) {
+            notice = `${notice}. Cloud registry updated (${cloudSyncInput.payload.length} plate(s)).`;
+          } else {
+            notice = `${notice}. Local commit succeeded, but cloud update failed: ${cloudResult.message}`;
+          }
+        } catch {
+          notice = `${notice}. Local commit succeeded, but cloud update failed due to a network error.`;
+        }
+      } else {
+        notice = `${notice}. No accepted rows had complete cloud fields, so no cloud update was sent.`;
+      }
+
+      if (cloudSyncInput.skippedCount > 0) {
+        notice = `${notice} ${cloudSyncInput.skippedCount} accepted row(s) were skipped because permit type, expiry date, or lot zone was missing.`;
+      }
+      if (cloudSyncInput.duplicateCount > 0) {
+        notice = `${notice} ${cloudSyncInput.duplicateCount} duplicate accepted row(s) were collapsed before cloud update.`;
+      }
+
+      if (review.mode === "REPLACE") {
+        notice = `${notice} Replace mode was applied locally; cloud sync only submitted accepted rows because the cloud API has no bulk replace endpoint.`;
+      }
+
       navigate("/registry/records", {
         replace: true,
-        state: { notice: result.data.message ?? "Commit completed" },
+        state: { notice },
       });
       setSubmitting(false);
       return;

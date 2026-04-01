@@ -121,7 +121,7 @@ export function RegistryUploadPage() {
     }
 
     setSinglePlate(emptySinglePlate);
-    setNotice(`${result.data.message} (version ${result.data.version})`);
+    setNotice(result.data.message);
   }
 
   return (

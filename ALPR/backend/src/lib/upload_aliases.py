@@ -3,10 +3,10 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 HEADER_ALIASES: dict[str, set[str]] = {
-    "plate": {"plate", "plate number", "license plate", "licence plate"},
+    "plate": {"plate", "plate number", "license plate", "licence plate", "plate_string"},
     "permit_type": {"permit_type", "permit type"},
-    "expiry": {"expiry", "expiry date", "expires", "expiration"},
-    "zone": {"zone", "lot", "lot/zone"},
+    "expiry": {"expiry", "expiry date", "expires", "expiration", "expiry_date"},
+    "zone": {"zone", "lot", "lot/zone", "lot_zone"},
     "notes": {"notes", "note", "comment"},
 }
 

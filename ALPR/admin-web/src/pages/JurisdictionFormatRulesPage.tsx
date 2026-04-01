@@ -14,7 +14,6 @@ export function JurisdictionFormatRulesPage() {
   const [maxLengthInput, setMaxLengthInput] = useState("");
   const [patterns, setPatterns] = useState<string[]>([]);
   const [syncStatus, setSyncStatus] = useState<string | null>(null);
-  const [version, setVersion] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +50,6 @@ export function JurisdictionFormatRulesPage() {
           setMaxLengthInput("");
           setPatterns([]);
           setSyncStatus(null);
-          setVersion(null);
           setInfo("No format rules configured yet for this jurisdiction.");
           return;
         }
@@ -64,7 +62,6 @@ export function JurisdictionFormatRulesPage() {
       setMaxLengthInput(String(result.data.maxLength));
       setPatterns(result.data.patterns);
       setSyncStatus(result.data.syncStatus);
-      setVersion(result.data.version);
     })();
   }, [jurisdictionId]);
 
@@ -93,7 +90,6 @@ export function JurisdictionFormatRulesPage() {
     setMaxLengthInput(String(result.data.maxLength));
     setPatterns(result.data.patterns);
     setSyncStatus(result.data.syncStatus);
-    setVersion(result.data.version);
   }
 
   if (loading) {
@@ -163,7 +159,7 @@ export function JurisdictionFormatRulesPage() {
 
       {syncStatus ? (
         <p style={{ marginTop: "0.8rem" }}>
-          Sync status: <strong>{syncStatus}</strong> {version ? `(version ${version})` : ""}
+          Sync status: <strong>{syncStatus}</strong>
         </p>
       ) : null}
 

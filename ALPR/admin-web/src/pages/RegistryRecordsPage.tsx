@@ -1,6 +1,7 @@
 import { FormEvent, Fragment, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
+  addPlatesToRegistry,
   deactivateRegistryPlate,
   getRegistryRecord,
   listRegistryFilterOptions,
@@ -121,11 +122,12 @@ export function RegistryRecordsPage() {
       return;
     }
     if (
+      !updatePayload.plate_string.trim() ||
       !updatePayload.new_permit_type.trim() ||
       !updatePayload.new_expiry_date.trim() ||
       !updatePayload.new_lot_zone.trim()
     ) {
-      setError("All update fields are required.");
+      setError("Plate string, permit type, expiry date, and lot zone are required.");
       return;
     }
 
@@ -133,7 +135,48 @@ export function RegistryRecordsPage() {
     setError(null);
     setNotice(null);
 
-    const result = await updateRegistryPlate(updatePayload);
+    const originalPlate = editTarget.normalizedPlate;
+    const targetPlate = updatePayload.plate_string.trim();
+    const isPlateChange = targetPlate !== originalPlate;
+
+    let result:
+      | { ok: true; data: { message: string; version: number } }
+      | { ok: false; status: number; message: string };
+
+    if (isPlateChange) {
+      const addResult = await addPlatesToRegistry([
+        {
+          plate_string: targetPlate,
+          permit_type: updatePayload.new_permit_type,
+          expiry_date: updatePayload.new_expiry_date,
+          lot_zone: updatePayload.new_lot_zone,
+        },
+      ]);
+      if (!addResult.ok) {
+        setUpdateSubmitting(false);
+        setError(`Failed to add new plate string: ${addResult.message}`);
+        return;
+      }
+
+      const deactivateResult = await deactivateRegistryPlate({ plate_string: originalPlate });
+      if (!deactivateResult.ok) {
+        setUpdateSubmitting(false);
+        setError(
+          `New plate was added, but failed to deactivate old plate ${originalPlate}: ${deactivateResult.message}`,
+        );
+        return;
+      }
+
+      result = {
+        ok: true,
+        data: {
+          message: `Plate updated from ${originalPlate} to ${targetPlate}`,
+          version: deactivateResult.data.version,
+        },
+      };
+    } else {
+      result = await updateRegistryPlate(updatePayload);
+    }
     setUpdateSubmitting(false);
     if (!result.ok) {
       setError(result.message);
@@ -142,7 +185,7 @@ export function RegistryRecordsPage() {
 
     setUpdatePayload(emptyUpdate);
     setEditTarget(null);
-    setNotice(`${result.data.message} (version ${result.data.version})`);
+    setNotice(result.data.message);
     void loadRecords();
   }
 
@@ -167,7 +210,7 @@ export function RegistryRecordsPage() {
       setEditTarget(null);
       setUpdatePayload(emptyUpdate);
     }
-    setNotice(`${result.data.message} (version ${result.data.version})`);
+    setNotice(result.data.message);
     void loadRecords();
   }
 
@@ -393,13 +436,18 @@ export function RegistryRecordsPage() {
                         <h3 style={{ marginBottom: "0.6rem" }}>Edit plate</h3>
                         <form className="form-grid" onSubmit={handleUpdate}>
                           <label className="field-label" htmlFor={`edit-selected-plate-${record.id}`}>
-                            Selected plate
+                            Plate string
                           </label>
                           <input
                             className="field-input"
                             id={`edit-selected-plate-${record.id}`}
-                            value={editTarget.normalizedPlate}
-                            readOnly
+                            value={updatePayload.plate_string}
+                            onChange={(event) =>
+                              setUpdatePayload((prev) => ({
+                                ...prev,
+                                plate_string: event.target.value,
+                              }))
+                            }
                           />
 
                           <label className="field-label" htmlFor={`edit-permit-type-${record.id}`}>

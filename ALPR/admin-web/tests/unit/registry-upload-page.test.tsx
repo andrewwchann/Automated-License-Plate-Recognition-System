@@ -3,6 +3,8 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { AppRoutes } from "../../src/routes";
+import { mapAcceptedRowsToCloudPayload } from "../../src/pages/RegistryUploadReviewPage";
+import type { RegistryUploadRowResult } from "../../src/services/apiClient";
 
 const jurisdictionsPayload = {
   items: [
@@ -279,5 +281,79 @@ describe("registry upload pages", () => {
 
     const rowCells = screen.getAllByRole("cell", { name: /ROW-/i });
     expect(rowCells.map((cell) => cell.textContent)).toEqual(["ROW-1", "ROW-2", "ROW-10"]);
+  });
+
+  test("cloud payload mapping collapses duplicate accepted plates", () => {
+    const rows: RegistryUploadRowResult[] = [
+      {
+        rowReference: "ROW-1",
+        status: "ACCEPTED",
+        rawPlate: "abc 123",
+        normalizedPlate: "ABC123",
+        permitType: "Staff",
+        expiryDate: "2027-01-01",
+        zone: "Lot A",
+        notes: null,
+        rejectionReason: null,
+        normalizationChanged: true,
+        normalizedBefore: "abc 123",
+        normalizedAfter: "ABC123",
+      },
+      {
+        rowReference: "ROW-2",
+        status: "ACCEPTED",
+        rawPlate: "abc123",
+        normalizedPlate: "ABC123",
+        permitType: "Visitor",
+        expiryDate: "2027-02-01",
+        zone: "Lot B",
+        notes: null,
+        rejectionReason: null,
+        normalizationChanged: false,
+        normalizedBefore: null,
+        normalizedAfter: null,
+      },
+      {
+        rowReference: "ROW-3",
+        status: "ACCEPTED",
+        rawPlate: "missing zone",
+        normalizedPlate: "MISS001",
+        permitType: "Staff",
+        expiryDate: "2027-03-01",
+        zone: null,
+        notes: null,
+        rejectionReason: null,
+        normalizationChanged: false,
+        normalizedBefore: null,
+        normalizedAfter: null,
+      },
+      {
+        rowReference: "ROW-4",
+        status: "REJECTED",
+        rawPlate: "reject",
+        normalizedPlate: null,
+        permitType: null,
+        expiryDate: null,
+        zone: null,
+        notes: null,
+        rejectionReason: "invalid",
+        normalizationChanged: false,
+        normalizedBefore: null,
+        normalizedAfter: null,
+      },
+    ];
+
+    const mapped = mapAcceptedRowsToCloudPayload(rows);
+
+    expect(mapped.payload).toEqual([
+      {
+        plate_string: "ABC123",
+        permit_type: "Visitor",
+        expiry_date: "2027-02-01",
+        lot_zone: "Lot B",
+      },
+    ]);
+    expect(mapped.duplicateCount).toBe(1);
+    expect(mapped.skippedCount).toBe(1);
   });
 });

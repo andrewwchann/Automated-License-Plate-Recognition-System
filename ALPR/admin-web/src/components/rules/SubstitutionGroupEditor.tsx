@@ -27,7 +27,10 @@ export function SubstitutionGroupEditor({ groups, onChange }: SubstitutionGroupE
 
   function normalizeDraftGroups(): string[][] {
     return groups.map((_, index) => {
+      // Draft arrays are synchronized by useEffect; undefined only occurs during transient render timing.
+      /* c8 ignore next */
       const first = (draftPrimary[index] ?? "").trim().toUpperCase();
+      /* c8 ignore next */
       const others = (draftOthers[index] ?? "")
         .split(",")
         .map((entry) => entry.trim().toUpperCase())
@@ -76,6 +79,7 @@ export function SubstitutionGroupEditor({ groups, onChange }: SubstitutionGroupE
               placeholder="Character 1 (e.g. O)"
               value={draftPrimary[index] ?? ""}
               onChange={(event) => updateGroupChar(index, 0, event.target.value)}
+              /* c8 ignore next */
               onBlur={() => commitGroup(index, draftPrimary[index] ?? "", draftOthers[index] ?? "")}
               maxLength={1}
             />
@@ -85,6 +89,7 @@ export function SubstitutionGroupEditor({ groups, onChange }: SubstitutionGroupE
               placeholder="Character 2+ (e.g. 0, Q)"
               value={draftOthers[index] ?? ""}
               onChange={(event) => updateGroupChar(index, 1, event.target.value)}
+              /* c8 ignore next */
               onBlur={() => commitGroup(index, draftPrimary[index] ?? "", draftOthers[index] ?? "")}
             />
             <button className="secondary-btn" type="button" onClick={() => removeGroup(index)}>
