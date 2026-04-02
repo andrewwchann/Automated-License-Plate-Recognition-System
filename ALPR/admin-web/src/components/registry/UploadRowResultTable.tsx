@@ -18,7 +18,6 @@ export function UploadRowResultTable({ rows }: UploadRowResultTableProps) {
           <th>Permit</th>
           <th>Expiry</th>
           <th>Zone</th>
-          <th>Notes</th>
           <th>Reason</th>
         </tr>
       </thead>
@@ -33,7 +32,6 @@ export function UploadRowResultTable({ rows }: UploadRowResultTableProps) {
             <td>{row.permitType ?? "-"}</td>
             <td>{row.expiryDate ?? "-"}</td>
             <td>{row.zone ?? "-"}</td>
-            <td>{row.notes ?? "-"}</td>
             <td>{row.rejectionReason ?? "-"}</td>
           </tr>
         ))}

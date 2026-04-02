@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import {
   listEnforcementRecords,
@@ -6,57 +6,29 @@ import {
 } from "../services/apiClient";
 
 export function EnforcementRecordsPage() {
-  const [records, setRecords] = useState<EnforcementRecord[]>([]);
+  const [allRecords, setAllRecords] = useState<EnforcementRecord[]>([]);
   const [search, setSearch] = useState("");
   const [selectedOperator, setSelectedOperator] = useState("");
   const [minConfidence, setMinConfidence] = useState("");
+  const [pageSize, setPageSize] = useState<25 | 50 | 100>(50);
   const [sortBy, setSortBy] = useState<"capturedAt" | "confidence" | "plate" | "operator">("capturedAt");
   const [sortDirection, setSortDirection] = useState<"ASC" | "DESC">("DESC");
   const [expandedRecordId, setExpandedRecordId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [operatorOptions, setOperatorOptions] = useState<string[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
 
   async function loadRecords() {
     setRefreshing(true);
     try {
-      const result = await listEnforcementRecords({ search: search || undefined, pageSize: 200 });
+      const result = await listEnforcementRecords({ pageSize: 5000 });
       if (!result.ok) {
         setError(result.message);
         return;
       }
       setError(null);
-
-      let filtered = [...result.data.items];
-      if (selectedOperator) {
-        filtered = filtered.filter((record) => (record.evidenceMetadata.operatorId ?? "") === selectedOperator);
-      }
-      if (minConfidence) {
-        const threshold = Number(minConfidence);
-        if (!Number.isNaN(threshold)) {
-          filtered = filtered.filter((record) => record.confidence >= threshold);
-        }
-      }
-
-      const direction = sortDirection === "DESC" ? -1 : 1;
-      filtered.sort((a, b) => {
-        if (sortBy === "confidence") {
-          return (a.confidence - b.confidence) * direction;
-        }
-        if (sortBy === "plate") {
-          return a.normalizedPlate.localeCompare(b.normalizedPlate) * direction;
-        }
-        if (sortBy === "operator") {
-          return ((a.evidenceMetadata.operatorId ?? "").localeCompare(b.evidenceMetadata.operatorId ?? "")) * direction;
-        }
-        return (new Date(a.capturedAt).getTime() - new Date(b.capturedAt).getTime()) * direction;
-      });
-
-      setOperatorOptions(
-        [...new Set(result.data.items.map((record) => record.evidenceMetadata.operatorId).filter(Boolean) as string[])].sort(),
-      );
-      setRecords(filtered);
+      setAllRecords(result.data.items);
+      setExpandedRecordId(null);
       setLastUpdatedAt(new Date().toISOString());
     } finally {
       setRefreshing(false);
@@ -67,45 +39,94 @@ export function EnforcementRecordsPage() {
     void loadRecords();
   }, []);
 
+  const operatorOptions = useMemo(
+    () =>
+      [...new Set(allRecords.map((record) => record.evidenceMetadata.operatorId).filter(Boolean) as string[])].sort(),
+    [allRecords],
+  );
+
+  const records = useMemo(() => {
+    const term = search.trim().toUpperCase();
+
+    let filtered = [...allRecords];
+    if (term) {
+      filtered = filtered.filter(
+        (record) =>
+          record.normalizedPlate.toUpperCase().includes(term) || record.id.toUpperCase().includes(term),
+      );
+    }
+    if (selectedOperator) {
+      filtered = filtered.filter((record) => (record.evidenceMetadata.operatorId ?? "") === selectedOperator);
+    }
+    if (minConfidence) {
+      const threshold = Number(minConfidence);
+      if (!Number.isNaN(threshold)) {
+        filtered = filtered.filter((record) => record.confidence >= threshold);
+      }
+    }
+
+    const direction = sortDirection === "DESC" ? -1 : 1;
+    filtered.sort((a, b) => {
+      if (sortBy === "confidence") {
+        return (a.confidence - b.confidence) * direction;
+      }
+      if (sortBy === "plate") {
+        return a.normalizedPlate.localeCompare(b.normalizedPlate) * direction;
+      }
+      if (sortBy === "operator") {
+        return (a.evidenceMetadata.operatorId ?? "").localeCompare(b.evidenceMetadata.operatorId ?? "") * direction;
+      }
+      return (new Date(a.capturedAt).getTime() - new Date(b.capturedAt).getTime()) * direction;
+    });
+
+    return filtered.slice(0, pageSize);
+  }, [allRecords, minConfidence, pageSize, search, selectedOperator, sortBy, sortDirection]);
+
+  function removeFilters() {
+    setSearch("");
+    setSelectedOperator("");
+    setMinConfidence("");
+    setSortBy("capturedAt");
+    setSortDirection("DESC");
+    setPageSize(50);
+    setExpandedRecordId(null);
+  }
+
   return (
     <main className="card panel">
       <h2>Violation Evidence</h2>
       <p style={{ marginTop: "0.45rem" }}>
         View recorded parking violations from newest to oldest.
       </p>
-
-      <div className="filter-row">
-        <label className="field-label" htmlFor="violation-search">
-          Search plate or violation ID
-        </label>
-        <input
-          className="field-input"
-          id="violation-search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-        <button className="secondary-btn" onClick={() => void loadRecords()} type="button">
-          Apply filters
-        </button>
+      <div className="page-actions">
         <button
           className="secondary-btn"
+          id="evidence-refresh"
           onClick={() => void loadRecords()}
           type="button"
           disabled={refreshing}
         >
           {refreshing ? <LoadingSpinner size="sm" label="Refreshing..." /> : "Refresh data"}
         </button>
+        {lastUpdatedAt ? (
+          <span className="status-inline">Last updated {new Date(lastUpdatedAt).toLocaleTimeString()}</span>
+        ) : null}
       </div>
-      {lastUpdatedAt ? (
-        <p className="status-inline" style={{ marginTop: "0.5rem" }}>
-          Last updated {new Date(lastUpdatedAt).toLocaleTimeString()}
-        </p>
-      ) : null}
 
       <section className="filter-layout" aria-label="Violation filters and sorting">
         <div className="filter-card">
           <h3>Filters</h3>
           <div className="filter-grid">
+            <label className="field-label" htmlFor="violation-search">
+              Search plate or violation ID
+            </label>
+            <input
+              className="field-input"
+              id="violation-search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
             <label className="field-label" htmlFor="violation-operator">
               Operator
             </label>
@@ -171,6 +192,24 @@ export function EnforcementRecordsPage() {
               <option value="DESC">Descending</option>
               <option value="ASC">Ascending</option>
             </select>
+
+            <label className="field-label" htmlFor="violation-page-size">
+              Page size
+            </label>
+            <select
+              className="field-input"
+              id="violation-page-size"
+              value={pageSize}
+              onChange={(event) => setPageSize(Number(event.target.value) as 25 | 50 | 100)}
+            >
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+            </select>
+
+            <button className="secondary-btn" id="violation-remove-filters" onClick={removeFilters} type="button">
+              Remove filters
+            </button>
           </div>
         </div>
       </section>
@@ -196,6 +235,11 @@ export function EnforcementRecordsPage() {
             </tr>
           </thead>
           <tbody>
+            {records.length === 0 ? (
+              <tr>
+                <td colSpan={5}>{refreshing ? "Loading..." : "No evidence records match the current filters."}</td>
+              </tr>
+            ) : null}
             {records.map((record) => (
               <Fragment key={record.id}>
                 <tr>
@@ -260,10 +304,10 @@ export function EnforcementRecordsPage() {
                             />
                           </div>
                           <div style={{ flex: "1 1 320px" }}>
-                            <h4>Wide Evidence Image</h4>
+                            <h4>Full Evidence Image</h4>
                             <img
                               src={record.evidenceMetadata.s3EvidenceUri ?? ""}
-                              alt={`Wide evidence for ${record.normalizedPlate}`}
+                              alt={`Full evidence for ${record.normalizedPlate}`}
                               style={{ width: "100%", height: "auto", borderRadius: "10px" }}
                             />
                           </div>

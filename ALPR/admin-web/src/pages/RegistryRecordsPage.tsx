@@ -1,12 +1,11 @@
-import { FormEvent, Fragment, useEffect, useState } from "react";
+import { FormEvent, Fragment, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import {
   addPlatesToRegistry,
   deactivateRegistryPlate,
   getRegistryRecord,
-  listRegistryFilterOptions,
-  listRegistryRecords,
+  listAllRegistryRecords,
   normalizePlateKey,
   updateRegistryPlate,
   type CloudRegistryUpdatePayload,
@@ -24,16 +23,13 @@ export function RegistryRecordsPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [records, setRecords] = useState<RegistryRecord[]>([]);
+  const [allRecords, setAllRecords] = useState<RegistryRecord[]>([]);
   const [plateQuery, setPlateQuery] = useState("");
-  const [notesQuery, setNotesQuery] = useState("");
   const [selectedPermit, setSelectedPermit] = useState("");
   const [selectedZone, setSelectedZone] = useState("");
   const [sortBy, setSortBy] = useState<"expiryDate" | "normalizedPlate">("expiryDate");
   const [sortDirection, setSortDirection] = useState<"ASC" | "DESC">("ASC");
   const [pageSize, setPageSize] = useState<25 | 50 | 100>(50);
-  const [permitOptions, setPermitOptions] = useState<string[]>([]);
-  const [zoneOptions, setZoneOptions] = useState<string[]>([]);
   const [detail, setDetail] = useState<RegistryRecord | null>(null);
   const [detailRowKey, setDetailRowKey] = useState<string | null>(null);
   const [detailLoadingRowKey, setDetailLoadingRowKey] = useState<string | null>(null);
@@ -52,21 +48,13 @@ export function RegistryRecordsPage() {
   async function loadRecords() {
     setRefreshing(true);
     try {
-      const result = await listRegistryRecords({
-        search: plateQuery,
-        notes: notesQuery,
-        permitType: selectedPermit,
-        zone: selectedZone,
-        pageSize,
-        sortBy,
-        sortDirection,
-      });
+      const result = await listAllRegistryRecords();
       if (!result.ok) {
         setError(result.message);
         return;
       }
       setError(null);
-      setRecords(result.data.items);
+      setAllRecords(result.data);
       setLastUpdatedAt(new Date().toISOString());
     } finally {
       setRefreshing(false);
@@ -82,27 +70,44 @@ export function RegistryRecordsPage() {
   }, [location.pathname, location.state, navigate]);
 
   useEffect(() => {
-    void (async () => {
-      const result = await listRegistryFilterOptions();
-      if (!result.ok) {
-        setError(result.message);
-        return;
-      }
-      setPermitOptions(result.data.permitTypes);
-      setZoneOptions(result.data.zones);
-    })();
+    void loadRecords();
   }, []);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      void loadRecords();
-    }, 180);
-    return () => clearTimeout(timer);
-  }, [plateQuery, notesQuery, selectedPermit, selectedZone, pageSize, sortBy, sortDirection]);
+  const permitOptions = useMemo(
+    () => [...new Set(allRecords.map((record) => record.permitType).filter(Boolean) as string[])],
+    [allRecords],
+  );
+  const zoneOptions = useMemo(
+    () => [...new Set(allRecords.map((record) => record.zone).filter(Boolean) as string[])],
+    [allRecords],
+  );
+
+  const records = useMemo(() => {
+    const plateTerm = plateQuery.trim().toUpperCase();
+
+    let filtered = [...allRecords];
+    if (plateTerm) {
+      filtered = filtered.filter((record) => record.normalizedPlate.toUpperCase().includes(plateTerm));
+    }
+    if (selectedPermit) {
+      filtered = filtered.filter((record) => (record.permitType ?? "") === selectedPermit);
+    }
+    if (selectedZone) {
+      filtered = filtered.filter((record) => (record.zone ?? "") === selectedZone);
+    }
+
+    const direction = sortDirection === "DESC" ? -1 : 1;
+    if (sortBy === "normalizedPlate") {
+      filtered.sort((a, b) => a.normalizedPlate.localeCompare(b.normalizedPlate) * direction);
+    } else {
+      filtered.sort((a, b) => (a.expiryDate ?? "").localeCompare(b.expiryDate ?? "") * direction);
+    }
+
+    return filtered.slice(0, pageSize);
+  }, [allRecords, pageSize, plateQuery, selectedPermit, selectedZone, sortBy, sortDirection]);
 
   function removeFilters() {
     setPlateQuery("");
-    setNotesQuery("");
     setSelectedPermit("");
     setSelectedZone("");
     setPageSize(50);
@@ -297,16 +302,6 @@ export function RegistryRecordsPage() {
               onChange={(event) => setPlateQuery(event.target.value)}
             />
 
-            <label className="field-label" htmlFor="registry-notes-search">
-              Notes
-            </label>
-            <input
-              className="field-input"
-              id="registry-notes-search"
-              value={notesQuery}
-              onChange={(event) => setNotesQuery(event.target.value)}
-            />
-
             <label className="field-label" htmlFor="registry-permit-filter">
               Permit
             </label>
@@ -406,7 +401,6 @@ export function RegistryRecordsPage() {
               <th>Permit</th>
               <th>Expiry</th>
               <th>Zone</th>
-              <th>Notes</th>
               <th></th>
             </tr>
           </thead>
@@ -420,7 +414,6 @@ export function RegistryRecordsPage() {
                   <td>{record.permitType ?? "-"}</td>
                   <td>{record.expiryDate ?? "-"}</td>
                   <td>{record.zone ?? "-"}</td>
-                  <td>{record.notes ?? "-"}</td>
                   <td>
                     <button className="secondary-btn table-action-btn" onClick={() => void openDetail(record, rowKey)} type="button">
                       {detailLoadingRowKey === rowKey
@@ -450,7 +443,7 @@ export function RegistryRecordsPage() {
                 </tr>
                 {detailRowKey === rowKey ? (
                   <tr>
-                    <td colSpan={6}>
+                    <td colSpan={5}>
                       <section aria-label={`Details for ${record.normalizedPlate}`}>
                         <h3 style={{ marginBottom: "0.5rem" }}>Record details</h3>
                         <dl className="detail-grid">
@@ -470,10 +463,6 @@ export function RegistryRecordsPage() {
                             <dt>Zone</dt>
                             <dd>{detail.zone ?? "-"}</dd>
                           </div>
-                          <div>
-                            <dt>Notes</dt>
-                            <dd>{detail.notes ?? "-"}</dd>
-                          </div>
                         </dl>
                       </section>
                     </td>
@@ -481,7 +470,7 @@ export function RegistryRecordsPage() {
                 ) : null}
                 {editRowKey === rowKey ? (
                   <tr>
-                    <td colSpan={6}>
+                    <td colSpan={5}>
                       <section aria-label={`Edit ${record.normalizedPlate}`}>
                         <h3 style={{ marginBottom: "0.6rem" }}>Edit plate</h3>
                         <form className="form-grid" onSubmit={handleUpdate}>

@@ -130,7 +130,7 @@ describe("registry upload pages", () => {
       expect(screen.getByRole("heading", { name: /review upload/i })).toBeInTheDocument();
     });
 
-    expect(screen.getByText("night shift")).toBeInTheDocument();
+    expect(screen.getByText("ABC123")).toBeInTheDocument();
     expect(screen.getByText("2030-01-01")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalled();
     expect(screen.queryByLabelText(/update mode/i)).not.toBeInTheDocument();

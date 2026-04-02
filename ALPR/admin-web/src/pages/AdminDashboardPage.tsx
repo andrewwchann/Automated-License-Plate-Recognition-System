@@ -1,24 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  listAuditLogs,
   listEnforcementRecords,
-  listJurisdictions,
   listRegistryRecords,
-  listRegistryVersions,
-  type AuditLogEntry,
   type EnforcementRecord,
-  type JurisdictionOption,
   type RegistryRecord,
-  type RegistryVersionSummary,
 } from "../services/apiClient";
 
 export function AdminDashboardPage() {
   const [registryRecords, setRegistryRecords] = useState<RegistryRecord[]>([]);
   const [enforcementRecords, setEnforcementRecords] = useState<EnforcementRecord[]>([]);
-  const [auditEntries, setAuditEntries] = useState<AuditLogEntry[]>([]);
-  const [versions, setVersions] = useState<RegistryVersionSummary[]>([]);
-  const [jurisdictions, setJurisdictions] = useState<JurisdictionOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,45 +17,30 @@ export function AdminDashboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const [registryResult, enforcementResult, auditResult, versionResult, jurisdictionResult] =
+      const [registryResult, enforcementResult] =
         await Promise.all([
           listRegistryRecords({ pageSize: 5, sortBy: "expiryDate", sortDirection: "ASC" }),
           listEnforcementRecords({ pageSize: 5 }),
-          listAuditLogs({ pageSize: 5, sortDirection: "DESC" }),
-          listRegistryVersions({ pageSize: 5, sortDirection: "DESC" }),
-          listJurisdictions(),
         ]);
 
       if (
         !registryResult.ok ||
-        !enforcementResult.ok ||
-        !auditResult.ok ||
-        !versionResult.ok ||
-        !jurisdictionResult.ok
+        !enforcementResult.ok
       ) {
         setError("Some dashboard sections could not be loaded. You can still use the quick links.");
         setRegistryRecords(registryResult.ok ? registryResult.data.items : []);
         setEnforcementRecords(enforcementResult.ok ? enforcementResult.data.items : []);
-        setAuditEntries(auditResult.ok ? auditResult.data.items : []);
-        setVersions(versionResult.ok ? versionResult.data.items : []);
-        setJurisdictions(jurisdictionResult.ok ? jurisdictionResult.data : []);
         setLoading(false);
         return;
       }
 
       setRegistryRecords(registryResult.data.items);
       setEnforcementRecords(enforcementResult.data.items);
-      setAuditEntries(auditResult.data.items);
-      setVersions(versionResult.data.items);
-      setJurisdictions(jurisdictionResult.data);
       setLoading(false);
     } catch {
       setError("Some dashboard sections could not be loaded. You can still use the quick links.");
       setRegistryRecords([]);
       setEnforcementRecords([]);
-      setAuditEntries([]);
-      setVersions([]);
-      setJurisdictions([]);
       setLoading(false);
     }
   }
@@ -72,14 +48,6 @@ export function AdminDashboardPage() {
   useEffect(() => {
     void loadDashboard();
   }, []);
-
-  const jurisdictionLabelById = Object.fromEntries(
-    jurisdictions.map((jurisdiction) => [
-      jurisdiction.id,
-      `${jurisdiction.code} - ${jurisdiction.name}`,
-    ]),
-  );
-
   return (
     <main className="card panel dashboard-page">
       <h2>Admin Dashboard</h2>
@@ -130,37 +98,6 @@ export function AdminDashboardPage() {
             {enforcementRecords.map((record) => (
               <li key={record.id}>
                 <strong>{record.normalizedPlate}</strong> {record.status} | {record.recordType}
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="dashboard-preview-card">
-          <div className="dashboard-preview-header">
-            <h3>Recent Audit Entries</h3>
-            <Link to="/audit/logs">Open full page</Link>
-          </div>
-          <ul className="dashboard-list">
-            {auditEntries.length === 0 ? <li>{loading ? "Loading..." : "No entries found."}</li> : null}
-            {auditEntries.map((entry) => (
-              <li key={entry.id}>
-                <strong>{entry.actionType}</strong> {entry.summary}
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="dashboard-preview-card">
-          <div className="dashboard-preview-header">
-            <h3>Recent Registry Versions</h3>
-            <Link to="/registry/versions">Open full page</Link>
-          </div>
-          <ul className="dashboard-list">
-            {versions.length === 0 ? <li>{loading ? "Loading..." : "No versions found."}</li> : null}
-            {versions.map((version) => (
-              <li key={version.id}>
-                <strong>{jurisdictionLabelById[version.jurisdictionId] ?? version.jurisdictionId}</strong>{" "}
-                {new Date(version.createdAt).toLocaleString()}
               </li>
             ))}
           </ul>

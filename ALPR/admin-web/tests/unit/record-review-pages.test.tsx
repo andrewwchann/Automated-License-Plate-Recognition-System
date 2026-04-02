@@ -15,24 +15,6 @@ function renderAt(path: string) {
   );
 }
 
-const registryList = {
-  items: [
-    {
-      id: "reg-1",
-      jurisdictionId: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
-      normalizedPlate: "AAA111",
-      permitType: "staff",
-      expiryDate: "2030-01-01",
-      zone: "A1",
-      notes: "night",
-      updatedAt: "2026-03-18T00:00:00Z",
-    },
-  ],
-  page: 1,
-  pageSize: 25,
-  total: 1,
-};
-
 const enforcementList = {
   items: [
     {
@@ -69,26 +51,22 @@ describe("record review pages", () => {
   test("registry list supports filters and detail panel", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
-      if (url.includes("/registry/records/filter-options")) {
+      if (url.includes("/sync?version=0")) {
         return new Response(
-          JSON.stringify({ permitTypes: ["staff", "visitor"], zones: ["A1", "B2"] }),
+          JSON.stringify([
+            {
+              plate_string: "AAA111",
+              permit_type: "staff",
+              expiry_date: "2030-01-01T00:00:00.000Z",
+              lot_zone: "A1",
+              list_version: 1,
+            },
+          ]),
           {
             status: 200,
             headers: { "Content-Type": "application/json" },
           },
         );
-      }
-      if (url.includes("/registry/records/reg-1")) {
-        return new Response(JSON.stringify(registryList.items[0]), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-      if (url.includes("/registry/records?")) {
-        return new Response(JSON.stringify(registryList), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
       }
       if (url.endsWith("/registry") && init?.method === "PUT") {
         return new Response(JSON.stringify({ message: "Plate updated successfully", version: 5 }), {
@@ -122,21 +100,16 @@ describe("record review pages", () => {
 
     await waitFor(() => {
       expect(screen.getByText("2030-01-01")).toBeInTheDocument();
-      expect(screen.getByText("night")).toBeInTheDocument();
     });
 
+    const callsBeforeLocalChanges = fetchMock.mock.calls.length;
     fireEvent.change(screen.getByLabelText(/plate/i), { target: { value: "AAA" } });
     fireEvent.change(screen.getByLabelText(/permit/i), { target: { value: "staff" } });
     fireEvent.change(screen.getByLabelText(/zone/i), { target: { value: "A1" } });
     fireEvent.change(screen.getByLabelText(/page size/i), { target: { value: "100" } });
     fireEvent.change(screen.getByLabelText(/sort by/i), { target: { value: "expiryDate" } });
 
-    await waitFor(() => {
-      const urls = fetchMock.mock.calls.map(([input]) =>
-        typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url,
-      );
-      expect(urls.some((url) => url.includes("pageSize=100"))).toBe(true);
-    });
+    expect(fetchMock.mock.calls.length).toBe(callsBeforeLocalChanges);
 
     const callsBeforeRefresh = fetchMock.mock.calls.length;
     fireEvent.click(screen.getByRole("button", { name: /refresh data/i }));
@@ -239,6 +212,12 @@ describe("record review pages", () => {
     await waitFor(() => {
       expect(screen.getByText(/zzz999/i)).toBeInTheDocument();
     });
+
+    const callsBeforeLocalChanges = fetchMock.mock.calls.length;
+    fireEvent.change(screen.getByLabelText(/search plate or violation id/i), { target: { value: "ZZZ" } });
+    fireEvent.change(screen.getByLabelText(/sort by/i), { target: { value: "plate" } });
+    fireEvent.change(screen.getByLabelText(/direction/i), { target: { value: "ASC" } });
+    expect(fetchMock.mock.calls.length).toBe(callsBeforeLocalChanges);
 
     const callsBeforeRefresh = fetchMock.mock.calls.length;
     fireEvent.click(screen.getByRole("button", { name: /refresh data/i }));
