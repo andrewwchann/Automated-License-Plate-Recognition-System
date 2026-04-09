@@ -1,0 +1,8 @@
+plate_string,permit_type,expiry_date,lot_zone
+NEWSTAFF1,Staff,2027-01-01,Lot A
+VISITOR99,Visitor,2026-05-01,Main Lot
+CKZ3449,Student,2026-12-31,Lot A
+GRABHER,Staff,2027-06-30,Donadeo Lot
+AAA0000,Visitor,2026-05-20,Visitor North
+POSTMAN1,Student,2026-12-31,Lot C
+,Staff,2027-12-31,Lot Z

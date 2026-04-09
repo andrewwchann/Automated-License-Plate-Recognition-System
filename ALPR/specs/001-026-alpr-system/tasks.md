@@ -71,19 +71,19 @@ feedback and redirects.
 
 #### Tests for User Story 1
 
-- [ ] T017 [P] [US1] Add contract tests for `POST /auth/login` in `backend/tests/contract/test_auth_login.py`
-- [ ] T018 [P] [US1] Add backend integration tests for session creation, non-admin denial, and suspicious-threshold audit behavior in `backend/tests/integration/test_auth_login_flow.py`
-- [ ] T019 [P] [US1] Add admin-web unit tests for the login form and password-reset entry point in `admin-web/tests/unit/login-page.test.tsx`
-- [ ] T020 [P] [US1] Add Playwright coverage for admin login, non-admin redirect, and reset-link navigation in `admin-web/tests/e2e/auth-login.spec.ts`
+- [X] T017 [P] [US1] Add contract tests for `POST /auth/login` in `backend/tests/contract/test_auth_login.py`
+- [X] T018 [P] [US1] Add backend integration tests for session creation, non-admin denial, and suspicious-threshold audit behavior in `backend/tests/integration/test_auth_login_flow.py`
+- [X] T019 [P] [US1] Add admin-web unit tests for the login form and password-reset entry point in `admin-web/tests/unit/login-page.test.tsx`
+- [X] T020 [P] [US1] Add Playwright coverage for admin login, non-admin redirect, and reset-link navigation in `admin-web/tests/e2e/auth-login.spec.ts`
 
 #### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Create the `UserAccount` and `AuthSession` models in `backend/src/models/user_account.py` and `backend/src/models/auth_session.py`
-- [ ] T022 [P] [US1] Create auth request and response schemas from the contract in `backend/src/api/schemas/auth.py`
-- [ ] T023 [US1] Implement the external-auth adapter and admin session policy in `backend/src/services/auth_service.py`
-- [ ] T024 [US1] Implement the login route and session cookie handling in `backend/src/api/routes/auth.py`
-- [ ] T025 [US1] Implement the login page, reset-link handling, and non-admin redirect UX in `admin-web/src/pages/LoginPage.tsx` and `admin-web/src/routes/ProtectedRoute.tsx`
-- [ ] T026 [US1] Implement the admin landing page and authenticated shell navigation in `admin-web/src/pages/AdminDashboardPage.tsx` and `admin-web/src/components/AdminShell.tsx`
+- [X] T021 [P] [US1] Create the `UserAccount` and `AuthSession` models in `backend/src/models/user_account.py` and `backend/src/models/auth_session.py`
+- [X] T022 [P] [US1] Create auth request and response schemas from the contract in `backend/src/api/schemas/auth.py`
+- [X] T023 [US1] Implement the external-auth adapter and admin session policy in `backend/src/services/auth_service.py`
+- [X] T024 [US1] Implement the login route and session cookie handling in `backend/src/api/routes/auth.py`
+- [X] T025 [US1] Implement the login page, reset-link handling, and non-admin redirect UX in `admin-web/src/pages/LoginPage.tsx` and `admin-web/src/routes/ProtectedRoute.tsx`
+- [X] T026 [US1] Implement the admin landing page and authenticated shell navigation in `admin-web/src/pages/AdminDashboardPage.tsx` and `admin-web/src/components/AdminShell.tsx`
 
 **Checkpoint**: User Story 1 is independently functional and can serve as the
 MVP entry point.
@@ -101,19 +101,19 @@ behavior.
 
 #### Tests for User Story 2
 
-- [ ] T027 [P] [US2] Add contract tests for registry upload, review, and commit endpoints in `backend/tests/contract/test_registry_upload_contract.py`
-- [ ] T028 [P] [US2] Add backend integration tests for replace, merge, cancel, commit failure, and unknown-status recovery in `backend/tests/integration/test_registry_upload_flow.py`
-- [ ] T029 [P] [US2] Add admin-web unit tests for upload form state, review summary decisions, and unknown-status messaging in `admin-web/tests/unit/registry-upload-page.test.tsx`
-- [ ] T030 [P] [US2] Add Playwright coverage for upload review, commit accepted rows, cancel, and failed upload recovery in `admin-web/tests/e2e/registry-upload.spec.ts`
+- [X] T027 [P] [US2] Add contract tests for registry upload, review, and commit endpoints in `backend/tests/contract/test_registry_upload_contract.py`
+- [X] T028 [P] [US2] Add backend integration tests for replace, merge, cancel, commit failure, and unknown-status recovery in `backend/tests/integration/test_registry_upload_flow.py`
+- [X] T029 [P] [US2] Add admin-web unit tests for upload form state, review summary decisions, and unknown-status messaging in `admin-web/tests/unit/registry-upload-page.test.tsx`
+- [X] T030 [P] [US2] Add Playwright coverage for upload review, commit accepted rows, cancel, and failed upload recovery in `admin-web/tests/e2e/registry-upload.spec.ts`
 
 #### Implementation for User Story 2
 
-- [ ] T031 [P] [US2] Create the `Jurisdiction`, `RegistryUpload`, `RegistryVersion`, `AuthorizedPlateRecord`, and `RegistryUploadRowResult` models in `backend/src/models/jurisdiction.py`, `backend/src/models/registry_upload.py`, `backend/src/models/registry_version.py`, `backend/src/models/authorized_plate_record.py`, and `backend/src/models/registry_upload_row_result.py`
-- [ ] T032 [P] [US2] Create registry upload and commit schemas from the contract in `backend/src/api/schemas/registry_upload.py`
-- [ ] T033 [P] [US2] Implement repository helpers for jurisdiction-scoped registry uploads, row-review persistence, authorized-plate writes, and version activation in `backend/src/repositories/registry_repository.py`
-- [ ] T034 [US2] Implement upload parsing, review-state persistence, canonical normalization, metadata validation, commit, cancel, and version creation in `backend/src/services/registry_upload_service.py`
-- [ ] T035 [US2] Implement registry upload and commit routes in `backend/src/api/routes/registry_uploads.py`
-- [ ] T036 [US2] Implement the registry upload page, review summary page, and commit/cancel actions in `admin-web/src/pages/RegistryUploadPage.tsx` and `admin-web/src/pages/RegistryUploadReviewPage.tsx`
+- [X] T031 [P] [US2] Create the `Jurisdiction`, `RegistryUpload`, `RegistryVersion`, `AuthorizedPlateRecord`, and `RegistryUploadRowResult` models in `backend/src/models/jurisdiction.py`, `backend/src/models/registry_upload.py`, `backend/src/models/registry_version.py`, `backend/src/models/authorized_plate_record.py`, and `backend/src/models/registry_upload_row_result.py`
+- [X] T032 [P] [US2] Create registry upload and commit schemas from the contract in `backend/src/api/schemas/registry_upload.py`
+- [X] T033 [P] [US2] Implement repository helpers for jurisdiction-scoped registry uploads, row-review persistence, authorized-plate writes, and version activation in `backend/src/repositories/registry_repository.py`
+- [X] T034 [US2] Implement upload parsing, review-state persistence, canonical normalization, metadata validation, commit, cancel, and version creation in `backend/src/services/registry_upload_service.py`
+- [X] T035 [US2] Implement registry upload and commit routes in `backend/src/api/routes/registry_uploads.py`
+- [X] T036 [US2] Implement the registry upload page, review summary page, and commit/cancel actions in `admin-web/src/pages/RegistryUploadPage.tsx` and `admin-web/src/pages/RegistryUploadReviewPage.tsx`
 
 **Checkpoint**: Registry upload and update workflows are independently usable,
 including safe recovery from failure or unknown commit state.
@@ -131,18 +131,18 @@ changed accepted rows.
 
 #### Tests for User Story 4
 
-- [ ] T037 [P] [US4] Add backend contract tests for normalization and row-result payload shape in `backend/tests/contract/test_registry_validation_contract.py`
-- [ ] T038 [P] [US4] Add backend integration tests for normalization, invalid metadata rejection, and duplicate resolution in `backend/tests/integration/test_registry_validation_and_normalization.py`
-- [ ] T039 [P] [US4] Add admin-web unit tests for row-result rendering, before-or-after normalization display, and rejection messaging in `admin-web/tests/unit/registry-review-summary.test.tsx`
-- [ ] T040 [P] [US4] Add Playwright coverage for mixed-validity upload review and normalization outcomes in `admin-web/tests/e2e/registry-normalization.spec.ts`
+- [X] T037 [P] [US4] Add backend contract tests for normalization and row-result payload shape in `backend/tests/contract/test_registry_validation_contract.py`
+- [X] T038 [P] [US4] Add backend integration tests for normalization, invalid metadata rejection, and duplicate resolution in `backend/tests/integration/test_registry_validation_and_normalization.py`
+- [X] T039 [P] [US4] Add admin-web unit tests for row-result rendering, before-or-after normalization display, and rejection messaging in `admin-web/tests/unit/registry-review-summary.test.tsx`
+- [X] T040 [P] [US4] Add Playwright coverage for mixed-validity upload review and normalization outcomes in `admin-web/tests/e2e/registry-normalization.spec.ts`
 
 #### Implementation for User Story 4
 
-- [ ] T041 [P] [US4] Extract reusable normalization policy helpers from upload processing into `backend/src/services/plate_normalization_service.py`
-- [ ] T042 [P] [US4] Add explicit alias-mapping and token-vocabulary validation helpers in `backend/src/lib/upload_aliases.py` and `backend/src/lib/format_rule_tokens.py`
-- [ ] T043 [US4] Refine upload processing to use the shared normalization services, enforce before-or-after reporting, and harden invalid-metadata rejection behavior in `backend/src/services/registry_upload_service.py`
-- [ ] T044 [US4] Implement frontend review components for accepted and rejected row results in `admin-web/src/components/registry/UploadRowResultTable.tsx`
-- [ ] T045 [US4] Implement shared admin-web normalization formatting helpers in `admin-web/src/lib/plateFormatting.ts`
+- [X] T041 [P] [US4] Extract reusable normalization policy helpers from upload processing into `backend/src/services/plate_normalization_service.py`
+- [X] T042 [P] [US4] Add explicit alias-mapping and token-vocabulary validation helpers in `backend/src/lib/upload_aliases.py` and `backend/src/lib/format_rule_tokens.py`
+- [X] T043 [US4] Refine upload processing to use the shared normalization services, enforce before-or-after reporting, and harden invalid-metadata rejection behavior in `backend/src/services/registry_upload_service.py`
+- [X] T044 [US4] Implement frontend review components for accepted and rejected row results in `admin-web/src/components/registry/UploadRowResultTable.tsx`
+- [X] T045 [US4] Implement shared admin-web normalization formatting helpers in `admin-web/src/lib/plateFormatting.ts`
 
 **Checkpoint**: Upload validation and normalization can be demonstrated
 independently from the rest of the rule-management stories.
@@ -160,18 +160,18 @@ it applies on next login, and cannot perform invalid or self-role changes.
 
 #### Tests for User Story 7
 
-- [ ] T046 [P] [US7] Add contract tests for user listing and role-change endpoints in `backend/tests/contract/test_user_role_management_contract.py`
-- [ ] T047 [P] [US7] Add backend integration tests for self-change blocking, last-admin protection, and next-login application in `backend/tests/integration/test_user_role_management.py`
-- [ ] T048 [P] [US7] Add admin-web unit tests for the user-management table and role-change confirmation UX in `admin-web/tests/unit/user-management-page.test.tsx`
-- [ ] T049 [P] [US7] Add Playwright coverage for successful and blocked role changes in `admin-web/tests/e2e/user-role-management.spec.ts`
+- [X] T046 [P] [US7] Add contract tests for user listing and role-change endpoints in `backend/tests/contract/test_user_role_management_contract.py`
+- [X] T047 [P] [US7] Add backend integration tests for self-change blocking, last-admin protection, and next-login application in `backend/tests/integration/test_user_role_management.py`
+- [X] T048 [P] [US7] Add admin-web unit tests for the user-management table and role-change confirmation UX in `admin-web/tests/unit/user-management-page.test.tsx`
+- [X] T049 [P] [US7] Add Playwright coverage for successful and blocked role changes in `admin-web/tests/e2e/user-role-management.spec.ts`
 
 #### Implementation for User Story 7
 
-- [ ] T050 [P] [US7] Create user-management schemas and result payloads in `backend/src/api/schemas/users.py`
-- [ ] T051 [P] [US7] Implement user listing and role-change repository logic in `backend/src/repositories/user_repository.py`
-- [ ] T052 [US7] Implement role-change validation and audit behavior in `backend/src/services/user_role_service.py`
-- [ ] T053 [US7] Implement the user listing and role-change routes in `backend/src/api/routes/users.py`
-- [ ] T054 [US7] Implement the user-management page and role-change dialog in `admin-web/src/pages/UserManagementPage.tsx` and `admin-web/src/components/users/RoleChangeDialog.tsx`
+- [X] T050 [P] [US7] Create user-management schemas and result payloads in `backend/src/api/schemas/users.py`
+- [X] T051 [P] [US7] Implement user listing and role-change repository logic in `backend/src/repositories/user_repository.py`
+- [X] T052 [US7] Implement role-change validation and audit behavior in `backend/src/services/user_role_service.py`
+- [X] T053 [US7] Implement the user listing and role-change routes in `backend/src/api/routes/users.py`
+- [X] T054 [US7] Implement the user-management page and role-change dialog in `admin-web/src/pages/UserManagementPage.tsx` and `admin-web/src/components/users/RoleChangeDialog.tsx`
 
 **Checkpoint**: Role management is independently functional and preserves the
 admin security boundary.
@@ -189,18 +189,18 @@ redactions.
 
 #### Tests for User Story 3
 
-- [ ] T055 [P] [US3] Add contract tests for registry and enforcement record list and detail endpoints in `backend/tests/contract/test_record_review_contract.py`
-- [ ] T056 [P] [US3] Add backend integration tests for filtering, pagination, not-found fallback, and detail-view auditing in `backend/tests/integration/test_record_review_flow.py`
-- [ ] T057 [P] [US3] Add admin-web unit tests for list filters, retry states, and record detail panels in `admin-web/tests/unit/record-review-pages.test.tsx`
-- [ ] T058 [P] [US3] Add Playwright coverage for registry and enforcement review flows in `admin-web/tests/e2e/record-review.spec.ts`
+- [X] T055 [P] [US3] Add contract tests for registry and enforcement record list and detail endpoints in `backend/tests/contract/test_record_review_contract.py`
+- [X] T056 [P] [US3] Add backend integration tests for filtering, pagination, not-found fallback, and detail-view auditing in `backend/tests/integration/test_record_review_flow.py`
+- [X] T057 [P] [US3] Add admin-web unit tests for list filters, retry states, and record detail panels in `admin-web/tests/unit/record-review-pages.test.tsx`
+- [X] T058 [P] [US3] Add Playwright coverage for registry and enforcement review flows in `admin-web/tests/e2e/record-review.spec.ts`
 
 #### Implementation for User Story 3
 
-- [ ] T059 [P] [US3] Create the `EnforcementRecord` model and list/detail query schemas in `backend/src/models/enforcement_record.py` and `backend/src/api/schemas/records.py`
-- [ ] T060 [P] [US3] Implement registry and enforcement query repositories with pagination and sorting in `backend/src/repositories/record_repository.py`
-- [ ] T061 [US3] Implement record review and redaction policy services in `backend/src/services/record_review_service.py`
-- [ ] T062 [US3] Implement registry and enforcement record routes in `backend/src/api/routes/records.py`
-- [ ] T063 [US3] Implement registry and enforcement list/detail pages in `admin-web/src/pages/RegistryRecordsPage.tsx`, `admin-web/src/pages/EnforcementRecordsPage.tsx`, and `admin-web/src/components/records/RecordDetailDrawer.tsx`
+- [X] T059 [P] [US3] Create the `EnforcementRecord` model and list/detail query schemas in `backend/src/models/enforcement_record.py` and `backend/src/api/schemas/records.py`
+- [X] T060 [P] [US3] Implement registry and enforcement query repositories with pagination and sorting in `backend/src/repositories/record_repository.py`
+- [X] T061 [US3] Implement record review and redaction policy services in `backend/src/services/record_review_service.py`
+- [X] T062 [US3] Implement registry and enforcement record routes in `backend/src/api/routes/records.py`
+- [X] T063 [US3] Implement registry and enforcement list/detail pages in `admin-web/src/pages/RegistryRecordsPage.tsx`, `admin-web/src/pages/EnforcementRecordsPage.tsx`, and `admin-web/src/components/records/RecordDetailDrawer.tsx`
 
 **Checkpoint**: Registry and enforcement review is independently demonstrable
 without enabling the rule-editing workflows.
@@ -219,18 +219,18 @@ prior active set remains intact.
 
 #### Tests for User Story 5
 
-- [ ] T064 [P] [US5] Add contract tests for jurisdiction constraint get and save endpoints in `backend/tests/contract/test_constraint_rules_contract.py`
-- [ ] T065 [P] [US5] Add backend integration tests for conflict validation, unsupported characters, and pending-sync saves in `backend/tests/integration/test_constraint_rules_flow.py`
-- [ ] T066 [P] [US5] Add admin-web unit tests for constraint form validation and pending-sync status rendering in `admin-web/tests/unit/jurisdiction-constraints-page.test.tsx`
-- [ ] T067 [P] [US5] Add Playwright coverage for editing and blocking invalid constraint changes in `admin-web/tests/e2e/jurisdiction-constraints.spec.ts`
+- [X] T064 [P] [US5] Add contract tests for jurisdiction constraint get and save endpoints in `backend/tests/contract/test_constraint_rules_contract.py`
+- [X] T065 [P] [US5] Add backend integration tests for conflict validation, unsupported characters, and pending-sync saves in `backend/tests/integration/test_constraint_rules_flow.py`
+- [X] T066 [P] [US5] Add admin-web unit tests for constraint form validation and pending-sync status rendering in `admin-web/tests/unit/jurisdiction-constraints-page.test.tsx`
+- [X] T067 [P] [US5] Add Playwright coverage for editing and blocking invalid constraint changes in `admin-web/tests/e2e/jurisdiction-constraints.spec.ts`
 
 #### Implementation for User Story 5
 
-- [ ] T068 [P] [US5] Create the `JurisdictionConstraintSet` model and schemas in `backend/src/models/jurisdiction_constraint_set.py` and `backend/src/api/schemas/constraint_rules.py`
-- [ ] T069 [P] [US5] Implement constraint-set persistence and version lookup in `backend/src/repositories/constraint_repository.py`
-- [ ] T070 [US5] Implement constraint validation, symmetric substitution handling, and pending-sync saves in `backend/src/services/constraint_rule_service.py`
-- [ ] T071 [US5] Implement jurisdiction constraint routes in `backend/src/api/routes/jurisdiction_constraints.py`
-- [ ] T072 [US5] Implement the jurisdiction character constraints page and substitution-group editor in `admin-web/src/pages/JurisdictionConstraintsPage.tsx` and `admin-web/src/components/rules/SubstitutionGroupEditor.tsx`
+- [X] T068 [P] [US5] Create the `JurisdictionConstraintSet` model and schemas in `backend/src/models/jurisdiction_constraint_set.py` and `backend/src/api/schemas/constraint_rules.py`
+- [X] T069 [P] [US5] Implement constraint-set persistence and version lookup in `backend/src/repositories/constraint_repository.py`
+- [X] T070 [US5] Implement constraint validation, symmetric substitution handling, and pending-sync saves in `backend/src/services/constraint_rule_service.py`
+- [X] T071 [US5] Implement jurisdiction constraint routes in `backend/src/api/routes/jurisdiction_constraints.py`
+- [X] T072 [US5] Implement the jurisdiction character constraints page and substitution-group editor in `admin-web/src/pages/JurisdictionConstraintsPage.tsx` and `admin-web/src/components/rules/SubstitutionGroupEditor.tsx`
 
 **Checkpoint**: Character-constraint management is independently testable and
 preserves prior active configuration on failure.
@@ -248,18 +248,18 @@ changing the active rules.
 
 #### Tests for User Story 6
 
-- [ ] T073 [P] [US6] Add contract tests for jurisdiction format-rule get and save endpoints in `backend/tests/contract/test_format_rules_contract.py`
-- [ ] T074 [P] [US6] Add backend integration tests for token-pattern validation, normalized-form checks, and conflict blocking in `backend/tests/integration/test_format_rules_flow.py`
-- [ ] T075 [P] [US6] Add admin-web unit tests for format-rule editing and validation feedback in `admin-web/tests/unit/jurisdiction-format-rules-page.test.tsx`
-- [ ] T076 [P] [US6] Add Playwright coverage for saving valid rules and rejecting conflicting rule edits in `admin-web/tests/e2e/jurisdiction-format-rules.spec.ts`
+- [X] T073 [P] [US6] Add contract tests for jurisdiction format-rule get and save endpoints in `backend/tests/contract/test_format_rules_contract.py`
+- [X] T074 [P] [US6] Add backend integration tests for token-pattern validation, normalized-form checks, and conflict blocking in `backend/tests/integration/test_format_rules_flow.py`
+- [X] T075 [P] [US6] Add admin-web unit tests for format-rule editing and validation feedback in `admin-web/tests/unit/jurisdiction-format-rules-page.test.tsx`
+- [X] T076 [P] [US6] Add Playwright coverage for saving valid rules and rejecting conflicting rule edits in `admin-web/tests/e2e/jurisdiction-format-rules.spec.ts`
 
 #### Implementation for User Story 6
 
-- [ ] T077 [P] [US6] Create the `JurisdictionFormatRuleSet` model and schemas in `backend/src/models/jurisdiction_format_rule_set.py` and `backend/src/api/schemas/format_rules.py`
-- [ ] T078 [P] [US6] Implement format-rule persistence and active-version lookup in `backend/src/repositories/format_rule_repository.py`
-- [ ] T079 [US6] Implement structured token parsing, normalized-form validation, and conflict enforcement in `backend/src/services/format_rule_service.py`
-- [ ] T080 [US6] Implement jurisdiction format-rule routes in `backend/src/api/routes/jurisdiction_format_rules.py`
-- [ ] T081 [US6] Implement the jurisdiction format rules page and token-pattern editor in `admin-web/src/pages/JurisdictionFormatRulesPage.tsx` and `admin-web/src/components/rules/FormatPatternEditor.tsx`
+- [X] T077 [P] [US6] Create the `JurisdictionFormatRuleSet` model and schemas in `backend/src/models/jurisdiction_format_rule_set.py` and `backend/src/api/schemas/format_rules.py`
+- [X] T078 [P] [US6] Implement format-rule persistence and active-version lookup in `backend/src/repositories/format_rule_repository.py`
+- [X] T079 [US6] Implement structured token parsing, normalized-form validation, and conflict enforcement in `backend/src/services/format_rule_service.py`
+- [X] T080 [US6] Implement jurisdiction format-rule routes in `backend/src/api/routes/jurisdiction_format_rules.py`
+- [X] T081 [US6] Implement the jurisdiction format rules page and token-pattern editor in `admin-web/src/pages/JurisdictionFormatRulesPage.tsx` and `admin-web/src/components/rules/FormatPatternEditor.tsx`
 
 **Checkpoint**: Format and length rule management is independently functional
 and consistent with the validated normalization policy.
@@ -278,18 +278,18 @@ redactions, and failed queries safely.
 
 #### Tests for User Story 8
 
-- [ ] T082 [P] [US8] Add contract tests for audit-log and registry-version list and detail endpoints in `backend/tests/contract/test_audit_history_contract.py`
-- [ ] T083 [P] [US8] Add backend integration tests for history filtering, detail-view auditing, redaction, and retry behavior in `backend/tests/integration/test_audit_history_flow.py`
-- [ ] T084 [P] [US8] Add admin-web unit tests for audit and version history filters, detail summaries, and invalid-filter behavior in `admin-web/tests/unit/audit-history-pages.test.tsx`
-- [ ] T085 [P] [US8] Add Playwright coverage for audit-log and version-history review in `admin-web/tests/e2e/audit-history.spec.ts`
+- [X] T082 [P] [US8] Add contract tests for audit-log and registry-version list and detail endpoints in `backend/tests/contract/test_audit_history_contract.py`
+- [X] T083 [P] [US8] Add backend integration tests for history filtering, detail-view auditing, redaction, and retry behavior in `backend/tests/integration/test_audit_history_flow.py`
+- [X] T084 [P] [US8] Add admin-web unit tests for audit and version history filters, detail summaries, and invalid-filter behavior in `admin-web/tests/unit/audit-history-pages.test.tsx`
+- [X] T085 [P] [US8] Add Playwright coverage for audit-log and version-history review in `admin-web/tests/e2e/audit-history.spec.ts`
 
 #### Implementation for User Story 8
 
-- [ ] T086 [P] [US8] Create the `AuditLogEntry` schemas and registry-version detail schemas in `backend/src/api/schemas/audit_history.py`
-- [ ] T087 [P] [US8] Implement audit-log and version-history query repositories in `backend/src/repositories/audit_repository.py`
-- [ ] T088 [US8] Implement history filtering, detail redaction, and view-access auditing in `backend/src/services/audit_history_service.py`
-- [ ] T089 [US8] Implement audit-log and registry-version routes in `backend/src/api/routes/audit_history.py`
-- [ ] T090 [US8] Implement the audit-log page, registry-version page, and detail drawers in `admin-web/src/pages/AuditLogPage.tsx`, `admin-web/src/pages/RegistryVersionHistoryPage.tsx`, and `admin-web/src/components/audit/HistoryDetailDrawer.tsx`
+- [X] T086 [P] [US8] Create the `AuditLogEntry` schemas and registry-version detail schemas in `backend/src/api/schemas/audit_history.py`
+- [X] T087 [P] [US8] Implement audit-log and version-history query repositories in `backend/src/repositories/audit_repository.py`
+- [X] T088 [US8] Implement history filtering, detail redaction, and view-access auditing in `backend/src/services/audit_history_service.py`
+- [X] T089 [US8] Implement audit-log and registry-version routes in `backend/src/api/routes/audit_history.py`
+- [X] T090 [US8] Implement the audit-log page, registry-version page, and detail drawers in `admin-web/src/pages/AuditLogPage.tsx`, `admin-web/src/pages/RegistryVersionHistoryPage.tsx`, and `admin-web/src/components/audit/HistoryDetailDrawer.tsx`
 
 **Checkpoint**: Audit and version review is independently usable and traceable.
 
@@ -306,18 +306,18 @@ failed, and redacted export cases handled safely.
 
 #### Tests for User Story 9
 
-- [ ] T091 [P] [US9] Add contract tests for export creation, status, listing, and download endpoints in `backend/tests/contract/test_exports_contract.py`
-- [ ] T092 [P] [US9] Add backend integration tests for empty exports, queued jobs, redacted columns, expiry, and secure download behavior in `backend/tests/integration/test_export_flow.py`
-- [ ] T093 [P] [US9] Add admin-web unit tests for export request controls, queued status, and retry messaging in `admin-web/tests/unit/export-page.test.tsx`
-- [ ] T094 [P] [US9] Add Playwright coverage for export request, queued processing, ready download, and empty-result warning in `admin-web/tests/e2e/export-workflow.spec.ts`
+- [X] T091 [P] [US9] Add contract tests for export creation, status, listing, and download endpoints in `backend/tests/contract/test_exports_contract.py`
+- [X] T092 [P] [US9] Add backend integration tests for empty exports, queued jobs, redacted columns, expiry, and secure download behavior in `backend/tests/integration/test_export_flow.py`
+- [X] T093 [P] [US9] Add admin-web unit tests for export request controls, queued status, and retry messaging in `admin-web/tests/unit/export-page.test.tsx`
+- [X] T094 [P] [US9] Add Playwright coverage for export request, queued processing, ready download, and empty-result warning in `admin-web/tests/e2e/export-workflow.spec.ts`
 
 #### Implementation for User Story 9
 
-- [ ] T095 [P] [US9] Create the `ExportJob` model and export schemas in `backend/src/models/export_job.py` and `backend/src/api/schemas/exports.py`
-- [ ] T096 [P] [US9] Implement export-job persistence and retention queries in `backend/src/repositories/export_repository.py`
-- [ ] T097 [US9] Implement export generation, queue orchestration, redaction, and signed-download handling in `backend/src/services/export_service.py`
-- [ ] T098 [US9] Implement export routes in `backend/src/api/routes/exports.py`
-- [ ] T099 [US9] Implement the export request page, export status list, and secure-download UI in `admin-web/src/pages/ExportsPage.tsx` and `admin-web/src/components/exports/ExportStatusTable.tsx`
+- [X] T095 [P] [US9] Create the `ExportJob` model and export schemas in `backend/src/models/export_job.py` and `backend/src/api/schemas/exports.py`
+- [X] T096 [P] [US9] Implement export-job persistence and retention queries in `backend/src/repositories/export_repository.py`
+- [X] T097 [US9] Implement export generation, queue orchestration, redaction, and signed-download handling in `backend/src/services/export_service.py`
+- [X] T098 [US9] Implement export routes in `backend/src/api/routes/exports.py`
+- [X] T099 [US9] Implement the export request page, export status list, and secure-download UI in `admin-web/src/pages/ExportsPage.tsx` and `admin-web/src/components/exports/ExportStatusTable.tsx`
 
 **Checkpoint**: Export workflows are independently functional on top of the
 already-available review and audit data.

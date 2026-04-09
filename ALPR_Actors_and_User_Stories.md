@@ -31,7 +31,7 @@
 
 ## B. Mobile App — Enforcement Scanning & Recognition (Operator)
 
-**US10:** As an **operator**, I want to use a mobile app available on either Android or iOS, so that the system is compatible with the most common smartphone platforms.
+**US10:** As an **operator**, I want to use a mobile app available on either Android, so that the system is compatible with the most common smartphone platforms.
 
 **US11:** As an **operator**, I want to start a scanning session with a single tap, so that enforcement is quick and simple.
 

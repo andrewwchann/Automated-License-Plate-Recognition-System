@@ -1,0 +1,37 @@
+[
+  {
+    "plate_string": "CKZ3449",
+    "permit_type": "Student",
+    "expiry_date": "2026-12-31T23:59:59.000Z",
+    "lot_zone": "Lot A",
+    "list_version": 1
+  },
+  {
+    "plate_string": "GRABHER",
+    "permit_type": "Staff",
+    "expiry_date": "2027-06-30T08:00:00.000Z",
+    "lot_zone": "Donadeo Lot",
+    "list_version": 1
+  },
+  {
+    "plate_string": "AAA0000",
+    "permit_type": "Visitor",
+    "expiry_date": "2026-05-20T12:00:00.000Z",
+    "lot_zone": "Visitor North",
+    "list_version": 1
+  },
+  {
+    "plate_string": "987CBA",
+    "permit_type": "Student",
+    "expiry_date": "2026-09-15T17:00:00.000Z",
+    "lot_zone": "Lot A",
+    "list_version": 1
+  },
+  {
+    "plate_string": "POSTMAN1",
+    "permit_type": "Student",
+    "expiry_date": "2026-12-31T00:00:00.000Z",
+    "lot_zone": "Lot C",
+    "list_version": 2
+  }
+]
