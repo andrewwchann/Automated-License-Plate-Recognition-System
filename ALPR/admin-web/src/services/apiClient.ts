@@ -253,7 +253,7 @@ export interface ExportJob {
 }
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
-/* c8 ignore start -- branch depends on build-time DEV flag in the test runner */
+/* c8 ignore start -- compile-time DEV branch cannot be toggled within a single test build */
 const defaultCloudApiBaseUrl = import.meta.env.DEV
   ? "/alpr-cloud-api"
   : "https://lrxxawq4kk.execute-api.us-east-1.amazonaws.com";
@@ -729,7 +729,6 @@ export async function getRegistryRecord(
       return { ok: false, status: result.status, message: result.message };
     }
     // `id` and `normalizedPlate` are identical for current cloud-backed records.
-    /* c8 ignore next */
     const requestedKey = normalizePlateKey(recordId);
     const record = result.data.find(
       (item) =>

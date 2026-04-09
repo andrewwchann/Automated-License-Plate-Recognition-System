@@ -16,7 +16,6 @@ export default defineConfig({
         "tests/**",
         "dist/**",
         "node_modules/**",
-        "src/pages/**",
       ],
     },
   },

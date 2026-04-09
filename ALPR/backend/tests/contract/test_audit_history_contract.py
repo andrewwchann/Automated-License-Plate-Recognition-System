@@ -20,7 +20,7 @@ def _seed_registry_version(client: TestClient) -> str:
         files={
             "file": (
                 "registry.csv",
-                BytesIO(b"plate,permit_type,expiry,zone,notes\\nABC123,staff,2030-01-01,Z1,night\\n"),
+                BytesIO(b"plate,permit_type,expiry,zone,notes\nABC123,staff,2030-01-01,Z1,night\n"),
                 "text/csv",
             )
         },

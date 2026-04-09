@@ -597,4 +597,43 @@ describe("apiClient", () => {
     const zoneSorted = await api.listRegistryRecords({ zone: "Lot A" });
     expect(zoneSorted.ok).toBe(true);
   });
+
+  it("covers listAllRegistryRecords pagination fallback early-break branch", async () => {
+    fetchMock
+      .mockResolvedValueOnce(makeResponse(500, {}))
+      .mockResolvedValueOnce(
+        makeResponse(200, {
+          items: [
+            {
+              id: "A1",
+              jurisdictionId: "j1",
+              normalizedPlate: "AAA111",
+              permitType: "Staff",
+              expiryDate: "2027-01-01",
+              zone: "Lot A",
+              notes: null,
+              updatedAt: "2026-01-01T00:00:00.000Z",
+            },
+          ],
+          page: 1,
+          pageSize: 500,
+          total: 2,
+        }),
+      )
+      .mockResolvedValueOnce(
+        makeResponse(200, {
+          items: [],
+          page: 2,
+          pageSize: 500,
+          total: 2,
+        }),
+      );
+
+    const result = await api.listAllRegistryRecords();
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data).toHaveLength(1);
+      expect(result.data[0]?.normalizedPlate).toBe("AAA111");
+    }
+  });
 });

@@ -127,4 +127,118 @@ describe("jurisdiction constraints page", () => {
       expect(screen.getByText(/sync status:/i)).toHaveTextContent(/PENDING_SYNC/);
     });
   });
+
+  test("shows list and load failures for constraints page", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ detail: "boom" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    renderAt("/jurisdictions/constraints");
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/unable to load jurisdictions/i);
+    });
+  });
+
+  test("shows non-404 get and save failures for selected jurisdiction", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            items: [
+              {
+                id: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
+                code: "NORTH",
+                name: "North Campus Parking Authority",
+                status: "ACTIVE",
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ detail: "load failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ detail: "save failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    renderAt("/jurisdictions/constraints");
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/load failed/i);
+    });
+
+    fireEvent.change(screen.getByLabelText(/allowed characters/i), { target: { value: "A, B" } });
+    fireEvent.click(screen.getByRole("button", { name: /save constraints/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/save failed/i);
+    });
+  });
+
+  test("shows empty active-jurisdiction state and 404 info branch", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            items: [
+              {
+                id: "inactive-1",
+                code: "OLD",
+                name: "Old Authority",
+                status: "INACTIVE",
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+
+    renderAt("/jurisdictions/constraints");
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /jurisdiction character constraints/i })).toBeInTheDocument();
+    });
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    vi.restoreAllMocks();
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            items: [
+              {
+                id: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
+                code: "NORTH",
+                name: "North Campus Parking Authority",
+                status: "ACTIVE",
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ detail: "missing" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    renderAt("/jurisdictions/constraints");
+    await waitFor(() => {
+      expect(screen.getByText(/no constraints configured yet/i)).toBeInTheDocument();
+    });
+  });
 });

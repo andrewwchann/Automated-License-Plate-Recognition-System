@@ -120,11 +120,33 @@ describe("misc components, utils, and routes", () => {
     onChange.mockClear();
     firstEditor.unmount();
 
-    render(<SubstitutionGroupEditor groups={[[]]} onChange={onChange} />);
+    const fallbackEditor = render(<SubstitutionGroupEditor groups={[[]]} onChange={onChange} />);
     fireEvent.blur(screen.getByLabelText("Group 1 character 1"));
     fireEvent.blur(screen.getByLabelText("Group 1 character 2 or more"));
     fireEvent.click(screen.getByRole("button", { name: /add substitution group/i }));
     expect(onChange).toHaveBeenCalled();
+    fallbackEditor.unmount();
+
+    onChange.mockClear();
+    const secondEditor = render(<SubstitutionGroupEditor groups={[["O", "0"]]} onChange={onChange} />);
+    fireEvent.click(secondEditor.getByRole("button", { name: /add substitution group/i }));
+    expect(onChange).toHaveBeenCalledWith([["O", "0"], []]);
+
+    onChange.mockClear();
+    secondEditor.rerender(<SubstitutionGroupEditor groups={[["O", "0"], ["B"]]} onChange={onChange} />);
+    fireEvent.blur(screen.getByLabelText("Group 2 character 1"));
+    fireEvent.blur(screen.getByLabelText("Group 2 character 2 or more"));
+    expect(onChange).toHaveBeenCalled();
+    secondEditor.unmount();
+
+    onChange.mockClear();
+    const transientEditor = render(<SubstitutionGroupEditor groups={[["A"]]} onChange={onChange} />);
+    transientEditor.rerender(<SubstitutionGroupEditor groups={[["A"], ["B"]]} onChange={onChange} />);
+    fireEvent.blur(screen.getByLabelText("Group 2 character 1"));
+    fireEvent.blur(screen.getByLabelText("Group 2 character 2 or more"));
+    fireEvent.click(screen.getByRole("button", { name: /add substitution group/i }));
+    expect(onChange).toHaveBeenCalled();
+    transientEditor.unmount();
   });
 
   it("covers history drawer and export status table branches", () => {

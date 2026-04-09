@@ -170,4 +170,114 @@ describe("jurisdiction format rules page", () => {
       expect(screen.getByText(/sync status:/i)).toHaveTextContent(/PENDING_SYNC/);
     });
   });
+
+  test("shows jurisdiction list failure", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(JSON.stringify({ detail: "boom" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    renderAt("/jurisdictions/format-rules");
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/unable to load jurisdictions/i);
+    });
+  });
+
+  test("shows non-404 load error and save validation failure", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = resolveUrl(input);
+      if (url.pathname === "/jurisdictions") {
+        return new Response(
+          JSON.stringify({
+            items: [
+              {
+                id: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
+                code: "NORTH",
+                name: "North Campus Parking Authority",
+                status: "ACTIVE",
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
+      if (url.pathname.includes("/format-rules")) {
+        return new Response(JSON.stringify({ detail: "load failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return new Response(JSON.stringify({ detail: "not found" }), {
+        status: 404,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+
+    renderAt("/jurisdictions/format-rules");
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /jurisdiction format rules/i })).toBeInTheDocument();
+    });
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/load failed/i);
+    });
+
+    fireEvent.change(screen.getByLabelText(/minimum length/i), { target: { value: "" } });
+    fireEvent.change(screen.getByLabelText(/minimum length/i), { target: { value: "1.5" } });
+    fireEvent.change(screen.getByLabelText(/maximum length/i), { target: { value: "2" } });
+    fireEvent.click(screen.getByRole("button", { name: /save format rules/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/minimum and maximum length are required/i);
+    });
+  });
+
+  test("shows 404 info message and save-api failure branch", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = resolveUrl(input);
+      if (url.pathname === "/jurisdictions") {
+        return new Response(
+          JSON.stringify({
+            items: [
+              {
+                id: "1ecde7a2-7f95-42e3-9cdb-0f590ffea28a",
+                code: "NORTH",
+                name: "North Campus Parking Authority",
+                status: "ACTIVE",
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
+      if (url.pathname.includes("/format-rules") && (init?.method === "PUT" || init?.method === "put")) {
+        return new Response(JSON.stringify({ detail: "save failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (url.pathname.includes("/format-rules")) {
+        return new Response(JSON.stringify({ detail: "missing" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return new Response(JSON.stringify({ detail: "not found" }), { status: 404 });
+    });
+
+    renderAt("/jurisdictions/format-rules");
+    await waitFor(() => {
+      expect(screen.getByText(/no format rules configured yet/i)).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText(/minimum length/i), { target: { value: "6" } });
+    fireEvent.change(screen.getByLabelText(/maximum length/i), { target: { value: "7" } });
+    fireEvent.click(screen.getByRole("button", { name: /save format rules/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/save failed/i);
+    });
+  });
 });

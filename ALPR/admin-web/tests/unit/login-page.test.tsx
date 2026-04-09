@@ -67,4 +67,54 @@ describe("login page", () => {
       expect(screen.getByRole("heading", { name: /admin dashboard/i })).toBeInTheDocument();
     });
   });
+
+  test("redirects to access-denied path for non-admin login", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          user: {
+            id: "f82423f2-e5c2-4318-a7d3-d7f6561ea9c0",
+            email: "operator@alpr.local",
+            displayName: "Operator User",
+            status: "ACTIVE",
+            mfaEnabled: false,
+          },
+          role: "OPERATOR",
+          sessionStatus: "DENIED_NON_ADMIN",
+          redirectTo: "/not-authorized",
+        }),
+        {
+          status: 403,
+          headers: { "Content-Type": "application/json" },
+        },
+      ),
+    );
+
+    renderAt("/login");
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "operator@alpr.local" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "Operator123!" } });
+    fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /access denied/i })).toBeInTheDocument();
+    });
+  });
+
+  test("shows error for invalid credentials", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ detail: "invalid" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    renderAt("/login");
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "bad@alpr.local" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "wrong" } });
+    fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/invalid credentials/i);
+    });
+  });
 });

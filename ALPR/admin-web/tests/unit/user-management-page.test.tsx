@@ -151,4 +151,155 @@ describe("user management page", () => {
     expect(screen.getByText(/cannot change your own role/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /save role/i })).toBeDisabled();
   });
+
+  test("shows missing session context and role update backend errors", async () => {
+    localStorage.setItem(
+      "alpr_admin_auth",
+      JSON.stringify({
+        role: "ADMIN",
+        sessionStatus: "ACTIVE",
+        redirectTo: "/admin",
+        user: {},
+      }),
+    );
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = new URL(
+        typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url,
+        "http://localhost",
+      );
+      if (url.pathname === "/users" && (!init?.method || init.method === "GET")) {
+        return new Response(
+          JSON.stringify({
+            users: [
+              {
+                id: "u-1",
+                email: "admin@alpr.local",
+                displayName: "Admin",
+                role: "ADMIN",
+                status: "ACTIVE",
+              },
+              {
+                id: "u-2",
+                email: "op@alpr.local",
+                displayName: "Operator",
+                role: "OPERATOR",
+                status: "ACTIVE",
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
+      if (url.pathname === "/users/u-2/role" && init?.method === "PATCH") {
+        return new Response(JSON.stringify({ detail: "role change failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (url.pathname === "/users" && init?.method === "POST") {
+        return new Response(JSON.stringify({ detail: "create failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return new Response(JSON.stringify({ detail: "Not found" }), { status: 404 });
+    });
+
+    renderAt("/users");
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /user management/i })).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "new@alpr.local" } });
+    fireEvent.change(screen.getByLabelText(/display name/i), { target: { value: "New User" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "NewUser123!" } });
+    fireEvent.click(screen.getByRole("button", { name: /add user/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/missing admin session context/i);
+    });
+  });
+
+  test("shows role change api failure and create-user api failure", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = new URL(
+        typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url,
+        "http://localhost",
+      );
+      if (url.pathname === "/users" && (!init?.method || init.method === "GET")) {
+        return new Response(
+          JSON.stringify({
+            users: [
+              {
+                id: "f5a7c162-b2eb-4874-b982-5f8f6f53cf6a",
+                email: "admin@alpr.local",
+                displayName: "Admin User",
+                role: "ADMIN",
+                status: "ACTIVE",
+              },
+              {
+                id: "u-2",
+                email: "operator@alpr.local",
+                displayName: "Operator User",
+                role: "OPERATOR",
+                status: "ACTIVE",
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
+      if (url.pathname === "/users/u-2/role" && init?.method === "PATCH") {
+        return new Response(JSON.stringify({ detail: "role change failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (url.pathname === "/users" && init?.method === "POST") {
+        return new Response(JSON.stringify({ detail: "create failed" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return new Response(JSON.stringify({ detail: "Not found" }), { status: 404 });
+    });
+
+    renderAt("/users");
+    await waitFor(() => {
+      expect(screen.getAllByRole("button", { name: /change role/i }).length).toBeGreaterThan(1);
+    });
+
+    fireEvent.click(screen.getAllByRole("button", { name: /change role/i })[1]);
+    fireEvent.change(screen.getByLabelText(/new role/i), { target: { value: "ADMIN" } });
+    fireEvent.click(screen.getByRole("button", { name: /save role/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/role change failed/i);
+    });
+
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "new.user@alpr.local" } });
+    fireEvent.change(screen.getByLabelText(/display name/i), { target: { value: "New User" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "NewUser123!" } });
+    fireEvent.click(screen.getByRole("button", { name: /add user/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/create failed/i);
+    });
+  });
+
+  test("shows list-user load failure", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(JSON.stringify({ detail: "users unavailable" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    renderAt("/users");
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/users unavailable/i);
+    });
+  });
 });
