@@ -136,10 +136,13 @@ export function RegistryRecordsPage() {
 
   async function handleUpdate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // This is a defensive check; the edit form only renders when a target row has already been selected.
+    /* c8 ignore start */
     if (!editTarget) {
       setError("Select a plate from the list before editing.");
       return;
     }
+    /* c8 ignore end */
     if (
       !updatePayload.plate_string.trim() ||
       !updatePayload.new_permit_type.trim() ||

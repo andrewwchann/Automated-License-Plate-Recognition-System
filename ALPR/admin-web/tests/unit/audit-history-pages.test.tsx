@@ -431,6 +431,19 @@ describe("audit history pages", () => {
     await waitFor(() => {
       expect(screen.queryByText(/audit entry details/i)).toBeNull();
     });
+
+    fireEvent.change(screen.getByLabelText(/action type/i), { target: { value: "USER_CREATED" } });
+    fireEvent.change(screen.getByLabelText(/actor user id/i), { target: { value: "u-1" } });
+    fireEvent.change(screen.getByLabelText(/from date/i), { target: { value: "2026-03-01" } });
+    fireEvent.change(screen.getByLabelText(/to date/i), { target: { value: "2026-03-31" } });
+    fireEvent.click(screen.getByRole("button", { name: /remove filters/i }));
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/action type/i)).toHaveValue("");
+      expect(screen.getByLabelText(/actor user id/i)).toHaveValue("");
+      expect(screen.getByLabelText(/from date/i)).toHaveValue("");
+      expect(screen.getByLabelText(/to date/i)).toHaveValue("");
+    });
   });
 
   test("registry version page handles jurisdiction preload failure and detail fetch failure", async () => {

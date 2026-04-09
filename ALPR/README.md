@@ -23,3 +23,33 @@ This workspace now includes starter foundations for admin feature implementation
 - `npm run dev`
 - `npm test`
 - `npm run test:e2e`
+
+## Run Locally (Full Site)
+
+Use two terminals.
+
+1. Terminal 1: start backend
+   - `cd backend`
+   - `python3.11 -m venv .venv && source .venv/bin/activate`
+   - `pip install -e .[dev]`
+   - `uvicorn app:app --reload --app-dir src`
+
+2. Terminal 2: start admin web
+   - `cd admin-web`
+   - `npm install`
+   - `npm run dev`
+
+3. Open the Vite URL shown in terminal output (typically `http://localhost:5173`).
+
+## Test Commands
+
+### Backend tests
+- `cd backend && pytest`
+
+### Frontend unit tests
+- `cd admin-web && npm test`
+
+### Frontend branch coverage
+- `cd admin-web && npm test -- --coverage --reporter=dot`
+
+Coverage output includes a summary table with `Branch` percentages and a detailed report in `admin-web/coverage/`.

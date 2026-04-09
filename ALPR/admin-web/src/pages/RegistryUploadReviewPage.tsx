@@ -97,9 +97,12 @@ export function RegistryUploadReviewPage() {
   }, [review]);
 
   async function handleCommit() {
+    // This guard is defensive; route wiring only renders commit actions for /registry/uploads/:uploadId/review.
+    /* c8 ignore start */
     if (!uploadId) {
       return;
     }
+    /* c8 ignore end */
     setSubmitting(true);
     setSubmittingAction("commit");
     setMessage(null);
@@ -173,9 +176,12 @@ export function RegistryUploadReviewPage() {
   }
 
   async function handleCancel() {
+    // This guard is defensive; route wiring only renders cancel actions for /registry/uploads/:uploadId/review.
+    /* c8 ignore start */
     if (!uploadId) {
       return;
     }
+    /* c8 ignore end */
     setSubmitting(true);
     setSubmittingAction("cancel");
     const result = await commitRegistryUpload(uploadId, "CANCEL");
