@@ -6,6 +6,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from lib.security_policy import get_security_policy
+
 _DB_PATH = Path(
     os.environ.get(
         "ALPR_DB_FILE",
@@ -17,14 +19,26 @@ _DB_PATH = Path(
 @contextmanager
 def get_connection() -> Iterator[sqlite3.Connection]:
     _DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    _ensure_db_permissions()
     connection = sqlite3.connect(_DB_PATH)
     try:
+        _ensure_db_permissions()
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
+        connection.execute("PRAGMA secure_delete = ON")
+        connection.execute("PRAGMA temp_store = MEMORY")
         ensure_schema(connection)
         yield connection
     finally:
         connection.close()
+
+
+def _ensure_db_permissions() -> None:
+    if _DB_PATH.exists():
+        desired_mode = get_security_policy().db_file_mode
+        current_mode = _DB_PATH.stat().st_mode & 0o777
+        if current_mode != desired_mode:
+            _DB_PATH.chmod(desired_mode)
 
 
 def ensure_schema(connection: sqlite3.Connection) -> None:

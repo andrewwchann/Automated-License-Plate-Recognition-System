@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
+from lib.security_policy import is_sensitive_metadata_key
 from models.export_job import ExportDatasetLayout, ExportFormat, ExportJob, ExportStatus, ExportType
 from repositories.sqlite_store import get_connection
 
@@ -33,7 +35,7 @@ class ExportRepository:
                     job.requested_by,
                     job.export_type.value,
                     job.export_format.value,
-                    json.dumps(job.filters_snapshot),
+                    json.dumps(self._sanitize_filters(job.filters_snapshot)),
                     job.status.value,
                     job.dataset_layout.value,
                     job.result_file_path,
@@ -69,7 +71,7 @@ class ExportRepository:
                     job.requested_by,
                     job.export_type.value,
                     job.export_format.value,
-                    json.dumps(job.filters_snapshot),
+                    json.dumps(self._sanitize_filters(job.filters_snapshot)),
                     job.status.value,
                     job.dataset_layout.value,
                     job.result_file_path,
@@ -105,6 +107,42 @@ class ExportRepository:
                 ).fetchall()
         return [self._from_row(row) for row in rows]
 
+    def purge_older_than_days(self, *, days: int, now: datetime | None = None) -> int:
+        current_time = now or datetime.now(UTC)
+        cutoff = current_time - timedelta(days=days)
+
+        with get_connection() as connection:
+            rows = connection.execute(
+                """
+                SELECT id, result_file_path
+                FROM export_jobs
+                WHERE
+                    created_at < ?
+                    OR (expires_at IS NOT NULL AND expires_at < ?)
+                """,
+                (cutoff.isoformat(), cutoff.isoformat()),
+            ).fetchall()
+            cursor = connection.execute(
+                """
+                DELETE FROM export_jobs
+                WHERE
+                    created_at < ?
+                    OR (expires_at IS NOT NULL AND expires_at < ?)
+                """,
+                (cutoff.isoformat(), cutoff.isoformat()),
+            )
+            connection.commit()
+
+        for row in rows:
+            file_path = row["result_file_path"]
+            if not file_path:
+                continue
+            path = Path(file_path)
+            if path.exists():
+                path.unlink(missing_ok=True)
+
+        return int(cursor.rowcount or 0)
+
     def _from_row(self, row) -> ExportJob:
         return ExportJob(
             id=row["id"],
@@ -121,3 +159,17 @@ class ExportRepository:
             failure_reason=row["failure_reason"],
             created_at=datetime.fromisoformat(row["created_at"]),
         )
+
+    def _sanitize_filters(self, filters: dict[str, str]) -> dict[str, str]:
+        sanitized: dict[str, str] = {}
+        for key, value in filters.items():
+            normalized_key = key.strip()[:64]
+            if not normalized_key:
+                continue
+            if is_sensitive_metadata_key(normalized_key):
+                continue
+            normalized_value = str(value).strip()
+            if not normalized_value:
+                continue
+            sanitized[normalized_key] = normalized_value[:128]
+        return sanitized

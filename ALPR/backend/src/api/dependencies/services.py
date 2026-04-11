@@ -1,3 +1,4 @@
+from lib.security_policy import SecurityPolicy, get_security_policy
 from repositories.audit_repository import AuditRepository
 from repositories.constraint_repository import InMemoryConstraintRepository
 from repositories.export_repository import ExportRepository
@@ -9,12 +10,14 @@ from services.audit_history_service import AuditHistoryService
 from services.audit_service import InMemoryAuditService
 from services.auth_service import InMemoryAuthService
 from services.constraint_rule_service import ConstraintRuleService
+from services.data_governance_service import DataGovernanceService
 from services.export_service import ExportService
 from services.format_rule_service import FormatRuleService
 from services.record_review_service import RecordReviewService
 from services.registry_upload_service import RegistryUploadService
 from services.user_role_service import UserRoleService
 
+_security_policy = get_security_policy()
 _audit_service = InMemoryAuditService()
 _user_repository = InMemoryUserRepository()
 _auth_service = InMemoryAuthService(audit_service=_audit_service, user_repository=_user_repository)
@@ -54,6 +57,12 @@ _format_rule_service = FormatRuleService(
     audit_service=_audit_service,
 )
 _user_role_service = UserRoleService(repository=_user_repository, audit_service=_audit_service)
+_data_governance_service = DataGovernanceService(
+    audit_service=_audit_service,
+    export_repository=_export_repository,
+    auth_service=_auth_service,
+    policy=_security_policy,
+)
 
 
 def get_audit_service() -> InMemoryAuditService:
@@ -94,3 +103,11 @@ def get_format_rule_service() -> FormatRuleService:
 
 def get_user_role_service() -> UserRoleService:
     return _user_role_service
+
+
+def get_security_policy_service() -> SecurityPolicy:
+    return _security_policy
+
+
+def get_data_governance_service() -> DataGovernanceService:
+    return _data_governance_service

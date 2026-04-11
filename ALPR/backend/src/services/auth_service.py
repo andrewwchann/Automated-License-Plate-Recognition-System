@@ -105,3 +105,27 @@ class InMemoryAuthService:
 
     def get_session(self, session_token: str) -> AuthSession | None:
         return self._sessions.get(session_token)
+
+    def purge_older_than_days(self, *, days: int, now: datetime | None = None) -> int:
+        current_time = now or datetime.now(UTC)
+        cutoff = current_time - timedelta(days=days)
+        purged = 0
+
+        expired_session_ids = [
+            session_id
+            for session_id, session in self._sessions.items()
+            if session.expires_at <= current_time or session.issued_at < cutoff
+        ]
+        for session_id in expired_session_ids:
+            self._sessions.pop(session_id, None)
+        purged += len(expired_session_ids)
+
+        for source, attempts in list(self._failed_attempts.items()):
+            remaining = [attempt for attempt in attempts if attempt >= cutoff]
+            if remaining:
+                self._failed_attempts[source] = remaining
+            else:
+                self._failed_attempts.pop(source, None)
+            purged += len(attempts) - len(remaining)
+
+        return purged
