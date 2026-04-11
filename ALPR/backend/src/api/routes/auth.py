@@ -44,6 +44,14 @@ def login(
         value=outcome.session_token,
         httponly=True,
         samesite="lax",
+        secure=_is_secure_request(request),
         max_age=8 * 60 * 60,
     )
     return json_response
+
+
+def _is_secure_request(request: Request) -> bool:
+    forwarded_proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    if forwarded_proto:
+        return forwarded_proto == "https"
+    return request.url.scheme == "https"
